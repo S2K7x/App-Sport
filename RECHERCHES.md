@@ -182,3 +182,5 @@ Notes sur 10, jugement calibré sur la littérature et non mesure.
 | Gilet de 10 kg sur les exercices de force | Schoenfeld 2017 |
 | Maintien calorique | Helms 2023 |
 | Fenêtre alimentaire ouverte après la séance de 7 h | Aird 2018, Aragon & Schoenfeld 2013 |
+| Micro-dose du soir sans mur (poignets, frog stand, hollow) chaque soir d'entraînement, à la place des kick-ups | Pas de mur dans la chambre. Kerwin & Trewartha 2001 (correction par les poignets), Schmidt & Lee 2019 (pratique distribuée). Transfert du frog stand au handstand : déduit, aucune source |
+| Pas de « 100 pompes par jour » ni de planche le soir | Pelland 2024 (rendements décroissants, ~28 séries de poussée déjà), Magnusson 2010 (72 h dimanche → mercredi), équilibre poussée / tirage |

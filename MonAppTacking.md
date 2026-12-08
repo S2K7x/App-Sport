@@ -104,9 +104,15 @@ jours de bureau : pas de calisthénie, une course à 7 h avant le travail.
   La course (contrairement au vélo) peut freiner un peu l'hypertrophie des
   fibres des jambes ([Lundberg et al. 2022](https://pmc.ncbi.nlm.nih.gov/articles/PMC9474354/)) —
   sans conséquence pour le haut du corps, et limité à 11-19 km/semaine.
-- **Handstand 6×/semaine** : 4 blocs en séance + 2 micro-doses de 5 min le
-  soir des jours de course. La pratique distribuée bat une longue session
-  (Schmidt & Lee 2019). La consigne centrale : corriger l'équilibre avec les
+- **Handstand 6×/semaine** : 4 blocs en séance + une micro-dose
+  d'équilibre sur les mains chaque soir d'entraînement (optionnelle). La
+  pratique distribuée bat une longue session (Schmidt & Lee 2019). Le soir,
+  pas de mur dans la chambre : frog stand / crow et hollow à la place du
+  handstand. Le frog stand travaille la même correction par les poignets ;
+  son transfert au handstand est un choix de programmation, non testé. Rien
+  de lourd le soir (pas de planche ni de 100 pompes) : le volume de poussée
+  est déjà de ~28 séries, et les tendons ont besoin des 72 h entre dimanche et
+  mercredi. La consigne centrale : corriger l'équilibre avec les
   poignets, pas avec les hanches — c'est ce qui distingue les gymnastes les
   plus stables ([Kerwin & Trewartha 2001](https://sponet.de/sponet/Record/4007028)).
 - **Supersets non concurrents** (jambes + tirage, bras + jambes) : mêmes gains
@@ -151,6 +157,7 @@ progression vers la full planche.
 - Élévations latérales élastique + Scapular PU — 3 × 12-20 + 3 × 10 : superset deltoïde latéral & serratus, dernières reps difficiles
 - **Course facile, optionnelle — 3-5 km** : zone 2, juste après la séance ou le soir. 3 km au départ, +0,5 km toutes les 2 semaines jusqu'à 5 km. À sauter si le feu est orange, en décharge ou si les jambes sont lourdes
 - Cool-down souplesse — 6 min : poignets, puppy pose 2 × 60 s, couch stretch 60 s/côté
+- Micro-dose du soir — équilibre — 8 min (optionnel, sans mur) : poignets 2 min, frog stand / crow 4 min, hollow 2 × 20-30 s. Zéro fatigue, jamais à l'échec
 
 Muscles ciblés : Épaules, Triceps, Pectoraux, Serratus, Core
 
@@ -171,7 +178,7 @@ force, jamais avant.
   - Semaine 3, vitesse ou force : alterne d'un cycle à l'autre 6 × 400 m un peu plus vite que l'allure 5 km (récup 200 m) et 8 × 45 s en côte à 6-8 % (RPE 9)
   - Semaine avant chaque décharge : test 5 km chrono
 - Retour au calme — 0,5 km : trot très lent puis marche, étirements doux
-- Micro-dose du soir — 10 min (optionnel) : 5 min de handstand, puis puppy pose, pancake et poignets
+- Micro-dose du soir — 12 min (optionnel, sans mur) : poignets, frog stand 4 min, hollow 2 × 20-30 s, puis puppy pose, pancake et poignets
 
 Muscles ciblés : Cardiovasculaire, Mollets, Ischio-jambiers, Économie de course
 
@@ -194,6 +201,7 @@ une banane 15-20 min avant si tu te sens à plat.
 - Tuck Front Lever — 4 × 6-10 s : dépression scapulaire, palier suivant à 4 × 10 s propres
 - **Rowing anneaux + Soulevé de terre unilatéral élastique — 4 × 8-12 + 3 × 8-12 / jambe** : superset dos / ischios. Rowing avec pause 1 s poitrine aux anneaux ; soulevé de terre jambes tendues sur une jambe, gilet de 10 kg + élastique sous le pied, descente 3 s jusqu'à l'étirement complet
 - Curl élastique bras derrière + Pistol / Shrimp squat — 3 × 10-15 + 3 × 5-8 / jambe : curl dos à l'ancrage, biceps étiré comme bras tendus en planche ; squat unilatéral à 2-3 reps en réserve, gilet quand 8 reps passent
+- Micro-dose du soir — équilibre — 8 min (optionnel, sans mur) : poignets 2 min, frog stand / crow 4 min, hollow 2 × 20-30 s. Zéro fatigue, jamais à l'échec
 
 Muscles ciblés : Grand dorsal, Rhomboïdes, Trapèze moyen, Biceps, Ischio-jambiers, Quadriceps, Fessiers, Core
 
@@ -214,6 +222,7 @@ Le rowing ne se saute jamais.
 - Dragon Flag / L-sit — 3×6 / 4×20-30s : selon fatigue core
 - **Copenhagen plank — 2 × 20-30 s / côté** : gainage latéral, obliques et adducteurs
 - Cool-down souplesse — 7 min : poignets, puppy pose, pancake, couch stretch
+- Micro-dose du soir — équilibre — 8 min (optionnel, sans mur) : poignets 2 min, frog stand / crow 4 min, hollow 2 × 20-30 s. Zéro fatigue, jamais à l'échec
 
 Muscles ciblés : Épaules, Pectoraux, Triceps, Deltoïdes, Deltoïde postérieur, Core
 
@@ -228,7 +237,7 @@ utile quand tu cours et que tu vises la straddle planche.
 - Course Zone 2 — 5-7 km : allure conversation, RPE 4-5/10, 60-70 % FC max. +0,5 km toutes les 2 semaines jusqu'à 7 km, jamais plus de 10 % au-dessus de la plus longue sortie du mois ([Frandsen et al. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12421110/)) ; retour à 5 km en deload
 - Lignes droites — 4 × 20 s : accélérations progressives jusqu'à ~90 %, sans sprint, repos 60 s en marchant
 - Mobilité mollets & hanches — 6-8 min
-- Micro-dose du soir — 8 min (optionnel) : 5 min de handstand, puis puppy pose et poignets
+- Micro-dose du soir — 10 min (optionnel, sans mur) : poignets, frog stand 4 min, hollow 2 × 20-30 s, puis puppy pose et poignets
 
 Muscles ciblés : Cardiovasculaire, Mollets, Récupération active
 
@@ -248,6 +257,7 @@ piège avec deux ou trois sorties par semaine est de les courir toutes
 - Mollets unilatéraux lestés + Y-T-W — 3 × 12-15 / jambe + 2 × 8/lettre : gilet de 10 kg, pause 2 s en bas, proche de l'échec
 - Jefferson Curls + Poignets élastique — 2 × 8 + 2 × 15 : Jefferson au poids du corps, curls de poignet flexion et extension ([prévention des douleurs de poignet en gymnastique](https://pubmed.ncbi.nlm.nih.gov/28902754/))
 - Cool-down souplesse — 5 min : pancake, couch stretch, mollets
+- Micro-dose du soir — équilibre — 8 min (optionnel, sans mur) : poignets 2 min, frog stand / crow 4 min, hollow 2 × 20-30 s. Zéro fatigue, jamais à l'échec
 
 Muscles ciblés : Quadriceps, Fessiers, Ischio-jambiers, Grand dorsal, Mollets, Biceps, Poignets, Trapèze inférieur
 

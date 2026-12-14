@@ -57,6 +57,22 @@ try {
       phases: targets === PHASE_TARGET_IDS.length && PHASE_TARGET_IDS.every(id => SKILL_BY_ID[id])
         ? 'OK' : `MANQUANT(S) : ${targets} objectifs pour ${PHASE_TARGET_IDS.length} paliers`,
     };
+    // Pixel art : chaque icône demandée par une quête, un succès ou une
+    // séance existe, et l'avatar se dessine avec chaque objet.
+    const icons = [...Object.values(QUESTS).map(q => q.icon), ...BADGES.map(b => b.icon)];
+    const noPix = [...new Set(icons)].filter(i => !PIX[i] && !PIX[PIX_ALIAS[i]]);
+    const noArt = SESSION_ORDER.filter(k => !PIX[SESSION_ART[k]]);
+    let avatarErr = '';
+    try {
+      for (const [slot] of SLOTS) for (const it of ITEMS[slot]) avatarSvg({ ...DEFAULT_AVATAR, [slot]: it.id });
+      for (const id of Object.keys(SCENES)) sceneSvg(id);
+      for (const id of Object.keys(HAIRSTYLES)) avatarSvg({ ...DEFAULT_AVATAR, hairStyle: id });
+    } catch (e) { avatarErr = e.message; }
+    r.pixel = {
+      icones: Object.keys(PIX).length,
+      manquantes: noPix.length || noArt.length ? `MANQUANT(S) : ${[...noPix, ...noArt].join(', ')}` : 'OK',
+      avatar: avatarErr ? `MANQUANT(S) : ${avatarErr}` : 'OK',
+    };
     return r;
   });
   await browser.close();

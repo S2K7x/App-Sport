@@ -74,6 +74,23 @@ Les séances vivent dans l'objet `sessions` de `index.html` (clés `a`,
 5. Lancer `node scripts/check-app.js` : syntaxe, lecture de chaque séance par
    `parseSets`, drills manquants, erreurs de page.
 
+## Mode jeu (onglet Progrès)
+
+Section `MODE JEU` du script. L'état (XP, niveau, série, jokers, quêtes,
+records, succès) est **recalculé** par `computeGame()` à partir de
+`store.history`, de `sync.workouts` et des paliers cochés (`planche_os_game_v1`,
+seule donnée propre au jeu). Ne pas stocker d'XP : tout doit rester dérivable.
+
+- Les records sont indexés par nom d'exercice, comme `previousValues` :
+  renommer un exercice repart d'un record vide.
+- Les quêtes lisent les noms d'exercices (`^Micro-dose`, `^Mobilité`,
+  `^Course facile`, `optionnelle`) : garder ces débuts de nom.
+- Les objectifs des cartes « Phases » de l'accueil sont reliés aux paliers par
+  `PHASE_TARGET_IDS`, dans l'ordre de la page : à mettre à jour si les cartes
+  changent.
+- Ne jamais ajouter une quête ou une XP qui pousse à s'entraîner le Shabbat,
+  deux fois le même jour ou au-delà du programme.
+
 ## Règles d'interface
 
 - Aucune émoticône : les pictogrammes sont des SVG de l'objet `ICONS`.

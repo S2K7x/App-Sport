@@ -510,6 +510,54 @@ Les étapes détaillées sont dans Réglages → Synchronisation (section *Confi
 Une activité enregistrée deux fois (même type, départ à moins de 3 min
 d'écart) n'est gardée qu'une fois. Tout reste stocké sur le téléphone.
 
+### Mode jeu (onglet Progrès)
+
+L'app transforme l'entraînement en jeu, sans rien changer au programme. Tout
+est recalculé à partir de l'historique des séances, des activités importées et
+des paliers cochés : l'historique d'avant cette fonction compte déjà, et une
+sauvegarde restaurée redonne le même niveau. Le mode se coupe dans
+**Réglages → Programme → Mode jeu**.
+
+- **XP et niveaux.** Séance terminée 50 XP, série validée 5 XP, séance faite à
+  90 % ou plus 25 XP, record battu 20 XP, bloc optionnel (course facile du
+  dimanche, micro-dose du soir) 15 XP, activité importée le jour prévu 60 XP.
+  **Une seule séance par jour compte.** Passer au niveau suivant demande
+  300, 450, 600… XP ; rangs : Recrue (1), Initié (5), Athlète (10),
+  Acrobate (15), Gymnaste (20), Élite (25), Maître (30), Légende (40). Au
+  rythme du programme, Légende arrive vers 15 mois, à peu près l'horizon
+  de la full planche.
+- **Série de jours.** Jours d'entraînement prévus réalisés de suite. **Le
+  Shabbat ne compte jamais** : il ne rapporte rien et ne casse pas la série.
+- **Semaine validée.** 5 séances sur 6 : +100 XP et un **joker**. Un joker
+  répare automatiquement un jour manqué (1 au départ, 2 au maximum).
+- **Quêtes de la semaine.** Trois par semaine : « semaine pleine » (les 6
+  séances) et deux qui tournent parmi records, séance à 100 %, micro-doses du
+  soir, mobilité, course facile du dimanche, séances commencées avant 8 h.
+  Aucune ne demande une séance en plus.
+- **Records personnels.** La meilleure série notée de chaque exercice de force
+  (reps ou secondes). Pendant la séance, la ligne s'allume en doré quand la
+  valeur tapée bat le record.
+- **Arbre de compétences.** Planche, handstand, HSPU, front lever, muscle-up,
+  jambes et gainage, course : des paliers à cocher dans l'ordre quand ils sont
+  tenus en forme stricte (100 à 625 XP). Les paliers marqués P1, P2, P3 sont
+  les objectifs des phases de progression ; les cartes « Phases » de l'accueil
+  se cochent et la phase en cours avance toute seule.
+- **Succès.** 21 badges (séances, séries, semaines d'affilée, records,
+  paliers…). Ce sont des repères : ils ne donnent pas d'XP.
+- **Récompense de fin de séance.** XP gagnés, détail, records battus, succès
+  débloqués, passage de niveau.
+
+Les choix viennent de la littérature sur la gamification et l'auto-suivi
+(détail et niveau de vérification dans `RECHERCHES.md`) : effet petit à moyen
+sur l'activité physique qui s'estompe sans le reste de l'intervention (Mazeas
+2022), objectifs et suivi écrit de la progression comme leviers les mieux
+étayés (Epton 2017, Harkin 2016), série réparable plutôt que cassée (Silverman
+& Barasch 2023), récompenses tangibles attendues qui peuvent miner la
+motivation intrinsèque (Deci 1999), d'où des succès informatifs plutôt qu'une
+monnaie. Ce qui est un choix de conception, pas un résultat d'étude : les
+valeurs d'XP, la courbe de niveaux, le seuil de 5 séances sur 6 et le nombre
+de jokers.
+
 ### Design
 
 Interface inspirée d'iOS : typographie système (SF sur iPhone), couleurs

@@ -4,7 +4,7 @@ Ce fichier garde la trace de tout ce qui a été vérifié dans la littérature 
 construire le programme (`MonAppTacking.md`, `index.html`). Il sert à ne pas
 refaire les mêmes recherches d'une session à l'autre.
 
-Dernière mise à jour : 14 novembre 2026.
+Dernière mise à jour : 14 décembre 2026.
 
 ## Comment lire ce fichier
 
@@ -143,6 +143,34 @@ l'article d'origine.
 | [Aragon & Schoenfeld 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3577439/) | Pas de « fenêtre anabolique » de 30 min ; manger tôt après compte davantage quand on s'est entraîné à jeun | Hérité | Repas 1 dans l'heure après la séance |
 | Morton 2018, Schoenfeld & Aragon 2018, Snijders 2019, ISSN 2021, Shaw 2017 | Voir `MonAppTacking.md` | Hérité | Protéines, répartition, caféine, gélatine |
 
+## Gamification et motivation
+
+Recherche faite pour le mode jeu de l'app (onglet Progrès). Aucune de ces
+études ne porte sur la calisthénie ni sur un utilisateur seul qui s'entraîne
+déjà tous les jours : ce sont des repères de conception.
+
+| Source | Ce qu'elle dit | Niveau | Utilisé pour |
+|---|---|---|---|
+| [Mazeas et al. 2022](https://www.jmir.org/2022/1/e26779/), *J Med Internet Res* 24(1):e26779, méta-analyse, 16 études, 2 407 participants | Effet petit à moyen de la gamification sur l'activité physique (g = 0,42 ; IC 95 % 0,14-0,69). Effets peu durables ; mieux intégrée à une intervention plus large. Un commentaire publié note qu'une étude incluse n'était pas randomisée | Résumé | Le jeu suit le programme et ne le remplace pas ; texte « Pourquoi » honnête dans l'app |
+| [Patel et al. 2019](https://pmc.ncbi.nlm.nih.gov/articles/PMC6735420), essai STEP UP, *JAMA Intern Med*, 602 adultes | Jeu de 24 semaines conçu avec l'économie comportementale : points et niveaux liés à un objectif de pas, points perdus chaque jour d'objectif manqué. Aucune différence entre les trois bras de jeu pendant l'intervention ; seul le bras « compétition » gardait un avantage après (+569 pas/jour) | Secondaire (description des points tirée de la presse et du résumé) | Points et niveaux liés à un objectif réel. Sans adversaire, la compétition se fait contre ses propres records |
+| [Epton et al. 2017](https://pubmed.ncbi.nlm.nih.gov/29189034/), *J Consult Clin Psychol* 85(12), méta-analyse, 384 effets, N = 16 523 | Fixer des objectifs change le comportement (petit effet, d ≈ 0,34 selon une fiche secondaire) ; plus efficace quand l'objectif est difficile, public ou de groupe | Résumé (chiffre d ≈ 0,34 : secondaire) | Quêtes de la semaine, paliers de l'arbre |
+| [Harkin et al. 2016](https://eprints.whiterose.ac.uk/91437/), *Psychol Bull* 142(2), méta-analyse, 138 études, N = 19 951 | Suivre sa progression aide à atteindre ses objectifs (d+ = 0,40) ; effet plus grand quand l'information est enregistrée physiquement ou rendue publique | Résumé | Calendrier de régularité, records, barres de progression |
+| [Silverman & Barasch 2023](https://www.insead.edu/faculty-research/publications/journal-articles/or-track-how-broken-streaks-affect-consumer), *J Consumer Research*, 7 études | Montrer une série intacte augmente l'engagement ultérieur par rapport à une série cassée, à comportement passé égal ; l'effet est plus fort quand on s'attribue la rupture, plus faible quand la série peut être réparée | Secondaire (communiqués INSEAD et université du Colorado) | Jokers qui réparent un jour manqué ; Shabbat neutre |
+| Étude qualitative sur le « run streaking », *PLOS One* | Courir tous les jours en série peut créer l'habitude, mais certains coureurs rapportent blessures et stress | Secondaire (résultat de recherche, article non ouvert) | Aucune XP pour une 2ᵉ séance le même jour ni le Shabbat ; aucune quête n'ajoute de séance |
+| [Deci, Koestner & Ryan 1999](https://pubmed.ncbi.nlm.nih.gov/10589297/), *Psychol Bull*, méta-analyse, 128 expériences | Les récompenses attendues liées à l'engagement, à la réalisation ou à la performance réduisent la motivation intrinsèque (d = −0,40, −0,36, −0,28) ; débat ouvert avec Cameron & Pierce 1994 | Résumé | Succès informatifs sans XP ; l'XP récompense la performance réelle, pas la présence seule |
+| [Sailer & Homner 2020](https://link.springer.com/article/10.1007/s10648-019-09498-w), *Educ Psychol Rev*, méta-analyse | Gamification et apprentissage : corrélation positive moyenne (r = 0,31) ; résultats motivationnels et comportementaux moins stables dans les études rigoureuses. Cadre de la théorie de l'autodétermination (compétence, autonomie, lien social) | Secondaire | Cadre : compétence (niveaux, records), autonomie (quêtes optionnelles, mode jeu désactivable) |
+| Diefenbach 2019, *Int J Hum-Comput Stud*, « Counterproductive effects of gamification » (Habitica) | Effets contre-productifs possibles quand les règles du jeu poussent à tricher ou à optimiser les points plutôt que le comportement visé | Secondaire (titre et sujet seulement) | Plafond d'une séance par jour, paliers validés en forme stricte, rappel d'honnêteté |
+
+Projets similaires regardés (idées de fonctions, pas des sources) : RepMaxxing
+(GitHub, séries et XP sur les max de reps), GetFit (GitHub, XP et niveaux),
+Habitica (jeu de rôle des habitudes), applications de calisthénie à arbre de
+compétences (Calistack, ELYS, Level Up). Repris : XP et niveaux, série avec
+protection, arbre de compétences, succès. Écarté : monnaie virtuelle et
+boutique, classements contre d'autres joueurs (un seul utilisateur, et la
+compétition sociale augmente aussi le stress selon une prépublication de
+Lancaster), points perdus chaque jour manqué (le repos est prévu par le
+programme).
+
 ## Notes de l'audit
 
 Notes sur 10, jugement calibré sur la littérature et non mesure.
@@ -184,3 +212,4 @@ Notes sur 10, jugement calibré sur la littérature et non mesure.
 | Fenêtre alimentaire ouverte après la séance de 7 h | Aird 2018, Aragon & Schoenfeld 2013 |
 | Micro-dose du soir sans mur (poignets, frog stand, hollow) chaque soir d'entraînement, à la place des kick-ups | Pas de mur dans la chambre. Kerwin & Trewartha 2001 (correction par les poignets), Schmidt & Lee 2019 (pratique distribuée). Transfert du frog stand au handstand : déduit, aucune source |
 | Pas de « 100 pompes par jour » ni de planche le soir | Pelland 2024 (rendements décroissants, ~28 séries de poussée déjà), Magnusson 2010 (72 h dimanche → mercredi), équilibre poussée / tirage |
+| Mode jeu : XP liée à la performance réelle, une séance par jour, Shabbat neutre, jokers, succès sans XP | Mazeas 2022, Harkin 2016, Epton 2017, Silverman & Barasch 2023, Deci 1999. Valeurs d'XP et seuils : choix de conception |

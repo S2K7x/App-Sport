@@ -3,6 +3,7 @@
 // 1. Syntaxe du script principal (une apostrophe non échappée casse toute l'app).
 // 2. Si Playwright est disponible : charge l'app et liste, pour chaque exercice,
 //    ce que parseSets en déduit (nombre de séries, unité, repos) et les drills.
+// 3. Mode jeu : calcul de l'état et lien entre phases et arbre de compétences.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -47,6 +48,15 @@ try {
       });
     }
     r.macros = macroTargets();
+    // Mode jeu : l'état se calcule sans erreur, et chaque objectif des cartes
+    // « Phases » de l'accueil est relié à un palier de l'arbre.
+    const g = gameState();
+    const targets = document.querySelectorAll('#phasesContent .phase-target').length;
+    r.game = {
+      niveau: g.level.lvl, xp: g.xp, paliers: SKILL_LIST.length, succes: BADGES.length,
+      phases: targets === PHASE_TARGET_IDS.length && PHASE_TARGET_IDS.every(id => SKILL_BY_ID[id])
+        ? 'OK' : `MANQUANT(S) : ${targets} objectifs pour ${PHASE_TARGET_IDS.length} paliers`,
+    };
     return r;
   });
   await browser.close();

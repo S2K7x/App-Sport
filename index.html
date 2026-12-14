@@ -2077,6 +2077,331 @@
     .pref-input.time { width: 96px; text-align: center; padding: 8px 4px; font-size: 15px; }
     .sched-sep { color: var(--label-3); }
 
+
+    /* ════════════════════════════════════════════════════════
+       MODE JEU — niveau, série, quêtes, arbre de compétences,
+       succès, records, écran de récompense
+       ════════════════════════════════════════════════════════ */
+    :root { --gold: #f2a50c; --gold-soft: rgba(242, 165, 12, 0.14); --flame: #ff6a1f; }
+
+    /* Bandeau niveau + série (tableau de bord) */
+    .game-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: var(--r-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      animation: rise 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .game-strip:active { transform: scale(0.99); }
+    .gs-ring { position: relative; width: 50px; height: 50px; flex-shrink: 0; }
+    .gs-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .gs-ring .trk { fill: none; stroke: var(--fill); stroke-width: 5; }
+    .gs-ring .prg { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .gs-ring b {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 700; letter-spacing: -0.03em;
+    }
+    .gs-main { flex: 1; min-width: 0; }
+    .gs-rank { color: var(--accent); }
+    .gs-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gs-sub { font-size: 12px; color: var(--label-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .gs-streak {
+      display: flex; flex-direction: column; align-items: center;
+      min-width: 52px; padding-left: 12px;
+      border-left: 1px solid var(--separator);
+    }
+    .gs-streak svg { width: 22px; height: 22px; color: var(--flame); }
+    .gs-streak.cold svg { color: var(--label-3); }
+    .gs-streak b { font-size: 20px; font-weight: 600; line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .gs-streak span { font-size: 10.5px; color: var(--label-3); }
+
+    .xp-bar { height: 7px; border-radius: 4px; background: var(--fill); overflow: hidden; margin-top: 7px; }
+    .xp-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+    /* Hero niveau (onglet Progrès) */
+    .lvl-hero { display: flex; align-items: center; gap: 18px; }
+    .lvl-ring { position: relative; width: 104px; height: 104px; flex-shrink: 0; }
+    .lvl-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .lvl-ring .trk { fill: none; stroke: rgba(255, 255, 255, 0.14); stroke-width: 7; }
+    .lvl-ring .prg { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .lvl-ring div {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+    }
+    .lvl-ring small { font-size: 9.5px; font-weight: 600; letter-spacing: 0.12em; color: var(--on-navy-2); }
+    .lvl-ring b { font-size: 40px; font-weight: 300; letter-spacing: -0.04em; margin-top: 2px; }
+    .lvl-main { flex: 1; min-width: 0; }
+    .lvl-main .xp-bar { background: rgba(255, 255, 255, 0.14); }
+    .lvl-main .xp-bar i { background: #fff; }
+    .lvl-next { font-size: 12px; color: var(--on-navy-2); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .lvl-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      margin-top: 18px; padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .lvl-stats div { min-width: 0; }
+    .lvl-stats b { display: block; font-size: 22px; font-weight: 300; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .lvl-stats span { font-size: 11.5px; color: var(--on-navy-2); }
+
+    /* Carte série */
+    .streak-card {
+      background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow);
+      padding: 16px;
+    }
+    .streak-top { display: flex; align-items: center; gap: 14px; }
+    .streak-flame {
+      width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255, 106, 31, 0.12); color: var(--flame);
+    }
+    .streak-flame.cold { background: var(--fill); color: var(--label-3); }
+    .streak-flame svg { width: 28px; height: 28px; }
+    .streak-flame.hot svg { animation: flicker 1.8s ease-in-out infinite; transform-origin: 50% 90%; }
+    @keyframes flicker { 0%, 100% { transform: scale(1) rotate(0); } 30% { transform: scale(1.06) rotate(-2deg); } 60% { transform: scale(0.97) rotate(2deg); } }
+    .streak-num { font-size: 30px; font-weight: 300; letter-spacing: -0.035em; line-height: 1; }
+    .streak-num small { font-size: 14px; font-weight: 500; color: var(--label-3); letter-spacing: 0; margin-left: 4px; }
+    .streak-sub { font-size: 12.5px; color: var(--label-2); margin-top: 4px; }
+    .jokers { display: flex; gap: 5px; margin-left: auto; align-self: flex-start; }
+    .joker {
+      width: 30px; height: 30px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .joker.empty { background: var(--fill); color: var(--label-3); opacity: 0.6; }
+    .joker svg { width: 17px; height: 17px; }
+    .streak-foot { font-size: 12.5px; line-height: 1.45; color: var(--label-3); margin-top: 12px; }
+
+    /* Calendrier de régularité */
+    .heat { margin-top: 14px; display: flex; gap: 6px; }
+    .heat-days { display: grid; grid-template-rows: repeat(7, 1fr); gap: 3px; font-size: 9px; color: var(--label-3); font-weight: 600; }
+    .heat-days span { height: 100%; display: flex; align-items: center; }
+    .heat-grid { flex: 1; min-width: 0; display: grid; grid-auto-flow: column; grid-template-columns: repeat(16, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 3px; }
+    .heat-grid i { aspect-ratio: 1; border-radius: 3px; background: var(--fill); }
+    .heat-grid i.done { background: var(--accent); }
+    .heat-grid i.jk { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
+    .heat-grid i.miss { background: var(--fill); box-shadow: inset 0 0 0 1px rgba(229, 72, 77, 0.45); }
+    .heat-grid i.rest { background: repeating-linear-gradient(135deg, var(--fill) 0 2px, transparent 2px 4px); }
+    .heat-grid i.today { box-shadow: inset 0 0 0 1.5px var(--label-2); }
+    .heat-grid i.future, .heat-grid i.none { background: transparent; box-shadow: inset 0 0 0 1px var(--separator); }
+    .heat-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 10px; font-size: 11px; color: var(--label-3); }
+    .heat-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .heat-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+    /* Quêtes */
+    .quest {
+      display: flex; align-items: center; gap: 13px;
+      padding: 13px 14px; margin-bottom: 8px;
+      background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow);
+      border: 1.5px solid transparent;
+    }
+    .quest.done { border-color: var(--accent-line); }
+    .quest-ico {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-soft); color: var(--accent);
+    }
+    .quest.done .quest-ico { background: var(--accent); color: #fff; }
+    .quest-ico svg { width: 19px; height: 19px; }
+    .quest-main { flex: 1; min-width: 0; }
+    .quest-title { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+    .quest-desc { font-size: 12.5px; color: var(--label-2); margin-top: 1px; }
+    .quest .xp-bar { height: 5px; margin-top: 8px; }
+    .quest-xp { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; text-align: right; }
+    .quest-xp small { display: block; font-weight: 500; color: var(--label-3); margin-top: 2px; }
+    .section-note { font-size: 12px; color: var(--label-3); }
+
+    /* Phases (barre au-dessus de l'arbre) */
+    .phase-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .phase-step {
+      padding: 10px 12px; border-radius: var(--r-md);
+      background: var(--surface); box-shadow: var(--shadow);
+    }
+    .phase-step.current { background: linear-gradient(150deg, var(--navy-2), var(--navy)); color: var(--on-navy); box-shadow: var(--shadow-hero); }
+    .phase-step.complete { box-shadow: inset 0 0 0 1.5px var(--accent-line); }
+    .phase-step b { display: block; font-size: 13px; font-weight: 600; }
+    .phase-step span { font-size: 11.5px; color: var(--label-3); font-variant-numeric: tabular-nums; }
+    .phase-step.current span { color: var(--on-navy-2); }
+    .phase-step .xp-bar { height: 4px; margin-top: 6px; }
+    .phase-step.current .xp-bar { background: rgba(255, 255, 255, 0.16); }
+    .phase-step.current .xp-bar i { background: #fff; }
+
+    /* Arbre de compétences */
+    .skill-track {
+      background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow);
+      padding: 14px 14px 6px; margin-bottom: 10px;
+    }
+    .skill-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+    .skill-head b { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
+    .skill-head span { font-size: 12px; color: var(--label-3); font-variant-numeric: tabular-nums; }
+    .skill-node {
+      position: relative;
+      display: flex; align-items: center; gap: 12px;
+      width: 100%; padding: 8px 0 8px 0; margin: 0;
+      background: none; border: none; color: inherit; text-align: left; font: inherit;
+      cursor: pointer;
+    }
+    .skill-node + .skill-node::before {
+      /* trait qui relie les paliers */
+      content: ''; position: absolute; left: 16px; top: -10px; height: 18px; width: 2px;
+      background: var(--separator);
+    }
+    .skill-node.done + .skill-node::before { background: var(--accent); }
+    .skill-dot {
+      position: relative; z-index: 1;
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--fill); color: var(--label-3);
+      border: 2px solid transparent;
+    }
+    .skill-dot svg { width: 15px; height: 15px; }
+    .skill-node.done .skill-dot { background: var(--accent); color: #fff; }
+    .skill-node.next .skill-dot { background: var(--surface); border-color: var(--accent); color: var(--accent); animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-line); } 50% { box-shadow: 0 0 0 6px transparent; } }
+    .skill-txt { flex: 1; min-width: 0; }
+    .skill-name { font-size: 14px; font-weight: 500; line-height: 1.3; }
+    .skill-node.locked .skill-name { color: var(--label-3); }
+    .skill-meta { font-size: 11.5px; color: var(--label-3); margin-top: 1px; }
+    .skill-node.next .skill-meta { color: var(--accent); font-weight: 600; }
+    .skill-xp { font-size: 11.5px; font-weight: 700; color: var(--label-3); white-space: nowrap; }
+    .skill-node.next .skill-xp { color: var(--accent); }
+    .skill-node.done .skill-xp { color: var(--accent); }
+    .skill-ph { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: 0.06em; padding: 1px 5px; border-radius: 4px; background: var(--fill); color: var(--label-2); margin-left: 6px; vertical-align: 1px; }
+
+    /* Succès */
+    .badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .badge-card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: 14px 8px 12px; border-radius: var(--r-md);
+      background: var(--surface); box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .badge-ico {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(150deg, #ffd25e, var(--gold)); color: #fff;
+      box-shadow: 0 6px 14px rgba(242, 165, 12, 0.3);
+    }
+    .badge-ico svg { width: 22px; height: 22px; }
+    .badge-card.locked .badge-ico { background: var(--fill); color: var(--label-3); box-shadow: none; }
+    .badge-name { font-size: 12.5px; font-weight: 600; margin-top: 8px; line-height: 1.25; }
+    .badge-desc { font-size: 10.5px; color: var(--label-3); margin-top: 2px; line-height: 1.3; }
+    .badge-card.locked .badge-name { color: var(--label-2); }
+    .badge-prog { width: 70%; height: 3px; margin-top: 6px; }
+
+    /* Records */
+    .rec-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 16px; border-bottom: 0.5px solid var(--separator);
+    }
+    .rec-row:last-child { border-bottom: none; }
+    .rec-ico { width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--gold-soft); color: var(--gold); }
+    .rec-ico svg { width: 16px; height: 16px; }
+    .rec-main { flex: 1; min-width: 0; }
+    .rec-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rec-date { font-size: 11.5px; color: var(--label-3); }
+    .rec-val { font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rec-val small { font-size: 11px; font-weight: 500; color: var(--label-3); margin-left: 2px; }
+    .game-empty { padding: 16px; font-size: 13.5px; color: var(--label-2); line-height: 1.5; }
+
+    .game-rules p { font-size: 13.5px; line-height: 1.55; color: var(--label-2); padding: 0 16px 12px; }
+    .game-rules p:first-of-type { padding-top: 14px; }
+    .game-rules b { color: var(--label); }
+
+    /* Record dans le player */
+    .pr-hint svg { color: var(--gold); }
+    .pr-tag {
+      display: none;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 3px 7px; border-radius: 6px;
+      background: var(--gold); color: #fff;
+    }
+    .set-row.pr { border-color: var(--gold); background: linear-gradient(90deg, var(--gold-soft), var(--surface) 70%); }
+    .set-row.pr .pr-tag { display: inline-block; animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+
+    /* Phases sur l'accueil : objectifs atteints */
+    .phase-target.done { text-decoration: line-through; text-decoration-color: var(--accent-line); opacity: 0.7; }
+    .phase-target.done::before { background: var(--accent); border-radius: 50%; }
+
+    /* Écran de récompense */
+    .reward {
+      position: fixed; inset: 0; z-index: 1300;
+      display: flex; flex-direction: column;
+      background: radial-gradient(120% 70% at 50% 0%, var(--navy-2), var(--navy) 60%, #0b1040);
+      color: var(--on-navy);
+      opacity: 0; visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+      overflow: hidden;
+    }
+    .reward.open { opacity: 1; visibility: visible; transition-delay: 0s; }
+    .reward-body {
+      flex: 1; overflow-y: auto;
+      padding: calc(env(safe-area-inset-top) + 40px) var(--gutter) 20px;
+      position: relative; z-index: 1;
+    }
+    .reward-actions { padding: 12px var(--gutter) calc(env(safe-area-inset-bottom) + 18px); position: relative; z-index: 1; }
+    .rw-eyebrow { color: var(--on-navy-2); text-align: center; }
+    .rw-xp { text-align: center; font-size: 68px; line-height: 1; margin-top: 10px; color: #fff; }
+    .rw-xp small { font-size: 20px; font-weight: 600; letter-spacing: 0.04em; margin-left: 6px; color: var(--on-navy-2); }
+    .rw-levelup {
+      margin: 16px auto 0; max-width: 320px; text-align: center;
+      padding: 10px 14px; border-radius: var(--r-md);
+      background: linear-gradient(150deg, #ffd25e, var(--gold)); color: #3a2600;
+      font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+      animation: pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.5s both;
+    }
+    .rw-level {
+      display: flex; align-items: center; gap: 14px;
+      margin-top: 22px; padding: 14px 16px;
+      border-radius: var(--r-lg); background: rgba(255, 255, 255, 0.08);
+    }
+    .rw-level .gs-ring .trk { stroke: rgba(255, 255, 255, 0.14); }
+    .rw-level .gs-ring .prg { stroke: #fff; }
+    .rw-level .xp-bar { background: rgba(255, 255, 255, 0.14); }
+    .rw-level .xp-bar i { background: #fff; }
+    .rw-level .gs-rank { color: #b7c0ff; }
+    .rw-level .gs-sub { color: var(--on-navy-2); }
+    .rw-section { color: var(--on-navy-2); margin: 22px 0 8px; }
+    .rw-line {
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 14.5px; animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .rw-line b { font-weight: 700; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .rw-line span { color: rgba(255, 255, 255, 0.86); }
+    .rw-line.muted span, .rw-line.muted b { color: var(--on-navy-2); font-weight: 500; }
+    .rw-chip {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 12px; margin-bottom: 8px; border-radius: var(--r-md);
+      background: rgba(255, 255, 255, 0.08);
+      animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .rw-chip .badge-ico, .rw-chip .rec-ico { width: 36px; height: 36px; }
+    .rw-chip .badge-ico svg { width: 18px; height: 18px; }
+    .rw-chip .rec-ico { background: rgba(242, 165, 12, 0.2); }
+    .rw-chip b { display: block; font-size: 14.5px; font-weight: 600; }
+    .rw-chip span { font-size: 12.5px; color: var(--on-navy-2); }
+    .reward-burst { position: absolute; left: 50%; top: 22%; width: 0; height: 0; z-index: 0; pointer-events: none; }
+    .reward-burst i {
+      position: absolute; left: 0; top: 0;
+      width: 8px; height: 14px; border-radius: 2px;
+      opacity: 0;
+      animation: burst 1.4s cubic-bezier(0.15, 0.7, 0.3, 1) forwards;
+    }
+    @keyframes burst {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+    }
+
     /* ── TOAST ── */
     .toast {
       position: fixed;
@@ -2135,6 +2460,9 @@
 
       <!-- Séance interrompue (app fermée en cours de route) -->
       <div id="resumeWrap"></div>
+
+      <!-- Mode jeu : niveau, XP, série -->
+      <div id="gameStrip"></div>
 
       <!-- Chiffres clés -->
       <div class="kpi-row">
@@ -2213,6 +2541,43 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE — PROGRÈS (mode jeu) ═══ -->
+    <div class="page" id="page-progres">
+      <div class="page-header">
+        <div>
+          <div class="page-eyebrow caps" id="progEyebrow">Ton parcours</div>
+          <div class="page-title">Progrès</div>
+        </div>
+      </div>
+
+      <div id="lvlHero"></div>
+
+      <div class="section-head"><span class="section-title caps">Série</span></div>
+      <div id="streakCard"></div>
+
+      <div class="section-head"><span class="section-title caps">Quêtes de la semaine</span><span class="section-note" id="questReset"></span></div>
+      <div id="questList"></div>
+
+      <div class="section-head"><span class="section-title caps">Arbre de compétences</span></div>
+      <div class="phase-steps" id="phaseSteps"></div>
+      <div id="skillTree"></div>
+
+      <div class="section-head"><span class="section-title caps">Records personnels</span></div>
+      <div id="recordList"></div>
+
+      <div class="section-head"><span class="section-title caps">Succès</span><span class="section-note" id="badgeCount"></span></div>
+      <div class="badge-grid" id="badgeGrid"></div>
+
+      <div class="section-head"><span class="section-title caps">Comment ça marche</span></div>
+      <div class="pref-group game-rules">
+        <p><b>XP.</b> Une séance terminée rapporte 50 XP, chaque série validée 5 XP, une séance faite à 90 % ou plus 25 XP, chaque record battu 20 XP et chaque bloc optionnel (course du dimanche, micro-dose du soir) 15 XP. Une seule séance par jour compte. Une activité importée de ta montre vaut 60 XP le jour prévu.</p>
+        <p><b>Semaine validée.</b> 5 séances sur 6 : +100 XP et un joker. Les quêtes ajoutent 75 à 150 XP chacune. Valider un palier de l'arbre rapporte de 100 à 625 XP.</p>
+        <p><b>Le repos compte.</b> Le Shabbat ne rapporte rien et ne casse jamais la série. Aucune quête ne demande une séance en plus : le jeu suit le programme, il ne le remplace pas. En décharge, fais moins de séries sans culpabiliser : la série de jours tient.</p>
+        <p><b>Honnêteté.</b> Les records viennent des valeurs que tu notes, les paliers de l'arbre se cochent à la main. Coche seulement ce qui est tenu en forme stricte : c'est ta vraie progression que l'app suit.</p>
+        <p><b>Pourquoi.</b> Les essais montrent un effet petit à moyen de la gamification sur l'activité physique, qui s'estompe quand le jeu s'arrête : elle aide à tenir, elle ne remplace pas l'envie de progresser. Se fixer des objectifs et suivre sa progression par écrit sont les leviers les mieux étayés. Sources dans RECHERCHES.md.</p>
       </div>
     </div>
 
@@ -2627,6 +2992,8 @@
       <div class="pref-group">
         <label class="pref-row"><span class="pref-label">Semaine de décharge<small>Environ 40 % de séries en moins, jusqu'à samedi</small></span>
           <input class="switch" type="checkbox" id="deloadSwitch"></label>
+        <label class="pref-row"><span class="pref-label">Mode jeu<small>Niveaux, série, quêtes, records et arbre de compétences</small></span>
+          <input class="switch" type="checkbox" data-set="game"></label>
       </div>
       <p class="pref-foot" id="deloadFoot"></p>
 
@@ -2748,6 +3115,12 @@
       </svg>
       <span class="tab-label">Séances</span>
     </button>
+    <button class="tab-btn" id="tab-progres" onclick="switchTab('progres')">
+      <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>
+      </svg>
+      <span class="tab-label">Progrès</span>
+    </button>
     <button class="tab-btn" id="tab-nutrition" onclick="switchTab('nutrition')">
       <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 2a10 10 0 0 1 0 20 10 10 0 0 1 0-20z"/>
@@ -2826,6 +3199,13 @@
   </div>
 </div>
 
+<!-- ═══ RÉCOMPENSE (fin de séance, palier) ═══ -->
+<div class="reward" id="reward" role="dialog" aria-modal="true" aria-label="Récompense" inert>
+  <div class="reward-burst" id="rewardBurst" aria-hidden="true"></div>
+  <div class="reward-body" id="rewardBody"></div>
+  <div class="reward-actions"><button class="btn-start" id="rewardClose" onclick="closeReward()">Continuer</button></div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -2840,6 +3220,7 @@
     autoRest: true, restAdjust: 0, sound: true, countdown: true, voice: false, haptics: true, keepAwake: true,
     hrMax: null, hrRest: null, zoneMethod: 'max',
     deloadUntil: null, lastDeload: null,
+    game: true,
   };
   let settings = { ...DEFAULT_SETTINGS };
   try {
@@ -2992,6 +3373,7 @@
     if (name === 'nutrition') renderFood();
     if (name === 'fast') renderFast();
     if (name === 'seances') renderDashboard();
+    if (name === 'progres') renderProgress();
   }
 
   /* Jeu d'icônes — tracé unique, dans l'esprit SF Symbols. Aucune émoticône
@@ -3011,6 +3393,18 @@
     list:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>',
     history:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4M12 8v4l3 2"/></svg>',
     layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></svg>',
+    flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5c-3.9 0-7-2.8-7-6.6 0-2.9 1.7-5 3.4-6.6.4 1.6 1.3 2.6 2.4 3 0-3.4 1.6-6.3 4.2-7.8-.4 2.6.6 4.4 2.2 6.1 1.2 1.3 1.8 2.9 1.8 4.8 0 4.3-3.1 7.1-7 7.1z"/><path d="M12 21.5c-1.7 0-3-1.2-3-2.9 0-1.6 1.2-2.6 2.2-3.6.2 1 .8 1.5 1.4 1.7.9-.6 1.4-1.4 1.4-2.4 1.1 1.1 2 2.3 2 4.1 0 1.8-1.6 3.1-4 3.1z"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></svg>',
+    medal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="15" r="5.5"/><path d="M8.6 10.7L6 3h4l2 5 2-5h4l-2.6 7.7"/><path d="M12 12.8v4.4"/></svg>',
+    star:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>',
+    bolt:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6l1-8z"/></svg>',
+    crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8l4.5 4 4-7 4 7 4.5-4-1.8 10H5.3z"/><path d="M5.5 21h13"/></svg>',
+    sun:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6L6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>',
+    run:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14.5" cy="4.5" r="2"/><path d="M7 21l3.2-5.6 3.3 2.6V22M5.5 11.5L9 8.6l4.2.9 2.4 3.4 3 1M10.2 15.4l2.3-5.9"/></svg>',
+    calendar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 14.5l2 2 4-4"/></svg>',
+    lock:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9.5" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+    target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.2-7.5 9.5-4.3-1.3-7.5-4.9-7.5-9.5V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
   };
 
   const DAY_NAMES   = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
@@ -3463,19 +3857,25 @@
       if (!confirmQuit()) { history.pushState({ layer: 'player' }, ''); return; }
       layers.pop();
       closePlayer(true);
+    } else if (top === 'reward') {
+      layers.pop();
+      closeReward(true);
     }
   });
 
   function syncInert() {
     const modalOpen = document.getElementById('modal').classList.contains('open');
     const playerOpen = document.getElementById('player').classList.contains('open');
-    document.getElementById('app').inert = modalOpen || playerOpen;
-    document.getElementById('player').inert = !playerOpen || timerOpen();
+    const rewardOn = document.getElementById('reward').classList.contains('open');
+    document.getElementById('app').inert = modalOpen || playerOpen || rewardOn;
+    document.getElementById('player').inert = !playerOpen || timerOpen() || rewardOn;
+    document.getElementById('reward').inert = !rewardOn;
   }
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (timerOpen()) dismissTimer();
+    else if (document.getElementById('reward').classList.contains('open')) closeReward();
     else if (document.getElementById('modal').classList.contains('open')) closeModal();
   });
 
@@ -4649,6 +5049,8 @@
         </div>`;
     })() : '';
 
+    renderGameStrip();
+
     // Chiffres clés
     document.getElementById('kpiTotal').textContent = store.history.length;
     document.getElementById('kpiSets').textContent = compact(store.history.reduce((n, h) => n + (h.setsDone || 0), 0));
@@ -4944,6 +5346,7 @@
           dist: isDistance(ex.sets),
           drills: ex.drills ? ex.drills.map(d => ({ ...d, done: false })) : undefined,
           prev: previousValues(key, ex.name),
+          best: settings.game && prEligible(key, meta.type) ? bestValue(ex.name) : null,
           entries: Array.from({ length: deloadCount(meta.count) }, () => ({ done: false, value: '' })),
         };
       }),
@@ -4997,18 +5400,23 @@
 
     const unit = unitFor(ex.type);
     const rows = ex.entries.map((entry, i) => `
-      <div class="set-row ${entry.done ? 'done' : ''}" id="setRow${i}">
+      <div class="set-row ${entry.done ? 'done' : ''} ${isPr(ex, entry.value) ? 'pr' : ''}" id="setRow${i}">
         <span class="set-num">${ex.entries.length > 1 ? 'Série ' + (i + 1) : 'Série'}</span>
         <input class="set-input" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"
                placeholder="${hintFor(ex, i)}" aria-label="${unit}, série ${i + 1}"
                value="${entry.value}" oninput="setValue(${i}, this.value)"
                onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); if (!session.exercises[session.idx].entries[${i}].done) toggleSet(${i}); }">
         <span class="set-unit">${unit}</span>
+        <span class="pr-tag">Record</span>
         <button class="set-check" onclick="toggleSet(${i})" aria-pressed="${entry.done}" aria-label="Valider la série ${i + 1}">${ICONS.check}</button>
       </div>`).join('');
 
     const prevHint = prev.length
       ? `<div class="prev-hint">${ICONS.history}Dernière fois : <b>${prev.join(' · ')}</b> ${unit}</div>`
+      : '';
+
+    const prHint = ex.best != null
+      ? `<div class="prev-hint pr-hint">${ICONS.trophy}Record à battre : <b>${fmtNum(ex.best)}</b> ${unit} · +${XP.pr} XP</div>`
       : '';
 
     const holdBtn = ex.type === 'hold'
@@ -5042,6 +5450,7 @@
       ${drillBlock}
       <div class="player-sets-label caps">Séries — note tes ${unit}</div>
       ${prevHint}
+      ${prHint}
       ${rows}
       ${holdBtn}
       ${upNext}
@@ -5063,8 +5472,25 @@
 
   function setValue(i, val) {
     if (!session) return;
-    session.exercises[session.idx].entries[i].value = val;
+    const ex = session.exercises[session.idx];
+    ex.entries[i].value = val;
+    markPr(ex, i);
     saveActive();
+  }
+
+  // Une valeur au-dessus du meilleur score passé : la ligne passe en « record ».
+  function isPr(ex, value) {
+    if (ex.best == null) return false;
+    const v = numVal(value);
+    return v != null && v > ex.best;
+  }
+
+  function markPr(ex, i) {
+    const row = document.getElementById('setRow' + i);
+    if (!row) return;
+    const pr = isPr(ex, ex.entries[i].value);
+    if (pr && !row.classList.contains('pr')) vibrate([20, 40, 20]);
+    row.classList.toggle('pr', pr);
   }
 
   function toggleSet(i) {
@@ -5083,6 +5509,7 @@
     }
     row.classList.toggle('done', entry.done);
     row.querySelector('.set-check').setAttribute('aria-pressed', entry.done);
+    markPr(ex, i);
     // La suggestion de la série suivante peut dépendre de celle-ci.
     const nextInput = document.querySelector(`#setRow${i + 1} .set-input`);
     if (nextInput) nextInput.placeholder = hintFor(ex, i + 1);
@@ -5173,9 +5600,11 @@
     const totalSets = session.exercises.reduce((n, e) => n + e.entries.length, 0);
     if (setsDone === 0 && !confirm('Aucune série validée. Enregistrer quand même la séance ?')) return;
     const durationMin = Math.max(1, Math.round((Date.now() - session.startedAt) / 60000));
+    const before = settings.game ? computeGame(store.history) : null;
+    const entryId = Date.now();
 
     store.history.unshift({
-      id: Date.now(),
+      id: entryId,
       date: new Date().toISOString(),
       key: session.key,
       title: session.title,
@@ -5196,7 +5625,13 @@
 
     closePlayer();
     switchTab('seances');
-    toast(`Séance enregistrée — ${setsDone}/${totalSets} séries · ${durationMin} min`);
+    if (before) {
+      // Laisse le player se refermer (et l'historique revenir) avant d'ouvrir la récompense.
+      const after = gameState();
+      setTimeout(() => showReward(before, after, { entryId }), 380);
+    } else {
+      toast(`Séance enregistrée — ${setsDone}/${totalSets} séries · ${durationMin} min`);
+    }
   }
 
   /* ══════════════════════════════════════════════════════
@@ -6061,6 +6496,7 @@
     if (key === 'voice' && settings.voice) { unlockVoice(); speak('Annonces vocales activées'); }
     if (key === 'keepAwake' && !settings.keepAwake) releaseWakeLock();
     if (key === 'name') renderDashboard();
+    if (key === 'game') { applyGameVisibility(); renderDashboard(); }
     renderSettings();
   }
 
@@ -6107,6 +6543,718 @@
     });
   })();
 
+  /* ══════════════════════════════════════════════════════
+     MODE JEU — niveau, série, quêtes, records, compétences
+     Tout est recalculé à partir de l'historique (store.history),
+     des activités importées (sync) et des paliers cochés (game) :
+     rien n'est stocké en double, une restauration redonne le même
+     niveau, et l'historique d'avant la mise à jour compte déjà.
+     Principes (sources dans RECHERCHES.md, section Gamification) :
+     - l'XP paie ce qui est réellement fait (séries validées,
+       records battus), pas un tapotement ;
+     - une seule séance par jour rapporte : s'entraîner deux fois
+       le même jour ne donne rien de plus ;
+     - le Shabbat ne rapporte rien et ne casse jamais la série ;
+     - un joker, gagné à chaque semaine validée, répare un jour
+       manqué : une série cassée démotive, une série réparable
+       beaucoup moins (Silverman & Barasch 2023) ;
+     - les succès sont des repères, pas une monnaie : ils ne
+       donnent pas d'XP.
+     ══════════════════════════════════════════════════════ */
+  const GAME_KEY = 'planche_os_game_v1';
+  let game = { skills: {} };
+
+  function loadGame() {
+    try {
+      const g = JSON.parse(localStorage.getItem(GAME_KEY) || 'null');
+      if (g && typeof g === 'object' && g.skills && typeof g.skills === 'object') game = { skills: g.skills };
+    } catch (e) { /* données de jeu illisibles : on repart de zéro */ }
+  }
+
+  function saveGame() {
+    try { localStorage.setItem(GAME_KEY, JSON.stringify(game)); } catch (e) { toast('Sauvegarde impossible (stockage plein)'); }
+    gameCache = null;
+  }
+
+  const XP = { session: 50, set: 5, full: 25, pr: 20, bonus: 15, synced: 60, week: 100 };
+  const WEEK_GOAL = 5;     // jours sur 6 pour valider la semaine
+  const MAX_JOKERS = 2;
+  const START_JOKERS = 1;
+  const OPTIONAL_RE = /optionnelle|^Micro-dose/i;
+
+  const RANKS = [[1, 'Recrue'], [5, 'Initié'], [10, 'Athlète'], [15, 'Acrobate'], [20, 'Gymnaste'], [25, 'Élite'], [30, 'Maître'], [40, 'Légende']];
+
+  function rankFor(lvl) {
+    let r = RANKS[0][1];
+    for (const [l, n] of RANKS) if (lvl >= l) r = n;
+    return r;
+  }
+
+  // XP pour passer du niveau n au suivant : 300, 450, 600… Une semaine
+  // pleine rapporte ~1 500 XP : quelques niveaux le premier mois, puis
+  // un niveau toutes les une à deux semaines.
+  function levelNeed(lvl) { return 300 + 150 * (lvl - 1); }
+
+  function levelInfo(xp) {
+    let lvl = 1, base = 0;
+    while (xp >= base + levelNeed(lvl)) { base += levelNeed(lvl); lvl++; }
+    const need = levelNeed(lvl);
+    return { lvl, into: xp - base, need, frac: (xp - base) / need, rank: rankFor(lvl) };
+  }
+
+  function numVal(v) {
+    const n = parseFloat(String(v).replace(',', '.'));
+    return Number.isFinite(n) && n > 0 && n < 1000 ? n : null;
+  }
+
+  // Records : reps et tenues des séances de force. Les blocs au temps
+  // (mobilité, handstand, course) et les fractions ne s'y prêtent pas.
+  function prEligible(key, type) {
+    return (type === 'reps' || type === 'hold') && !RUN_KEYS.includes(key);
+  }
+
+  function fmtNum(n) { return String(Math.round(n * 10) / 10).replace('.', ','); }
+  function fmtXp(n) { return n.toLocaleString('fr-FR'); }
+
+  /* ── Arbre de compétences ──
+     Paliers dans l'ordre, cochés à la main quand ils sont tenus en
+     forme stricte. Le chiffre est la phase du programme (cartes
+     « Phases de progression ») dont le palier est un objectif. */
+  const SKILL_TREE = [
+    { id: 'planche', name: 'Planche', items: [
+      ['pl1', 'Frog stand 30 s'],
+      ['pl2', 'Tuck planche 10 s'],
+      ['pl3', 'Tuck planche 15 s × 3 séries propres', 1],
+      ['pl4', 'Advanced tuck 8 s', 1],
+      ['pl5', 'Advanced tuck 12-15 s × 3 séries', 2],
+      ['pl6', 'Straddle planche 5 s contrôlé', 2],
+      ['pl7', 'Straddle planche 10 s', 3],
+      ['pl8', 'Full planche 2-3 s contrôlé', 3],
+    ] },
+    { id: 'hs', name: 'Handstand', items: [
+      ['hs1', 'Handstand ventre au mur 60 s'],
+      ['hs2', 'Freestanding 10 s'],
+      ['hs3', 'Freestanding 30 s', 1],
+      ['hs4', 'Freestanding 60 s'],
+    ] },
+    { id: 'hspu', name: 'HSPU', items: [
+      ['hp1', 'Pike HSPU pieds surélevés 3 × 8'],
+      ['hp2', 'Wall HSPU négatif contrôlé 4 × 5 (descente 4-5 s)', 1],
+      ['hp3', 'Wall HSPU strict 3 × 5 amplitude complète', 2],
+      ['hp4', 'Deficit HSPU (10-15 cm) 3 × 5', 3],
+      ['hp5', 'Freestanding HSPU, 1 rep'],
+    ] },
+    { id: 'fl', name: 'Front lever', items: [
+      ['fl1', 'Tuck front lever 4 × 10 s'],
+      ['fl2', 'Advanced tuck front lever 10 s'],
+      ['fl3', 'Straddle front lever 5 s'],
+      ['fl4', 'Full front lever 3 s'],
+    ] },
+    { id: 'mu', name: 'Muscle-up', items: [
+      ['mu1', 'Négatif lent 5-7 s, 3 × 3'],
+      ['mu2', 'Premier ring muscle-up strict'],
+      ['mu3', 'Ring muscle-up 3 × 3'],
+      ['mu4', '5 muscle-ups enchaînés'],
+    ] },
+    { id: 'core', name: 'Jambes & gainage', items: [
+      ['lg1', 'Pistol squat 5 / jambe'],
+      ['lg2', 'Nordic curl 5 reps contrôlées'],
+      ['lg3', 'L-sit 30 s'],
+      ['lg4', 'Dragon flag 3 × 6'],
+    ] },
+    { id: 'run', name: 'Course', items: [
+      ['rn1', '5 km sans t\'arrêter'],
+      ['rn2', '5 km sous 25 min'],
+      ['rn3', '10 km en zone 2'],
+    ] },
+  ];
+  const SKILL_LIST = SKILL_TREE.flatMap(t => t.items.map((it, i) => ({
+    id: it[0], name: it[1], phase: it[2] || null, track: t.id, idx: i, xp: 100 + 75 * i,
+  })));
+  const SKILL_BY_ID = Object.fromEntries(SKILL_LIST.map(s => [s.id, s]));
+  // Ordre des objectifs dans les cartes « Phases de progression » de l'accueil.
+  const PHASE_TARGET_IDS = ['pl3', 'pl4', 'hs3', 'hp2', 'pl5', 'pl6', 'hp3', 'pl7', 'pl8', 'hp4'];
+
+  /* ── Quêtes de la semaine ──
+     Trois par semaine : « semaine pleine » plus deux qui tournent.
+     Toutes se font dans le programme tel qu'il est : aucune ne
+     demande une séance en plus ni de toucher au Shabbat. */
+  const QUESTS = {
+    six:   { icon: 'calendar', title: 'Semaine pleine', desc: 'Les 6 séances, Shabbat au repos', goal: 6, xp: 150, val: c => c.days },
+    pr:    { icon: 'trophy', title: 'Chasseur de records', desc: 'Bats 2 records personnels', goal: 2, xp: 100, val: c => c.prs },
+    full:  { icon: 'star', title: 'Sans impasse', desc: 'Une séance validée à 100 %', goal: 1, xp: 75, val: c => c.full },
+    micro: { icon: 'target', title: 'Équilibre du soir', desc: '3 micro-doses du soir cochées', goal: 3, xp: 75, val: c => c.micro },
+    mob:   { icon: 'layers', title: 'Articulations prêtes', desc: '4 blocs de mobilité validés', goal: 4, xp: 75, val: c => c.mob },
+    run3:  { icon: 'run', title: 'Troisième sortie', desc: 'La course facile optionnelle du dimanche', goal: 1, xp: 75, val: c => c.optRun },
+    early: { icon: 'sun', title: 'Lève-tôt', desc: '4 séances commencées avant 8 h', goal: 4, xp: 75, val: c => c.early },
+  };
+  const QUEST_POOL = ['pr', 'full', 'micro', 'mob', 'run3', 'early'];
+
+  function questsFor(weekStart) {
+    const w = Math.round(weekStart.getTime() / (7 * DAY_MS));
+    const n = QUEST_POOL.length;
+    const at = i => QUEST_POOL[((i % n) + n) % n];
+    return ['six', at(w), at(w + 3)];
+  }
+
+  /* ── Succès : des repères, sans XP ── */
+  const BADGES = [
+    { id: 'first', icon: 'bolt', name: 'Premier pas', desc: 'Première séance', test: s => [s.sessions, 1] },
+    { id: 's10', icon: 'medal', name: 'Régulier', desc: '10 séances', test: s => [s.sessions, 10] },
+    { id: 's50', icon: 'medal', name: 'Habitué', desc: '50 séances', test: s => [s.sessions, 50] },
+    { id: 's100', icon: 'medal', name: 'Centurion', desc: '100 séances', test: s => [s.sessions, 100] },
+    { id: 's250', icon: 'crown', name: 'Inarrêtable', desc: '250 séances', test: s => [s.sessions, 250] },
+    { id: 'sets1k', icon: 'layers', name: 'Mille séries', desc: '1 000 séries validées', test: s => [s.sets, 1000] },
+    { id: 'tour', icon: 'star', name: 'Tour complet', desc: 'Les 6 séances faites au moins une fois', test: s => [s.keys, 6] },
+    { id: 'week1', icon: 'calendar', name: 'Semaine validée', desc: '5 séances sur 6 en une semaine', test: s => [s.weeksValid, 1] },
+    { id: 'weeks4', icon: 'calendar', name: 'Un mois solide', desc: '4 semaines validées d\'affilée', test: s => [s.bestWeekStreak, 4] },
+    { id: 'weeks12', icon: 'shield', name: 'Trimestre de fer', desc: '12 semaines validées d\'affilée', test: s => [s.bestWeekStreak, 12] },
+    { id: 'streak7', icon: 'flame', name: 'Sur la lancée', desc: 'Série de 7 jours', test: s => [s.bestStreak, 7] },
+    { id: 'streak30', icon: 'flame', name: 'Flamme éternelle', desc: 'Série de 30 jours', test: s => [s.bestStreak, 30] },
+    { id: 'pr1', icon: 'trophy', name: 'Premier record', desc: 'Un record personnel battu', test: s => [s.prCount, 1] },
+    { id: 'pr10', icon: 'trophy', name: 'Collectionneur', desc: '10 records battus', test: s => [s.prCount, 10] },
+    { id: 'pr50', icon: 'trophy', name: 'Briseur de plafonds', desc: '50 records battus', test: s => [s.prCount, 50] },
+    { id: 'early10', icon: 'sun', name: 'Lève-tôt', desc: '10 séances commencées avant 8 h', test: s => [s.early, 10] },
+    { id: 'run10', icon: 'run', name: 'Coureur', desc: '10 courses', test: s => [s.runs, 10] },
+    { id: 'skill1', icon: 'target', name: 'Premier palier', desc: 'Un palier de l\'arbre validé', test: s => [s.skills, 1] },
+    { id: 'skill10', icon: 'target', name: 'Arbre en fleur', desc: '10 paliers validés', test: s => [s.skills, 10] },
+    { id: 'lvl10', icon: 'star', name: 'Athlète', desc: 'Niveau 10', test: s => [s.level.lvl, 10] },
+    { id: 'planche', icon: 'crown', name: 'Full planche', desc: 'L\'objectif n°1, atteint', test: s => [game.skills.pl8 ? 1 : 0, 1] },
+  ];
+
+  function badgesEarned(s) {
+    return BADGES.filter(b => { const [v, g] = b.test(s); return v >= g; }).map(b => b.id);
+  }
+
+  /* ── Calcul de l'état du jeu ── */
+  let gameCache = null;
+
+  function gameState() {
+    const h0 = store.history[0];
+    const sig = [store.history.length, h0 && h0.id, sync.workouts.length, Object.keys(game.skills).join(','), dayKey(new Date())].join('|');
+    if (gameCache && gameCache.sig === sig) return gameCache.s;
+    const s = computeGame(store.history);
+    gameCache = { sig, s };
+    return s;
+  }
+
+  function computeGame(hist, now = new Date()) {
+    const entries = hist.filter(h => h && h.date && !isNaN(new Date(h.date)))
+      .slice().sort((a, b) => new Date(a.date) - new Date(b.date));
+    const best = {};        // record par exercice
+    const entryInfo = {};   // id → { xp, parts, prs, sat }
+    const dayXp = {};       // jour → XP de la meilleure séance du jour
+    const doneDays = new Set();
+    const weeks = {};       // début de semaine → agrégats pour les quêtes
+    let prCount = 0, sets = 0, early = 0, runs = 0;
+    const keys = new Set();
+
+    const weekOf = d => dayKey(startOfWeek(d));
+    const wk = d => {
+      const k = weekOf(d);
+      return weeks[k] || (weeks[k] = { prs: 0, full: 0, micro: 0, mob: 0, optRun: 0, early: 0 });
+    };
+
+    for (const h of entries) {
+      const d = new Date(h.date);
+      const sat = d.getDay() === 6;
+      const prs = [];
+      for (const e of h.exercises || []) {
+        if (!prEligible(h.key, e.type)) continue;
+        const vals = (e.values || []).map(numVal).filter(v => v != null);
+        if (!vals.length) continue;
+        const top = Math.max(...vals);
+        const prev = best[e.name];
+        if (prev && top > prev.value) prs.push({ name: e.name, type: e.type, value: top, prev: prev.value });
+        if (!prev || top > prev.value) best[e.name] = { value: top, type: e.type, date: h.date };
+      }
+      const names = (h.exercises || []).map(e => e.name);
+      const optional = names.filter(n => OPTIONAL_RE.test(n)).length;
+      const done = h.setsDone || 0;
+      const total = h.totalSets || 0;
+      const started = new Date(d.getTime() - (h.durationMin || 0) * 60000);
+      const isEarly = started.getHours() < 8;
+
+      const parts = [];
+      if (!sat) {
+        parts.push(['Séance terminée', XP.session]);
+        if (done) parts.push([`${done} série${done > 1 ? 's' : ''} validée${done > 1 ? 's' : ''}`, XP.set * Math.min(done, total || done)]);
+        if (total && done / total >= 0.9) parts.push(['Séance complète', XP.full]);
+        if (prs.length) parts.push([`${prs.length} record${prs.length > 1 ? 's' : ''} battu${prs.length > 1 ? 's' : ''}`, XP.pr * prs.length]);
+        if (optional) parts.push([`${optional} bloc${optional > 1 ? 's' : ''} optionnel${optional > 1 ? 's' : ''}`, XP.bonus * optional]);
+      }
+      const xp = parts.reduce((n, p) => n + p[1], 0);
+      entryInfo[h.id] = { xp, parts, prs, sat };
+
+      const dk = dayKey(d);
+      if (!sat) {
+        dayXp[dk] = Math.max(dayXp[dk] || 0, xp);
+        doneDays.add(dk);
+        const w = wk(d);
+        w.prs += prs.length;
+        if (total && done >= total) w.full++;
+        if (names.some(n => /^Micro-dose/i.test(n))) w.micro++;
+        if (names.some(n => /^Mobilité/i.test(n))) w.mob++;
+        if (names.some(n => /^Course facile/i.test(n))) w.optRun++;
+        if (isEarly) w.early++;
+      }
+      prCount += prs.length;
+      sets += done;
+      keys.add(h.key);
+      if (isEarly) early++;
+      if (RUN_KEYS.includes(h.key)) runs++;
+    }
+
+    // Activités importées (montre, Santé) : comptent le jour prévu si
+    // aucune séance n'a été enregistrée dans l'app ce jour-là.
+    for (const w of sync.workouts || []) {
+      const d = new Date(w.start);
+      if (isNaN(d) || d.getDay() === 6) continue;
+      const key = sessionForDay(d.getDay());
+      const want = RUN_KEYS.includes(key) ? ['run'] : ['strength', 'hiit', 'other'];
+      if (!want.includes(w.type)) continue;
+      const dk = dayKey(d);
+      if (doneDays.has(dk)) continue;
+      doneDays.add(dk);
+      dayXp[dk] = XP.synced;
+      if (w.type === 'run') runs++;
+    }
+
+    // Rejoue chaque jour depuis la première activité : série, jokers,
+    // semaines validées.
+    const status = {};
+    const todayK = dayKey(now);
+    let streak = 0, bestStreak = 0, jokers = START_JOKERS, jokersUsed = 0;
+    let weekStreak = 0, bestWeekStreak = 0, weeksValid = 0, weekXp = 0;
+    const weekValid = {};
+    const sorted = [...doneDays].sort();
+    let firstDay = null;
+    if (sorted.length) {
+      firstDay = keyToDate(sorted[0]);
+      const end = new Date(now);
+      end.setHours(0, 0, 0, 0);
+      let curWeek = null, count = 0, valid = false;
+      for (let d = new Date(firstDay); d <= end; d.setDate(d.getDate() + 1)) {
+        const dk = dayKey(d);
+        const w = weekOf(d);
+        if (w !== curWeek) {
+          if (curWeek !== null && !valid) weekStreak = 0;
+          curWeek = w; count = 0; valid = false;
+        }
+        if (d.getDay() === 6) { status[dk] = 'rest'; continue; }
+        if (doneDays.has(dk)) {
+          status[dk] = 'done';
+          streak++;
+          bestStreak = Math.max(bestStreak, streak);
+          count++;
+          if (!valid && count >= WEEK_GOAL) {
+            valid = true;
+            weeksValid++;
+            weekStreak++;
+            bestWeekStreak = Math.max(bestWeekStreak, weekStreak);
+            jokers = Math.min(MAX_JOKERS, jokers + 1);
+            weekXp += XP.week;
+            weekValid[w] = true;
+          }
+        } else if (dk === todayK) {
+          status[dk] = 'today';
+        } else if (jokers > 0) {
+          jokers--;
+          jokersUsed++;
+          status[dk] = 'jk';
+        } else {
+          status[dk] = 'miss';
+          streak = 0;
+        }
+      }
+    }
+
+    // Quêtes : évaluées pour chaque semaine où il s'est passé quelque chose,
+    // et pour la semaine en cours (affichage).
+    const curWeekK = weekOf(now);
+    const questWeeks = new Set([...Object.keys(weeks), ...sorted.map(k => weekOf(keyToDate(k))), curWeekK]);
+    const quests = {};
+    let questXp = 0;
+    for (const wkK of questWeeks) {
+      const ws = keyToDate(wkK);
+      let days = 0;
+      for (let i = 0; i < 6; i++) {
+        const d = new Date(ws);
+        d.setDate(d.getDate() + i);
+        if (doneDays.has(dayKey(d))) days++;
+      }
+      const ctx = { ...(weeks[wkK] || { prs: 0, full: 0, micro: 0, mob: 0, optRun: 0, early: 0 }), days };
+      quests[wkK] = questsFor(ws).map(id => {
+        const q = QUESTS[id];
+        const val = Math.min(q.goal, q.val(ctx));
+        const done = val >= q.goal;
+        if (done) questXp += q.xp;
+        return { id, val, done };
+      });
+    }
+
+    let skillXp = 0, skills = 0;
+    for (const id of Object.keys(game.skills)) {
+      if (SKILL_BY_ID[id]) { skillXp += SKILL_BY_ID[id].xp; skills++; }
+    }
+    const daysXp = Object.values(dayXp).reduce((n, x) => n + x, 0);
+    const xp = daysXp + weekXp + questXp + skillXp;
+
+    const s = {
+      xp, level: levelInfo(xp), parts: { daysXp, weekXp, questXp, skillXp },
+      streak, bestStreak, jokers, jokersUsed, weekStreak, bestWeekStreak, weeksValid, weekValid,
+      status, firstDay, best, entryInfo, quests, curWeekK,
+      sessions: entries.length, sets, prCount, early, runs, keys: keys.size, skills,
+    };
+    s.badges = badgesEarned(s);
+    return s;
+  }
+
+  function bestValue(name) {
+    const b = gameState().best[name];
+    return b ? b.value : null;
+  }
+
+  /* ── Rendu ── */
+  function ringSvg(frac, r, cls = '') {
+    const c = 2 * Math.PI * r;
+    const size = 2 * r + 10;
+    return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true" class="${cls}">
+      <circle class="trk" cx="${size / 2}" cy="${size / 2}" r="${r}"/>
+      <circle class="prg" cx="${size / 2}" cy="${size / 2}" r="${r}" stroke-dasharray="${c.toFixed(2)}" stroke-dashoffset="${(c * (1 - Math.max(0, Math.min(1, frac)))).toFixed(2)}"/>
+    </svg>`;
+  }
+
+  function applyGameVisibility() {
+    document.getElementById('tab-progres').hidden = !settings.game;
+    if (!settings.game && document.getElementById('page-progres').classList.contains('active')) switchTab('seances');
+  }
+
+  function renderGameStrip() {
+    const wrap = document.getElementById('gameStrip');
+    if (!settings.game) { wrap.innerHTML = ''; renderPhaseTargets(null); return; }
+    const s = gameState();
+    const L = s.level;
+    const q = s.quests[s.curWeekK] || [];
+    const qDone = q.filter(x => x.done).length;
+    wrap.innerHTML = `
+      <button class="game-strip" onclick="switchTab('progres')" aria-label="Niveau ${L.lvl}, ${L.rank}. Série de ${s.streak} jours. Ouvrir la progression">
+        <div class="gs-ring">${ringSvg(L.frac, 20)}<b>${L.lvl}</b></div>
+        <div class="gs-main">
+          <div class="gs-rank caps">Niveau ${L.lvl} · ${L.rank}</div>
+          <div class="xp-bar"><i style="width:${(L.frac * 100).toFixed(1)}%"></i></div>
+          <div class="gs-sub">${fmtXp(L.into)} / ${fmtXp(L.need)} XP · quêtes ${qDone}/${q.length}</div>
+        </div>
+        <div class="gs-streak ${s.streak ? '' : 'cold'}">${ICONS.flame}<b>${s.streak}</b><span>${s.streak > 1 ? 'jours' : 'jour'}</span></div>
+      </button>`;
+    renderPhaseTargets(s);
+  }
+
+  // Coche les objectifs atteints dans les cartes « Phases » de l'accueil
+  // et déplace la mise en avant sur la phase en cours.
+  function renderPhaseTargets(s) {
+    const targets = document.querySelectorAll('#phasesContent .phase-target');
+    targets.forEach((el, i) => el.classList.toggle('done', !!(s && game.skills[PHASE_TARGET_IDS[i]])));
+    const cards = document.querySelectorAll('#phasesContent .phase-card');
+    const cur = s ? currentPhase() : 1;
+    cards.forEach((card, i) => {
+      const on = i + 1 === cur;
+      card.classList.toggle('phase-current', on);
+      card.querySelector('.phase-badge').classList.toggle('phase-badge-dim', !on);
+      const p = card.querySelector('.phase-period');
+      p.textContent = p.textContent.replace(/ · (En cours|Terminée)$/, '') + (on ? ' · En cours' : i + 1 < cur ? ' · Terminée' : '');
+    });
+  }
+
+  function phaseProgress(n) {
+    const ids = SKILL_LIST.filter(x => x.phase === n).map(x => x.id);
+    return { done: ids.filter(id => game.skills[id]).length, total: ids.length };
+  }
+
+  function currentPhase() {
+    for (const n of [1, 2, 3]) {
+      const p = phaseProgress(n);
+      if (p.done < p.total) return n;
+    }
+    return 3;
+  }
+
+  function renderProgress() {
+    if (!settings.game) return;
+    const s = gameState();
+    const L = s.level;
+    const name = settings.name.trim();
+    document.getElementById('progEyebrow').textContent = name ? `Le parcours de ${name}` : 'Ton parcours';
+
+    // Niveau
+    const next = RANKS.find(([l]) => l > L.lvl);
+    document.getElementById('lvlHero').innerHTML = `
+      <div class="hero">
+        <div class="lvl-hero">
+          <div class="lvl-ring">${ringSvg(L.frac, 46)}<div><small>NIVEAU</small><b>${L.lvl}</b></div></div>
+          <div class="lvl-main">
+            <div class="hero-eyebrow caps">${fmtXp(s.xp)} XP au total</div>
+            <div class="hero-title">${L.rank}</div>
+            <div class="xp-bar"><i style="width:${(L.frac * 100).toFixed(1)}%"></i></div>
+            <div class="lvl-next">${fmtXp(L.need - L.into)} XP avant le niveau ${L.lvl + 1}${next ? ` · ${next[1]} au niveau ${next[0]}` : ''}</div>
+          </div>
+        </div>
+        <div class="lvl-stats">
+          <div><b>${s.sessions}</b><span>séances</span></div>
+          <div><b>${s.prCount}</b><span>records</span></div>
+          <div><b>${s.weeksValid}</b><span>semaines validées</span></div>
+        </div>
+      </div>`;
+
+    // Série et calendrier
+    const jokers = Array.from({ length: MAX_JOKERS }, (_, i) =>
+      `<span class="joker ${i < s.jokers ? '' : 'empty'}" title="Joker">${ICONS.shield}</span>`).join('');
+    const hot = s.streak >= 3;
+    document.getElementById('streakCard').innerHTML = `
+      <div class="streak-card">
+        <div class="streak-top">
+          <div class="streak-flame ${s.streak ? (hot ? 'hot' : '') : 'cold'}">${ICONS.flame}</div>
+          <div>
+            <div class="streak-num num">${s.streak}<small>${s.streak > 1 ? 'jours' : 'jour'} de suite</small></div>
+            <div class="streak-sub">Record : ${s.bestStreak} j · ${s.weekStreak} semaine${s.weekStreak > 1 ? 's' : ''} validée${s.weekStreak > 1 ? 's' : ''} d'affilée</div>
+          </div>
+          <div class="jokers" aria-label="${s.jokers} joker${s.jokers > 1 ? 's' : ''} sur ${MAX_JOKERS}">${jokers}</div>
+        </div>
+        ${heatmapHtml(s)}
+        <p class="streak-foot">Le Shabbat ne compte jamais : il ne casse pas la série. Un joker répare automatiquement un jour manqué ; tu en gagnes un à chaque semaine validée (${WEEK_GOAL} séances sur 6), ${MAX_JOKERS} au maximum.</p>
+      </div>`;
+
+    // Quêtes
+    const ws = startOfWeek(new Date());
+    const daysLeft = 6 - new Date().getDay();
+    document.getElementById('questReset').textContent = daysLeft > 0 ? `encore ${daysLeft} j` : 'nouvelles demain';
+    const q = s.quests[s.curWeekK] || questsFor(ws).map(id => ({ id, val: 0, done: false }));
+    document.getElementById('questList').innerHTML = q.map(x => {
+      const Q = QUESTS[x.id];
+      return `<div class="quest ${x.done ? 'done' : ''}">
+          <div class="quest-ico">${x.done ? ICONS.check : ICONS[Q.icon]}</div>
+          <div class="quest-main">
+            <div class="quest-title">${Q.title}</div>
+            <div class="quest-desc">${Q.desc}</div>
+            <div class="xp-bar"><i style="width:${(x.val / Q.goal * 100).toFixed(0)}%"></i></div>
+          </div>
+          <div class="quest-xp">+${Q.xp} XP<small>${x.val} / ${Q.goal}</small></div>
+        </div>`;
+    }).join('');
+
+    // Phases + arbre
+    const cur = currentPhase();
+    document.getElementById('phaseSteps').innerHTML = [1, 2, 3].map(n => {
+      const p = phaseProgress(n);
+      const cls = p.done === p.total ? 'complete' : n === cur ? 'current' : '';
+      return `<div class="phase-step ${cls}"><b>Phase ${n}</b><span>${p.done}/${p.total} objectifs</span>
+        <div class="xp-bar"><i style="width:${(p.done / p.total * 100).toFixed(0)}%"></i></div></div>`;
+    }).join('');
+    document.getElementById('skillTree').innerHTML = SKILL_TREE.map(t => {
+      const items = SKILL_LIST.filter(x => x.track === t.id);
+      const done = items.filter(x => game.skills[x.id]).length;
+      return `<div class="skill-track">
+          <div class="skill-head"><b>${t.name}</b><span>${done}/${items.length}</span></div>
+          ${items.map((x, i) => {
+            const isDone = !!game.skills[x.id];
+            const isNext = !isDone && (i === 0 || game.skills[items[i - 1].id]);
+            const cls = isDone ? 'done' : isNext ? 'next' : 'locked';
+            const meta = isDone ? `Validé le ${new Date(game.skills[x.id]).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}`
+              : isNext ? 'Prochain palier · touche quand c\'est tenu' : 'Verrouillé';
+            return `<button class="skill-node ${cls}" onclick="toggleSkill('${x.id}')" aria-label="${x.name}, ${meta}">
+                <span class="skill-dot">${isDone ? ICONS.check : isNext ? ICONS.target : ICONS.lock}</span>
+                <span class="skill-txt"><span class="skill-name">${x.name}${x.phase ? `<span class="skill-ph">P${x.phase}</span>` : ''}</span><span class="skill-meta" style="display:block">${meta}</span></span>
+                <span class="skill-xp">+${x.xp}</span>
+              </button>`;
+          }).join('')}
+        </div>`;
+    }).join('');
+
+    // Records
+    const recs = Object.entries(s.best)
+      .sort((a, b) => new Date(b[1].date) - new Date(a[1].date)).slice(0, 10);
+    document.getElementById('recordList').innerHTML = recs.length ? `<div class="pref-group">${recs.map(([n, r]) => `
+        <div class="rec-row">
+          <span class="rec-ico">${ICONS.trophy}</span>
+          <div class="rec-main"><div class="rec-name">${n}</div><div class="rec-date">${new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</div></div>
+          <div class="rec-val">${fmtNum(r.value)}<small>${unitFor(r.type)}</small></div>
+        </div>`).join('')}</div>`
+      : `<div class="pref-group"><p class="game-empty">Note tes reps et tes secondes pendant les séances : la meilleure série de chaque exercice devient ton record, et le battre rapporte ${XP.pr} XP.</p></div>`;
+
+    // Succès
+    document.getElementById('badgeCount').textContent = `${s.badges.length} / ${BADGES.length}`;
+    document.getElementById('badgeGrid').innerHTML = BADGES.map(b => {
+      const [v, g] = b.test(s);
+      const got = v >= g;
+      return `<div class="badge-card ${got ? '' : 'locked'}">
+          <div class="badge-ico">${got ? ICONS[b.icon] : ICONS.lock}</div>
+          <div class="badge-name">${b.name}</div>
+          <div class="badge-desc">${b.desc}</div>
+          ${!got && g > 1 ? `<div class="xp-bar badge-prog"><i style="width:${Math.min(100, v / g * 100).toFixed(0)}%"></i></div>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  // 16 semaines, une colonne par semaine (dimanche en haut).
+  function heatmapHtml(s) {
+    const WEEKS = 16;
+    const start = startOfWeek(new Date());
+    start.setDate(start.getDate() - 7 * (WEEKS - 1));
+    const todayK = dayKey(new Date());
+    const cells = [];
+    for (let i = 0; i < WEEKS * 7; i++) {
+      const d = new Date(start);
+      d.setDate(d.getDate() + i);
+      const k = dayKey(d);
+      let cls = s.status[k] || (d.getDay() === 6 ? 'rest' : 'none');
+      if (k > todayK) cls = d.getDay() === 6 ? 'rest' : 'future';
+      if (k === todayK && cls !== 'done') cls = 'today';
+      cells.push(`<i class="${cls}" title="${d.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' })}"></i>`);
+    }
+    const legend = (style, label) => `<span><i style="${style}"></i>${label}</span>`;
+    return `<div class="heat" role="img" aria-label="Calendrier des ${WEEKS} dernières semaines">
+        <div class="heat-days">${['D', 'L', 'M', 'M', 'J', 'V', 'S'].map(x => `<span>${x}</span>`).join('')}</div>
+        <div class="heat-grid">${cells.join('')}</div>
+      </div>
+      <div class="heat-legend">
+        ${legend('background:var(--accent)', 'Séance')}
+        ${legend('box-shadow:inset 0 0 0 1.5px var(--accent)', 'Joker')}
+        ${legend('background:repeating-linear-gradient(135deg,var(--fill) 0 2px,transparent 2px 4px)', 'Shabbat')}
+        ${legend('background:var(--fill);box-shadow:inset 0 0 0 1px rgba(229,72,77,.45)', 'Manqué')}
+      </div>`;
+  }
+
+  /* ── Paliers de l'arbre ── */
+  function toggleSkill(id) {
+    const sk = SKILL_BY_ID[id];
+    if (!sk) return;
+    const items = SKILL_LIST.filter(x => x.track === sk.track);
+    if (game.skills[id]) {
+      const after = items[sk.idx + 1];
+      if (after && game.skills[after.id]) { toast('Retire d\'abord le palier suivant'); return; }
+      if (!confirm(`Retirer « ${sk.name} » de tes paliers validés ?`)) return;
+      delete game.skills[id];
+      saveGame();
+      renderProgress();
+      renderGameStrip();
+      return;
+    }
+    const prev = items[sk.idx - 1];
+    if (prev && !game.skills[prev.id]) { toast(`D'abord : ${prev.name}`); return; }
+    if (!confirm(`Valider « ${sk.name} » ?\n\nCoche-le seulement s'il est tenu en forme stricte, sans tricher sur la position : c'est ta progression réelle que l'arbre suit.`)) return;
+    const before = computeGame(store.history);
+    game.skills[id] = new Date().toISOString();
+    saveGame();
+    renderProgress();
+    renderGameStrip();
+    showReward(before, gameState(), { skill: sk });
+  }
+
+  /* ── Écran de récompense ── */
+  function rewardOpen() { return document.getElementById('reward').classList.contains('open'); }
+
+  function showReward(before, after, { entryId = null, skill = null } = {}) {
+    const gained = after.xp - before.xp;
+    const up = after.level.lvl > before.level.lvl;
+    const rankUp = after.level.rank !== before.level.rank;
+    const lines = [];
+    let prs = [];
+    if (entryId != null) {
+      const info = after.entryInfo[entryId];
+      if (info && info.sat) {
+        lines.push(['Shabbat : pas d\'XP, le repos fait partie du programme', 0, true]);
+      } else if (info) {
+        const capped = info.xp > 0 && after.parts.daysXp - before.parts.daysXp < info.xp;
+        if (capped) lines.push(['Déjà une séance aujourd\'hui : seule la meilleure compte', after.parts.daysXp - before.parts.daysXp, true]);
+        else info.parts.forEach(p => lines.push(p));
+        prs = info.prs;
+      }
+    }
+    if (skill) lines.push([`Palier validé : ${skill.name}`, skill.xp]);
+    if (after.weeksValid > before.weeksValid) {
+      lines.push([`Semaine validée${after.jokers > before.jokers ? ' · joker gagné' : ''}`, XP.week]);
+    }
+    const qb = before.quests[after.curWeekK] || [];
+    (after.quests[after.curWeekK] || []).forEach(x => {
+      const was = qb.find(y => y.id === x.id);
+      if (x.done && !(was && was.done)) lines.push([`Quête : ${QUESTS[x.id].title}`, QUESTS[x.id].xp]);
+    });
+    const newBadges = after.badges.filter(id => !before.badges.includes(id)).map(id => BADGES.find(b => b.id === id));
+    const L = after.level;
+    const startFrac = up ? 0 : before.level.frac;
+
+    document.getElementById('rewardBody').innerHTML = `
+      <div class="rw-eyebrow caps">${skill ? 'Nouveau palier' : 'Séance terminée'}</div>
+      <div class="rw-xp num">+<span id="rwXp">0</span><small>XP</small></div>
+      ${up ? `<div class="rw-levelup">Niveau ${L.lvl} atteint${rankUp ? ` · tu deviens ${L.rank}` : ''}</div>` : ''}
+      <div class="rw-level">
+        <div class="gs-ring">${ringSvg(startFrac, 20)}<b>${L.lvl}</b></div>
+        <div class="gs-main">
+          <div class="gs-rank caps">Niveau ${L.lvl} · ${L.rank}</div>
+          <div class="xp-bar"><i id="rwBar" style="width:${(startFrac * 100).toFixed(1)}%"></i></div>
+          <div class="gs-sub">${fmtXp(L.into)} / ${fmtXp(L.need)} XP</div>
+        </div>
+        <div class="gs-streak">${ICONS.flame}<b>${after.streak}</b><span>${after.streak > 1 ? 'jours' : 'jour'}</span></div>
+      </div>
+      ${lines.length ? `<div class="rw-section caps">Détail</div>${lines.map((l, i) => `
+        <div class="rw-line ${l[2] ? 'muted' : ''}" style="animation-delay:${0.15 + i * 0.07}s"><span>${l[0]}</span><b>${l[1] ? '+' + fmtXp(l[1]) : ''}</b></div>`).join('')}` : ''}
+      ${prs.length ? `<div class="rw-section caps">Records battus</div>${prs.map((p, i) => `
+        <div class="rw-chip" style="animation-delay:${0.3 + i * 0.08}s"><span class="rec-ico">${ICONS.trophy}</span>
+          <div><b>${p.name}</b><span>${fmtNum(p.value)} ${unitFor(p.type)} · avant ${fmtNum(p.prev)}</span></div></div>`).join('')}` : ''}
+      ${newBadges.length ? `<div class="rw-section caps">Succès débloqués</div>${newBadges.map((b, i) => `
+        <div class="rw-chip" style="animation-delay:${0.4 + i * 0.08}s"><span class="badge-ico">${ICONS[b.icon]}</span>
+          <div><b>${b.name}</b><span>${b.desc}</span></div></div>`).join('')}` : ''}`;
+
+    const el = document.getElementById('reward');
+    el.classList.add('open');
+    pushLayer('reward');
+    syncInert();
+    document.getElementById('rewardClose').focus({ preventScroll: true });
+
+    // Confettis si niveau, record ou succès ; vibration courte.
+    const burst = document.getElementById('rewardBurst');
+    burst.innerHTML = '';
+    if (up || prs.length || newBadges.length || skill) {
+      const colors = ['#ffffff', '#f2a50c', '#ffd25e', getComputedStyle(document.documentElement).getPropertyValue('--accent-2').trim() || '#8e9bff'];
+      burst.innerHTML = Array.from({ length: 34 }, (_, i) => {
+        const a = (i / 34) * Math.PI * 2 + Math.random() * 0.3;
+        const dist = 120 + Math.random() * 160;
+        return `<i style="background:${colors[i % colors.length]};--dx:${(Math.cos(a) * dist).toFixed(0)}px;--dy:${(Math.sin(a) * dist + 80).toFixed(0)}px;--rot:${(Math.random() * 720 - 360).toFixed(0)}deg;animation-delay:${(Math.random() * 0.15).toFixed(2)}s"></i>`;
+      }).join('');
+      vibrate([30, 60, 30]);
+    }
+
+    // Compteur d'XP et barre qui se remplit.
+    const xpEl = document.getElementById('rwXp');
+    const t0 = performance.now();
+    const dur = 900;
+    const step = t => {
+      const k = Math.min(1, (t - t0) / dur);
+      xpEl.textContent = fmtXp(Math.round(gained * (1 - Math.pow(1 - k, 3))));
+      if (k < 1 && rewardOpen()) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+    setTimeout(() => {
+      const bar = document.getElementById('rwBar');
+      if (bar) bar.style.width = (L.frac * 100).toFixed(1) + '%';
+      const prg = document.querySelector('.rw-level .gs-ring .prg');
+      if (prg) {
+        const c = parseFloat(prg.getAttribute('stroke-dasharray'));
+        prg.style.strokeDashoffset = (c * (1 - L.frac)).toFixed(2);
+      }
+    }, 250);
+  }
+
+  function closeReward(fromHistory = false) {
+    const el = document.getElementById('reward');
+    if (!el.classList.contains('open')) return;
+    el.classList.remove('open');
+    if (!fromHistory) popLayer('reward');
+    syncInert();
+    renderDashboard();
+    if (document.getElementById('page-progres').classList.contains('active')) renderProgress();
+  }
+
   /* ── Données ── */
   async function renderStorage() {
     const el = document.getElementById('storageInfo');
@@ -6129,7 +7277,7 @@
     renderStorage();
   }
 
-  const BACKUP_KEYS = { store: STORE_KEY, sync: SYNC_KEY, settings: SETTINGS_KEY, nutri: NUTRI_KEY, food: FOOD_KEY, fast: FAST_KEY, weigh: WEIGH_KEY };
+  const BACKUP_KEYS = { store: STORE_KEY, sync: SYNC_KEY, settings: SETTINGS_KEY, nutri: NUTRI_KEY, food: FOOD_KEY, fast: FAST_KEY, weigh: WEIGH_KEY, game: GAME_KEY };
 
   async function exportBackup() {
     const data = { app: 'PLANCHE OS', version: 1, date: new Date().toISOString() };
@@ -6227,6 +7375,8 @@
      ══════════════════════════════════════════════════════ */
   loadStore();
   loadSync();
+  loadGame();
+  applyGameVisibility();
   renderSync();
   renderSettings();
   renderDashboard();

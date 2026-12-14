@@ -560,16 +560,47 @@ de jokers.
 
 ### Design
 
-Interface inspirée d'iOS : typographie système (SF sur iPhone), couleurs
-système, séparateurs fins, surfaces translucides et angles arrondis généreux.
-L'app suit automatiquement le **thème clair ou sombre** du téléphone.
+Style « arcade » (décembre 2026) : fond sombre, cartes violettes, accent
+citron pour tout ce qui avance (boutons, barres d'XP, jours faits), chiffres
+gras et pictogrammes en **pixel art**. Le thème sombre est celui par défaut ;
+le clair reste disponible dans Réglages → Apparence, ainsi que quatre autres
+couleurs d'accent (violet, vert, orange, rose).
+
+- **Accueil** : logo en lettres pixel, carte violette de la séance du jour
+  avec son illustration (parallettes, anneaux, chaussure, éclair, caisse,
+  bougies du Shabbat), carte « Ta semaine » (un segment par jour, citron quand
+  la séance est faite, bougies le samedi ; prochaine séance ; série ; barre de
+  niveau), puis quatre tuiles qui ouvrent la page Progrès sur la bonne section
+  (Quêtes, Records, Arbre, Succès).
+- **Barre d'onglets** flottante en pilule : seul l'onglet actif affiche son nom.
+- **Progrès** : total d'XP en haut, carte de l'avatar (voir ci-dessous), compte
+  à rebours jusqu'aux nouvelles quêtes (dimanche 0 h), podium des trois
+  meilleures semaines en XP, puis la série, l'arbre, les records et les succès.
+
+#### Avatar et vestiaire
+
+Un athlète en pixel art, dessiné dans le code (aucune image externe). Le
+crayon de la carte ouvre le **vestiaire** :
+- *Apparence*, libre : teinte de peau, couleur et coupe de cheveux, décor.
+- *Inventaire*, débloqué par la progression réelle : tête (bandeau à 7 jours
+  de série, casquette au niveau 5, bandana à 10 records, couronne à la full
+  planche), haut (maillots à la première semaine validée, au niveau 10, à
+  50 séances, au niveau 30), gilet lesté (10 séances), compagnon (chat à
+  4 semaines validées d'affilée, chien à 30 jours de série). Les décors
+  Sportek, Plage et Nuit se débloquent au niveau 3, au niveau 8 et à 14 jours
+  de série.
+
+Les quatre anneaux sous l'avatar montrent, par emplacement, l'avancée vers le
+prochain objet. C'est purement esthétique : aucun objet ne rapporte d'XP ni ne
+change le programme. Le choix est gardé avec les paliers dans
+`planche_os_game_v1` et suit les sauvegardes.
 
 Deux règles tenues dans tout le code :
 - **Aucune émoticône dans l'interface** — elles se rendent différemment selon
-  l'OS et cassent l'alignement typographique. Tous les pictogrammes sont des
-  SVG en tracé, regroupés dans l'objet `ICONS` en haut du script.
-- **Aucune police distante** — la typographie système garantit un rendu
-  identique hors ligne, sans requête réseau au chargement.
+  l'OS et cassent l'alignement typographique. Les pictogrammes sont des SVG :
+  en tracé dans `ICONS`, en pixel art dans `PIX` (grilles de caractères).
+- **Aucune police ni image distante** — tout est dessiné dans la page et
+  marche hors ligne.
 
 ### Note technique
 Les séances restent écrites en texte lisible dans `index.html` (`4 × 3-6 reps`,

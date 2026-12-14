@@ -91,9 +91,28 @@ seule donnée propre au jeu). Ne pas stocker d'XP : tout doit rester dérivable.
 - Ne jamais ajouter une quête ou une XP qui pousse à s'entraîner le Shabbat,
   deux fois le même jour ou au-delà du programme.
 
+## Design arcade et pixel art
+
+- Thème sombre par défaut. Couleurs par variables CSS : `--accent` (citron),
+  `--accent-ink` pour un texte couleur d'accent posé sur une surface (plus
+  foncé en thème clair), `--on-accent` pour le texte posé sur l'accent,
+  `--navy` (violet des cartes hero), `--stage` (fond du player et de la
+  récompense). Ne pas écrire `color: var(--accent)` ni `#fff` sur l'accent.
+- Pixel art : section `PIXEL ART` du script. Une icône est une liste de lignes
+  de caractères (`PIX_ROWS`, palette `PAL`, `.` = vide), rendue en SVG par
+  `pixelSvg`. `pix(nom)` donne l'icône d'une quête ou d'un succès
+  (`PIX_ALIAS` pour les noms sans dessin).
+- Avatar : `AV_BODY`, `HAIRSTYLES`, `ITEMS`, `SCENES`. Un objet a `need`
+  (texte) et `prog(s) => [valeur, objectif]` lu sur l'état du jeu. Les objets
+  sont purement esthétiques : jamais d'XP ni d'effet sur le programme.
+  L'avatar choisi est dans `game.avatar` (`planche_os_game_v1`).
+- `scripts/check-app.js` vérifie que chaque icône demandée existe et que
+  l'avatar se dessine avec chaque objet.
+
 ## Règles d'interface
 
-- Aucune émoticône : les pictogrammes sont des SVG de l'objet `ICONS`.
+- Aucune émoticône : les pictogrammes sont des SVG des objets `ICONS` (tracé)
+  et `PIX` (pixel art).
 - Aucune police distante ni ressource externe : l'app doit marcher hors ligne.
 - Les données de l'utilisateur sont dans `localStorage` sur son téléphone :
   changer une valeur par défaut (poids, horaires de jeûne) ne modifie pas ce

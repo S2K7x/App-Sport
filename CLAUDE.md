@@ -50,12 +50,19 @@ dans la même modification (source, ce qu'elle dit, niveau de vérification,
 Les séances vivent dans l'objet `sessions` de `index.html` (clés `a`,
 `cardio`, `b`, `c`, `cardio2`, `d`). L'app déduit tout du texte :
 
-- `sets` est lu par `parseSets` : `'4 × 3-6 reps'` donne 4 lignes en reps,
+- `sets` est lu par `parseSets` : `'4 × 3-6 reps'` donne 4 séries, score en reps,
   `'5 × 8-10 s'` des tenues en secondes, `'5-7 km'` ou `'10 min'` une durée.
   Pour `'A / B'` et `'A + B'` (variante, superset), seule la première partie
   compte. Un format comme `'4-5 × 1000 m'` n'est pas reconnu.
-- Le repos est lu dans `note` : `Repos 90 s`, `Repos 2-3 min`.
 - `drills: drills('wrists', …)` référence les clés de l'objet `DRILL`.
+- Pas de lecteur pas à pas : la fiche liste les exercices, cochés par
+  défaut (blocs optionnels non), avec un score optionnel sur les exercices de
+  force, et le bouton « Séance terminée » enregistre tout d'un geste
+  (`finishSession`, `buildEntry`). Un exercice coché vaut toutes ses séries
+  de `parseSets`. Avant l'enregistrement les coches sont dans
+  `planche_os_draft` (brouillon du jour), après elles modifient l'entrée du
+  jour. Ne pas réintroduire d'étapes obligatoires : l'utilisateur ne veut
+  qu'un bouton de fin.
 - Une séance par jour (`SESSION_META.dow`). Un bloc optionnel s'ajoute comme
   exercice dans une séance existante, pas comme séance supplémentaire.
 - **L'historique est indexé par nom d'exercice** (`previousValues`). Renommer
@@ -96,7 +103,7 @@ seule donnée propre au jeu). Ne pas stocker d'XP : tout doit rester dérivable.
 - Thème sombre par défaut. Couleurs par variables CSS : `--accent` (citron),
   `--accent-ink` pour un texte couleur d'accent posé sur une surface (plus
   foncé en thème clair), `--on-accent` pour le texte posé sur l'accent,
-  `--navy` (violet des cartes hero), `--stage` (fond du player et de la
+  `--navy` (violet des cartes hero), `--stage` (fond de la
   récompense). Ne pas écrire `color: var(--accent)` ni `#fff` sur l'accent.
 - Pixel art : section `PIXEL ART` du script. Une icône est une liste de lignes
   de caractères (`PIX_ROWS`, palette `PAL`, `.` = vide), rendue en SVG par

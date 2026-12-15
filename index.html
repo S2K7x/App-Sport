@@ -66,7 +66,7 @@
       --on-navy: #ffffff;
       --on-navy-2: rgba(255, 255, 255, 0.76);
       --on-navy-3: rgba(255, 255, 255, 0.46);
-      --stage: #121317;           /* fond du player et de la récompense */
+      --stage: #121317;           /* fond de la récompense */
       --logo-shadow: #5546f2;
 
 
@@ -316,37 +316,6 @@
     .tab-btn.active .tab-label { display: block; }
 
     /* ── REPRISE DE SÉANCE ── */
-    .resume-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 14px 14px 16px;
-      margin-bottom: 12px;
-      border-radius: var(--r-lg);
-      background: linear-gradient(150deg, var(--navy-2), var(--navy));
-      color: var(--on-navy);
-      box-shadow: var(--shadow-hero);
-      animation: rise 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-    .resume-main { flex: 1; min-width: 0; }
-    .resume-eyebrow { color: #b7c0ff; font-size: 10px; }
-    .resume-title { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .resume-sub { font-size: 12px; color: var(--on-navy-2); }
-    .resume-x {
-      width: 36px;
-      height: 44px;
-      border: none;
-      background: none;
-      color: var(--on-navy-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .resume-x svg { width: 14px; height: 14px; }
-    .resume-card { flex-wrap: wrap; }
-    .resume-card .hero-btn { flex: 1 1 100%; justify-content: center; margin-top: 4px; }
 
     /* ── TABLEAU DE BORD : CHIFFRES CLÉS ── */
     .kpi-row {
@@ -604,22 +573,6 @@
     }
     .w-meta { font-size: 12px; color: var(--label-3); }
 
-    .w-play {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .w-play svg { width: 15px; height: 15px; margin-left: 2px; }
-    .w-card.today .w-play { background: var(--accent); color: var(--on-accent); }
-    .w-play:active { transform: scale(0.92); }
 
     /* ── PHASES ── */
     .phases-toggle {
@@ -830,7 +783,6 @@
 
     .modal-section-title { color: var(--label-3); margin: 22px 0 10px; }
 
-    /* Silhouettes face / dos */
     /* Fiche séance : bandeau illustré en pixel art */
     .modal-art {
       position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 16 / 7;
@@ -925,6 +877,55 @@
       padding-top: 2px;
     }
 
+    /* Fiche séance : exercices à cocher, fin en un geste */
+    .ex-help { font-size: 13px; color: var(--label-2); line-height: 1.45; margin: -4px 0 10px; }
+    button.ex-check {
+      width: 30px; height: 30px; border-radius: 9px; padding: 0; cursor: pointer;
+      border: 1.5px solid var(--separator); background: transparent; color: var(--label-3);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button.ex-check:active { transform: scale(0.9); }
+    .ex-check svg { display: none; width: 16px; height: 16px; }
+    .exercise-item.on .ex-check { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .exercise-item.on .ex-check svg { display: block; animation: pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .exercise-item.on .ex-check span { display: none; }
+    .exercise-item:not(.on) .exercise-name { opacity: 0.55; }
+    .ex-opt {
+      display: inline-block; margin-left: 7px; vertical-align: 2px;
+      font-size: 9.5px; padding: 2px 6px; border-radius: 5px;
+      background: var(--accent-soft); color: var(--accent-ink);
+    }
+    .ex-score {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 9px;
+      font-size: 12.5px; font-weight: 500; color: var(--label-2);
+    }
+    .ex-score input {
+      width: 64px; height: 34px; padding: 0 8px; border-radius: 9px;
+      border: 1px solid var(--separator); background: var(--surface); color: var(--label);
+      font: inherit; font-size: 15px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    .ex-score input:focus { outline: none; border-color: var(--accent-ink); }
+    .ex-score em { font-style: normal; color: var(--label-3); }
+    .ex-score small { flex-basis: 100%; font-size: 11.5px; color: var(--label-3); }
+    .modal-finish {
+      position: sticky; bottom: 0; z-index: 2;
+      margin: 20px -4px 0; padding: 14px 4px calc(6px + env(safe-area-inset-bottom));
+      background: linear-gradient(to bottom, transparent, var(--surface) 30%);
+    }
+    .modal-finish .btn-start { margin: 0; }
+    .modal-finish.done { display: flex; align-items: center; gap: 10px; }
+    .modal-finish-msg {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--label-2);
+    }
+    .modal-finish.done .modal-finish-msg { color: var(--accent-ink); }
+    .modal-finish-msg svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .modal-finish-undo {
+      min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--separator); background: transparent; color: var(--label-2);
+      font: inherit; font-size: 13px; font-weight: 600;
+    }
+
     /* Blocs dépliants (<details>) */
     .fold > summary {
       list-style: none;
@@ -995,357 +996,8 @@
     .modal-tip-label { color: var(--on-navy-2); margin-bottom: 7px; }
     .modal-tip p { font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.86); }
 
-    /* ── WORKOUT PLAYER ── */
-    .player {
-      position: fixed;
-      inset: 0;
-      z-index: 1200;
-      background: var(--stage);
-      display: flex;
-      flex-direction: column;
-      transform: translateY(100%);
-      /* visibility suit l'animation : une fois refermé le player sort de
-         l'ordre de tabulation et de l'arbre d'accessibilité. */
-      visibility: hidden;
-      transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.36s;
-    }
-    .player.open { transform: translateY(0); visibility: visible; }
-
-    .player-top {
-      padding: calc(env(safe-area-inset-top) + 14px) var(--gutter) 34px;
-      background: linear-gradient(150deg, var(--navy-2), var(--navy));
-      color: var(--on-navy);
-      flex-shrink: 0;
-    }
-    .player-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .player-meta { color: var(--on-navy-2); }
-    .player-title {
-      font-size: 26px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin-bottom: 16px;
-    }
-
-    .player-quit {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .player-quit svg { width: 14px; height: 14px; }
-
-    .player-bar-track {
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-    }
-    .player-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: #fff;
-      border-radius: 2px;
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .player-body.enter > * { animation: rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-    .player-body.enter > *:nth-child(2) { animation-delay: 0.03s; }
-    .player-body.enter > *:nth-child(n+3) { animation-delay: 0.06s; }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-    .prev-hint {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--label-2);
-      margin: -2px 0 12px;
-    }
-    .prev-hint svg { width: 15px; height: 15px; color: var(--accent-ink); flex-shrink: 0; }
-    .prev-hint b { color: var(--label); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-    .player-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 26px var(--gutter);
-      margin-top: -18px;
-      background: var(--bg);
-      border-radius: 24px 24px 0 0;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-    .player-body::-webkit-scrollbar { display: none; }
-
-    .player-ex-index { color: var(--accent-ink); margin-bottom: 6px; }
-    .player-ex-name {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.028em;
-      line-height: 1.12;
-      margin-bottom: 12px;
-    }
-    .player-ex-target {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .player-ex-note {
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--label-2);
-      margin-bottom: 24px;
-    }
-
-    .player-sets-label { color: var(--label-3); margin-bottom: 10px; }
-
-    .drill-check { margin-bottom: 22px; }
-    .drill-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      border: 1.5px solid transparent;
-      color: var(--label);
-      transition: border-color 0.2s ease, opacity 0.2s ease;
-    }
-    .drill-row.done { border-color: var(--accent-line); }
-    .drill-row.done .drill-txt { opacity: 0.55; }
-    .drill-box {
-      padding: 0;
-      background: none;
-      cursor: pointer;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: 1.5px solid var(--separator);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-      color: transparent;
-    }
-    .drill-box svg { width: 15px; height: 15px; }
-    .drill-row.done .drill-box { background: var(--accent); border-color: var(--accent-ink); color: var(--on-accent); }
-    .drill-txt { flex: 1; min-width: 0; }
-    .drill-txt > summary { align-items: flex-start; }
-    .drill-txt > summary .fold-chev { margin-top: 3px; }
-    .drill-txt b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-    .drill-txt em {
-      font-style: normal;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--accent-ink);
-      margin-left: 6px;
-      white-space: nowrap;
-    }
-    .drill-txt small {
-      display: block;
-      font-size: 13px;
-      color: var(--label-2);
-      line-height: 1.45;
-      margin-top: 3px;
-    }
-
-    .set-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px 10px 16px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      border: 1.5px solid transparent;
-      margin-bottom: 8px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .set-row.done { border-color: var(--accent-line); }
-    .set-check:active { transform: scale(0.9); }
-    .set-row.done .set-check svg { animation: pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
     @keyframes pop { from { transform: scale(0.4); } to { transform: scale(1); } }
-
-    .set-num {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--label-3);
-      width: 54px;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .set-row.done .set-num { color: var(--accent-ink); }
-
-    .set-input {
-      flex: 1;
-      min-width: 0;
-      background: var(--surface-2);
-      border: 1.5px solid transparent;
-      border-radius: var(--r-sm);
-      color: var(--label);
-      padding: 7px 10px;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .set-input::placeholder { color: var(--label-3); }
-    .set-input::-webkit-outer-spin-button,
-    .set-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .set-input:focus { outline: none; border-color: var(--accent-ink); }
-
-    .set-unit { font-size: 12px; font-weight: 500; color: var(--label-3); width: 30px; flex-shrink: 0; }
-
-    .set-check {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid var(--separator);
-      background: transparent;
-      color: var(--label-3);
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.18s ease;
-    }
-    .set-check svg { width: 15px; height: 15px; }
-    .set-row.done .set-check {
-      background: var(--accent);
-      border-color: var(--accent-ink);
-      color: var(--on-accent);
-    }
-
-    .up-next {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 22px;
-      padding: 14px 16px;
-      border-radius: var(--r-md);
-      background: var(--accent-soft);
-    }
-    .up-next-label { color: var(--accent-ink); font-size: 10px; }
-    .up-next-name { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
-    .up-next-sets { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--label-2); text-align: right; }
-
-    .player-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--separator);
-      background: var(--surface);
-      flex-shrink: 0;
-    }
-    .player-actions-row { display: flex; gap: 9px; }
-    .player-actions-row .btn-start { flex: 1; }
-    .player-actions-row .btn-start.secondary { flex: 0 0 60px; }
-
-    /* ── TIMER ── */
-    .timer-panel {
-      position: fixed;
-      inset: 0;
-      z-index: 1300;
-      background: radial-gradient(120% 80% at 50% 20%, var(--navy-2) 0%, var(--navy) 55%, #11175a 100%);
-      color: var(--on-navy);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 28px;
-      text-align: center;
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(1.04);
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.28s;
-    }
-    .timer-panel.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-
-    .timer-label { color: var(--on-navy-2); margin-bottom: 18px; }
-    .timer-ring {
-      position: relative;
-      width: min(72vw, 280px);
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-    .timer-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-    .timer-ring .trk { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 5; }
-    .timer-ring .prg {
-      fill: none;
-      stroke: #fff;
-      stroke-width: 5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 1s linear, stroke 0.2s ease;
-    }
-    .timer-ring.warn .prg { stroke: #8e9bff; }
-    .timer-value {
-      font-size: 76px;
-      font-weight: 200;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-    }
-    .timer-value.warn { color: #b7c0ff; }
-    .timer-sub {
-      font-size: 14px;
-      color: var(--on-navy-2);
-      margin-bottom: 26px;
-      max-width: 260px;
-      line-height: 1.45;
-    }
-    .timer-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .timer-btn {
-      padding: 14px 26px;
-      border-radius: var(--r-sm);
-      border: none;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .timer-btn:active { opacity: 0.7; transform: scale(0.97); }
-    .timer-btn { min-height: 48px; }
-    #timerAddBtn { text-transform: none; letter-spacing: 0.02em; }
-    .timer-btn.primary { background: var(--accent); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25); }
 
     /* ── PAGE SYNCHRO ── */
     .sync-stats {
@@ -2295,17 +1947,6 @@
     .game-rules p:first-of-type { padding-top: 14px; }
     .game-rules b { color: var(--label); }
 
-    /* Record dans le player */
-    .pr-hint svg { color: var(--gold); }
-    .pr-tag {
-      display: none;
-      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 3px 7px; border-radius: 6px;
-      background: var(--gold); color: #fff;
-    }
-    .set-row.pr { border-color: var(--gold); background: linear-gradient(90deg, var(--gold-soft), var(--surface) 70%); }
-    .set-row.pr .pr-tag { display: inline-block; animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
-
     /* Phases sur l'accueil : objectifs atteints */
     .phase-target.done { text-decoration: line-through; text-decoration-color: var(--accent-line); opacity: 0.7; }
     .phase-target.done::before { background: var(--accent); border-radius: 50%; }
@@ -2390,12 +2031,12 @@
     .home-head .page-eyebrow { margin-bottom: 8px; }
 
     /* Boutons des cartes violettes : pilule blanche */
-    .hero .hero-btn, .resume-card .hero-btn {
+    .hero .hero-btn {
       background: #fff; color: #15161b; border-radius: 999px;
       letter-spacing: 0.02em; text-transform: none; font-size: 15px; font-weight: 800;
       padding: 13px 22px;
     }
-    .hero .hero-btn.ghost, .resume-card .hero-btn.ghost { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .hero .hero-btn.ghost { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .hero-title { font-weight: 800; letter-spacing: -0.03em; }
     .hero { border-radius: 26px; }
 
@@ -2500,7 +2141,6 @@
     /* Liste des séances : cartes plus franches */
     .w-card { border-radius: 22px; }
     .w-title { font-weight: 800; }
-    .w-play { border-radius: 999px; }
     .last-row { border-radius: 20px; }
 
     /* ── PROGRÈS : avatar ── */
@@ -2716,7 +2356,6 @@
       box-shadow: var(--shadow-lift);
       transition: opacity 0.26s ease, transform 0.26s ease;
     }
-    .player.open ~ .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* Respect des préférences d'accessibilité */
@@ -2752,7 +2391,6 @@
       </div>
 
       <!-- Séance interrompue (app fermée en cours de route) -->
-      <div id="resumeWrap"></div>
 
       <!-- Séance du jour -->
       <div id="heroWrap"></div>
@@ -2853,7 +2491,7 @@
 
       <div class="section-head"><span class="section-title caps">Comment ça marche</span></div>
       <div class="pref-group game-rules">
-        <p><b>XP.</b> Une séance terminée rapporte 50 XP, chaque série validée 5 XP, une séance faite à 90 % ou plus 25 XP, chaque record battu 20 XP et chaque bloc optionnel (course du dimanche, micro-dose du soir) 15 XP. Une seule séance par jour compte. Une activité importée de ta montre vaut 60 XP le jour prévu.</p>
+        <p><b>XP.</b> Une séance terminée rapporte 50 XP, chaque série faite 5 XP (un exercice coché compte toutes ses séries), une séance faite à 90 % ou plus 25 XP, chaque record battu 20 XP et chaque bloc optionnel (course du dimanche, micro-dose du soir) 15 XP. Une seule séance par jour compte. Une activité importée de ta montre vaut 60 XP le jour prévu.</p>
         <p><b>Semaine validée.</b> 5 séances sur 6 : +100 XP et un joker. Les quêtes ajoutent 75 à 150 XP chacune. Valider un palier de l'arbre rapporte de 100 à 625 XP.</p>
         <p><b>Le repos compte.</b> Le Shabbat ne rapporte rien et ne casse jamais la série. Aucune quête ne demande une séance en plus : le jeu suit le programme, il ne le remplace pas. En décharge, fais moins de séries sans culpabiliser : la série de jours tient.</p>
         <p><b>Honnêteté.</b> Les records viennent des valeurs que tu notes, les paliers de l'arbre se cochent à la main. Coche seulement ce qui est tenu en forme stricte : c'est ta vraie progression que l'app suit.</p>
@@ -3249,27 +2887,6 @@
       </div>
       <p class="pref-foot" id="zonesFoot"></p>
 
-      <!-- Séances -->
-      <div class="section-head"><span class="section-title caps">Pendant la séance</span></div>
-      <div class="pref-group">
-        <label class="pref-row"><span class="pref-label">Repos automatique<small>Le chrono démarre après chaque série validée</small></span>
-          <input class="switch" type="checkbox" data-set="autoRest"></label>
-        <div class="pref-row stack"><span class="pref-label">Durée des repos<small>Ajoutée ou retirée à chaque repos du programme</small></span>
-          <div class="seg" data-seg="restAdjust" role="group" aria-label="Ajustement des repos">
-            <button data-v="-15">−15 s</button><button data-v="0">Programme</button><button data-v="15">+15 s</button><button data-v="30">+30 s</button>
-          </div></div>
-        <label class="pref-row"><span class="pref-label">Bip de fin de repos</span>
-          <input class="switch" type="checkbox" data-set="sound"></label>
-        <label class="pref-row"><span class="pref-label">Décompte 3-2-1<small>Trois bips courts avant la fin du repos</small></span>
-          <input class="switch" type="checkbox" data-set="countdown"></label>
-        <label class="pref-row"><span class="pref-label">Annonces vocales<small>Exercice suivant et fin de repos, à voix haute</small></span>
-          <input class="switch" type="checkbox" data-set="voice"></label>
-        <label class="pref-row" id="hapticsRow"><span class="pref-label">Vibrations</span>
-          <input class="switch" type="checkbox" data-set="haptics"></label>
-        <label class="pref-row"><span class="pref-label">Écran toujours allumé<small>Pendant une séance</small></span>
-          <input class="switch" type="checkbox" data-set="keepAwake"></label>
-      </div>
-
       <!-- Programme -->
       <div class="section-head"><span class="section-title caps">Programme</span></div>
       <div class="pref-group">
@@ -3277,6 +2894,8 @@
           <input class="switch" type="checkbox" id="deloadSwitch"></label>
         <label class="pref-row"><span class="pref-label">Mode jeu<small>Niveaux, série, quêtes, records et arbre de compétences</small></span>
           <input class="switch" type="checkbox" data-set="game"></label>
+        <label class="pref-row" id="hapticsRow"><span class="pref-label">Vibrations</span>
+          <input class="switch" type="checkbox" data-set="haptics"></label>
       </div>
       <p class="pref-foot" id="deloadFoot"></p>
 
@@ -3446,42 +3065,6 @@
   <div class="modal-body" id="modalBody"></div>
 </div>
 
-<!-- ═══ WORKOUT PLAYER ═══ -->
-<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle" inert>
-  <div class="player-top">
-    <div class="player-top-row">
-      <div class="player-meta caps" id="playerMeta"></div>
-      <button class="player-quit" onclick="quitWorkout()" aria-label="Quitter la séance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </div>
-    <div class="player-title" id="playerTitle"></div>
-    <div class="player-bar-track"><div class="player-bar-fill" id="playerBar"></div></div>
-  </div>
-  <div class="player-body" id="playerBody"></div>
-  <div class="player-actions">
-    <div class="player-actions-row">
-      <button class="btn-start secondary" onclick="prevExercise()" aria-label="Exercice précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="btn-start" id="playerNextBtn" onclick="nextExercise()">Suivant</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ TIMER PLEIN ÉCRAN ═══ -->
-<div class="timer-panel" id="timerPanel" role="dialog" aria-modal="true" aria-labelledby="timerLabel">
-  <div class="timer-label caps" id="timerLabel">Repos</div>
-  <div class="timer-ring" id="timerRing">
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <circle class="trk" cx="60" cy="60" r="54"/>
-      <circle class="prg" id="timerProgress" cx="60" cy="60" r="54" stroke-dasharray="339.29" stroke-dashoffset="0"/>
-    </svg>
-    <div class="timer-value" id="timerValue">0:00</div>
-  </div>
-  <div class="timer-sub" id="timerSub"></div>
-  <div class="timer-btns">
-    <button class="timer-btn" id="timerAddBtn" onclick="addTimer(15)">+15 s</button>
-    <button class="timer-btn primary" id="timerMainBtn" onclick="dismissTimer()">Passer</button>
-  </div>
-</div>
-
 <!-- ═══ RÉCOMPENSE (fin de séance, palier) ═══ -->
 <div class="reward" id="reward" role="dialog" aria-modal="true" aria-label="Récompense" inert>
   <div class="reward-burst" id="rewardBurst" aria-hidden="true"></div>
@@ -3519,7 +3102,7 @@
   const DEFAULT_SETTINGS = {
     name: '', age: 23, height: 170, sex: 'h',
     theme: 'dark', accent: 'bleu', design: 2,
-    autoRest: true, restAdjust: 0, sound: true, countdown: true, voice: false, haptics: true, keepAwake: true,
+    haptics: true,
     hrMax: null, hrRest: null, zoneMethod: 'max',
     deloadUntil: null, lastDeload: null,
     game: true,
@@ -3608,66 +3191,6 @@
       return [Math.round(rest + (max - rest) * z.lo / 100), Math.round(rest + (max - rest) * z.hi / 100)];
     }
     return [Math.round(max * z.lo / 100), Math.round(max * z.hi / 100)];
-  }
-
-  /* ── Voix ── */
-  let voiceReady = false;
-
-  // iOS n'autorise la synthèse vocale qu'après un premier appel pendant un geste.
-  function unlockVoice() {
-    if (voiceReady || !settings.voice || !('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.speak(new SpeechSynthesisUtterance(''));
-      voiceReady = true;
-    } catch (e) { /* voix indisponible */ }
-  }
-
-  function speak(text) {
-    if (!settings.voice || !('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'fr-FR';
-      u.rate = 1.05;
-      speechSynthesis.speak(u);
-    } catch (e) { /* voix indisponible */ }
-  }
-
-  // "4 × 3-6 reps" → "4 séries de 3 à 6 répétitions", lisible à voix haute.
-  function spokenSets(sets) {
-    return String(sets)
-      .split(/\s*\/\s*/)[0]
-      .replace(/(\d)\s*[×x]\s*/g, '$1 séries de ')
-      .replace(/(\d)\s*-\s*(\d)/g, '$1 à $2')
-      .replace(/\breps?\b/g, 'répétitions')
-      .replace(/(\d)\s*s\b/g, '$1 secondes')
-      .replace(/(\d)\s*min\b/g, '$1 minutes')
-      .replace(/(\d)\s*km\b/g, '$1 kilomètres')
-      .replace(/(\d)\s*m\b/g, '$1 mètres');
-  }
-
-  function announceExercise() {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    speak(`${ex.name}. ${spokenSets(ex.sets)}.`);
-  }
-
-  // Bip court du décompte 3-2-1.
-  function blip() {
-    try {
-      unlockAudio();
-      if (!audioCtx) return;
-      const t = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.frequency.value = 660;
-      gain.gain.setValueAtTime(0.18, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-      osc.start(t);
-      osc.stop(t + 0.1);
-    } catch (e) { /* audio bloqué */ }
   }
 
   // ── TAB NAVIGATION ──
@@ -3796,7 +3319,7 @@
       day: 'Dimanche · Push Force',
       title: 'Planche Force Max',
       exercises: [
-        { name: 'Mobilité handstand & planche', sets: '10-12 min', note: 'Poignets → haut du dos → épaules → hanches → serratus → gainage. Coche chaque drill au fur et à mesure. À 7 h le corps est encore froid et raide : ne raccourcis jamais ce bloc.',
+        { name: 'Mobilité handstand & planche', sets: '10-12 min', note: 'Poignets → haut du dos → épaules → hanches → serratus → gainage.. À 7 h le corps est encore froid et raide : ne raccourcis jamais ce bloc.',
           drills: drills('wrists', 'catCow', 'thread', 'puppy', 'wallSlide', 'hipFlexor', 'extRot', 'pullApart', 'scapPU', 'leanRock', 'hollow') },
         { name: 'Handstand skill', sets: '8-10 min', note: 'Drills mur ou freestanding, esprit frais. L\'équilibre se corrige d\'abord avec les poignets : appuie dans les doigts quand tu pars vers le dos, dans la paume quand tu reviens vers le ventre, épaules et hanches verrouillées. C\'est ce qui distingue les gymnastes les plus stables (Kerwin & Trewartha 2001).' },
         { name: 'Tuck Planche isométrique', sets: '5 × 8-10 s', note: 'En premier : c\'est ton objectif n°1, et les gains de force sont les plus grands sur l\'exercice fait en début de séance (Nunes et al. 2021). Intent "pousser le sol", bras verrouillés. Séries 4 et 5 : essaie le palier suivant (advanced tuck, dos plat) 3-5 s, même avec un élastique d\'aide. La force isométrique se gagne surtout à l\'angle travaillé : il faut toucher la position visée chaque semaine. Repos 2-3 min' },
@@ -3831,7 +3354,7 @@
       day: 'Mardi · Pull Force',
       title: 'Tirage & Front Lever',
       exercises: [
-        { name: 'Mobilité épaules & haut du dos', sets: '10 min', note: 'Flexion ET extension d\'épaule, rotation thoracique, puis gainage avant le handstand. Coche chaque drill au fur et à mesure.',
+        { name: 'Mobilité épaules & haut du dos', sets: '10 min', note: 'Flexion ET extension d\'épaule, rotation thoracique, puis gainage avant le handstand..',
           drills: drills('wrists', 'catCow', 'thread', 'dislocate', 'scapPull', 'skinCat', 'wallSlide', 'hipFlexor', 'hollow') },
         { name: 'Handstand skill', sets: '8-10 min', note: 'Expositions freestanding courtes, qualité avant durée. Corrige avec les poignets (doigts / paume), pas avec les hanches.' },
         { name: 'Chest-to-bar explosif', sets: '4 × 3-5 reps', note: 'Pull ultra-haut, coudes vers hanches, chaque rep la plus rapide possible. Repos 2 min' },
@@ -3849,7 +3372,7 @@
       day: 'Mercredi · Planche Volume',
       title: 'Planche & HSPU Volume',
       exercises: [
-        { name: 'Mobilité handstand & planche', sets: '10 min', note: 'Version volume : plus de flexion d\'épaule et de compression. Coche chaque drill au fur et à mesure.',
+        { name: 'Mobilité handstand & planche', sets: '10 min', note: 'Version volume : plus de flexion d\'épaule et de compression..',
           drills: drills('wrists', 'catCow', 'dislocate', 'wallSlide', 'hipFlexor', 'extRot', 'scapPU', 'leanRock', 'pikeComp', 'hollow') },
         { name: 'Handstand skill', sets: '8-10 min', note: 'Expositions freestanding. Poignets sensibles : reste au mur' },
         { name: 'Planche volume — 60 s total', sets: '6×10s / 5×12s / 4×15s', note: 'Repos 90 s, progresser le format chaque semaine. Poignet ou coude sensible : reste au format de la semaine passée, ne progresse pas' },
@@ -3884,7 +3407,7 @@
       day: 'Vendredi · Jambes + Muscle-up',
       title: 'Jambes, Muscle-up & Handstand',
       exercises: [
-        { name: 'Mobilité hanches & handstand', sets: '10-12 min', note: 'Hanches d\'abord (prépare aussi les jambes), puis ligne d\'épaule et gainage pour le long bloc handstand. Coche chaque drill au fur et à mesure.',
+        { name: 'Mobilité hanches & handstand', sets: '10-12 min', note: 'Hanches d\'abord (prépare aussi les jambes), puis ligne d\'épaule et gainage pour le long bloc handstand..',
           drills: drills('wrists', 'legSwing', 'hip9090', 'cossack', 'squatPry', 'hipFlexor', 'wallSlide', 'wallShrug', 'hollow') },
         { name: 'Handstand long', sets: '10-12 min', note: 'Chest-to-wall, freestanding, shapes' },
         { name: 'Muscle-up — false grip + négatif lent', sets: '3 × 3-4 reps', note: 'Avant chaque série : 10 s de false grip (poignet fléchi par-dessus l\'anneau). Puis négatif 5-7 s, ou Ring MU strict en reps de qualité. Jamais à l\'échec. Skill explosif = frais, juste après le handstand. Si le biceps ou le coude tire dimanche matin, fais le muscle-up une semaine sur deux. Repos 2-3 min' },
@@ -3984,15 +3507,11 @@
       </div>`;
     }
 
-    html += '<div class="modal-section-title caps">Exercices</div>';
+    const st = sessionState(id);
+    html += `<div class="modal-section-title caps">Exercices</div>
+      <p class="ex-help">${st.entry ? 'Séance enregistrée. Tu peux encore cocher un bloc fait plus tard, comme la micro-dose du soir.' : 'Tout est coché : décoche ce que tu as sauté. Le score est optionnel.'}</p>`;
     html += '<div class="exercise-list">';
-    s.exercises.forEach((ex, i) => {
-      html += `<div class="exercise-item">
-        <div class="exercise-idx">${i + 1}</div>
-        <div class="exercise-name">${ex.name}<span class="exercise-note">${ex.note}</span>${drillListHtml(ex.drills)}</div>
-        <div class="exercise-sets">${ex.sets}</div>
-      </div>`;
-    });
+    s.exercises.forEach((ex, i) => { html += exerciseRow(id, ex, i, st); });
     html += '</div>';
 
     if (s.exercises.some(ex => ex.drills && ex.drills.some(d => d === DRILL.wallSlide))) {
@@ -4007,7 +3526,7 @@
       <p>${s.tip}</p>
     </details>`;
 
-    html += `<button class="btn-start" style="margin-top:20px" onclick="startWorkout('${id}')">${ICONS.play}Démarrer la séance</button>`;
+    html += finishBar(id, st);
 
     const body = document.getElementById('modalBody');
     body.innerHTML = html;
@@ -4038,7 +3557,7 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     COUCHES (fiche séance, player) ET BOUTON RETOUR
+     COUCHES (fiche séance, récompense, vestiaire) ET BOUTON RETOUR
      Chaque couche ouverte ajoute une entrée d'historique : le
      retour Android / le geste retour ferment la couche au lieu
      de quitter l'app. Le reste de la page devient `inert` pour
@@ -4063,15 +3582,6 @@
     }
   }
 
-  // La fiche se ferme pour laisser place au player : on réutilise son
-  // entrée d'historique plutôt que d'enchaîner back() puis pushState().
-  function swapLayer(from, to) {
-    const i = layers.lastIndexOf(from);
-    if (i < 0) { pushLayer(to); return; }
-    layers[i] = to;
-    try { history.replaceState({ layer: to }, ''); } catch (e) {}
-  }
-
   window.addEventListener('popstate', () => {
     if (ignorePop) { ignorePop--; return; }
     const top = layers[layers.length - 1];
@@ -4079,14 +3589,6 @@
     if (top === 'modal') {
       layers.pop();
       closeModal(true);
-    } else if (top === 'player') {
-      // Retour pendant la séance : ferme d'abord le chrono, sinon
-      // demande confirmation. Dans les deux cas où l'on reste dans le
-      // player, on remet l'entrée d'historique consommée.
-      if (timerOpen()) { dismissTimer(); history.pushState({ layer: 'player' }, ''); return; }
-      if (!confirmQuit()) { history.pushState({ layer: 'player' }, ''); return; }
-      layers.pop();
-      closePlayer(true);
     } else if (top === 'reward') {
       layers.pop();
       closeReward(true);
@@ -4098,19 +3600,16 @@
 
   function syncInert() {
     const modalOpen = document.getElementById('modal').classList.contains('open');
-    const playerOpen = document.getElementById('player').classList.contains('open');
     const rewardOn = document.getElementById('reward').classList.contains('open');
     const wardrobeOn = document.getElementById('wardrobe').classList.contains('open');
-    document.getElementById('app').inert = modalOpen || playerOpen || rewardOn || wardrobeOn;
+    document.getElementById('app').inert = modalOpen || rewardOn || wardrobeOn;
     document.getElementById('wardrobe').inert = !wardrobeOn;
-    document.getElementById('player').inert = !playerOpen || timerOpen() || rewardOn;
     document.getElementById('reward').inert = !rewardOn;
   }
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (timerOpen()) dismissTimer();
-    else if (document.getElementById('reward').classList.contains('open')) closeReward();
+    if (document.getElementById('reward').classList.contains('open')) closeReward();
     else if (document.getElementById('wardrobe').classList.contains('open')) closeWardrobe();
     else if (document.getElementById('modal').classList.contains('open')) closeModal();
   });
@@ -5271,22 +4770,6 @@
     document.getElementById('todayBadge').innerHTML =
       `<b>${now.getDate()}</b><span>${MONTH_SHORT[now.getMonth()]}</span>`;
 
-    // Séance interrompue
-    const pending = session ? null : loadActive();
-    document.getElementById('resumeWrap').innerHTML = pending ? (() => {
-      const done = pending.exercises.reduce((n, e) => n + e.entries.filter(s => s.done).length, 0);
-      const total = pending.exercises.reduce((n, e) => n + e.entries.length, 0);
-      return `<div class="resume-card">
-          <div class="resume-main">
-            <div class="resume-eyebrow caps">Séance en cours</div>
-            <div class="resume-title">${pending.title}</div>
-            <div class="resume-sub">Exercice ${pending.idx + 1}/${pending.exercises.length} · ${done}/${total} séries</div>
-          </div>
-          <button class="resume-x" onclick="discardWorkout()" aria-label="Abandonner la séance">${ICONS.close}</button>
-          <button class="hero-btn" onclick="resumeWorkout()">${ICONS.play}Reprendre</button>
-        </div>`;
-    })() : '';
-
     renderGameStrip();
     renderWeekCard();
 
@@ -5323,7 +4806,9 @@
             <div class="hero-stat"><b class="num">${times}</b><span>fois réalisée</span></div>
             <div class="hero-actions">
               <button class="hero-btn ghost" onclick="openModal('${todayKey}')" aria-label="Voir le détail">${ICONS.list}</button>
-              <button class="hero-btn" onclick="startWorkout('${todayKey}')">${ICONS.play}Démarrer</button>
+              ${todayEntry(todayKey)
+                ? `<button class="hero-btn ghost" onclick="openModal('${todayKey}')">${ICONS.check}Enregistrée</button>`
+                : `<button class="hero-btn" onclick="finishSession('${todayKey}')">${ICONS.check}Séance terminée</button>`}
             </div>
           </div>
         </div>`;
@@ -5356,7 +4841,6 @@
             <div class="w-chips">${s.muscles.slice(0, 3).map(m => `<span class="w-chip">${m}</span>`).join('')}</div>
             <div class="w-meta">${countLabel(key)}</div>
           </div>
-          <button class="w-play" onclick="event.stopPropagation(); startWorkout('${key}')" aria-label="Démarrer ${s.title}">${ICONS.play}</button>
         </div>`;
     }).join('');
   }
@@ -5485,33 +4969,45 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     WORKOUT PLAYER
-     La séance en cours est sauvegardée à chaque action : si iOS
-     tue l'app en arrière-plan ou si l'onglet recharge, rien n'est
-     perdu et la séance peut être reprise depuis l'accueil.
+     FIN DE SÉANCE EN UN GESTE
+     Pas de séance à « démarrer » ni d'étapes à suivre : la fiche
+     montre le programme, et un bouton enregistre la séance une fois
+     faite. Les exercices sont cochés par défaut (les blocs optionnels
+     non) : on ne décoche que ce qu'on a sauté. Le score, une valeur
+     par exercice de force, est optionnel ; il alimente les records.
+     Avant l'enregistrement, les coches vivent dans un brouillon du
+     jour ; après, elles modifient directement l'entrée d'historique.
      ══════════════════════════════════════════════════════ */
-  const ACTIVE_KEY = 'planche_os_active';
-  const ACTIVE_MAX_AGE = 12 * 3600 * 1000; // au-delà, la séance est considérée abandonnée
-  let session = null;   // séance en cours
-  let wakeLock = null;
+  const DRAFT_KEY = 'planche_os_draft';
+  // Ancien lecteur pas à pas : une séance restée « en cours » n'a plus d'écran.
+  try { localStorage.removeItem('planche_os_active'); } catch (e) {}
 
-  function saveActive() {
-    if (!session) return;
-    try { localStorage.setItem(ACTIVE_KEY, JSON.stringify({ ...session, savedAt: Date.now() })); } catch (e) {}
-  }
-
-  function clearActive() {
-    try { localStorage.removeItem(ACTIVE_KEY); } catch (e) {}
-  }
-
-  function loadActive() {
+  function loadDrafts() {
     try {
-      const a = JSON.parse(localStorage.getItem(ACTIVE_KEY) || 'null');
-      if (!a || !sessions[a.key] || !Array.isArray(a.exercises)) return null;
-      if (Date.now() - (a.savedAt || 0) > ACTIVE_MAX_AGE) { clearActive(); return null; }
-      return a;
-    } catch (e) { return null; }
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      return d && d.day === dayKey(new Date()) && d.byKey ? d : { day: dayKey(new Date()), byKey: {} };
+    } catch (e) { return { day: dayKey(new Date()), byKey: {} }; }
   }
+
+  function saveDraft(key, st) {
+    const d = loadDrafts();
+    d.byKey[key] = { on: st.on, vals: st.vals };
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  function clearDraft(key) {
+    const d = loadDrafts();
+    delete d.byKey[key];
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  // Séance de cette clé déjà enregistrée aujourd'hui dans l'app.
+  function todayEntry(key) {
+    const today = new Date().toDateString();
+    return store.history.find(h => h.key === key && new Date(h.date).toDateString() === today) || null;
+  }
+
+  function isOptional(ex) { return OPTIONAL_RE.test(ex.name); }
 
   // Valeurs notées la dernière fois sur cet exercice (même séance).
   function previousValues(key, name) {
@@ -5523,517 +5019,168 @@
     return [];
   }
 
-  // "6 × 400 m", "5 km" : effort mesuré au temps, où plus court = mieux.
-  function isDistance(sets) {
-    return /\d\s*k?m\b/i.test(sets || '');
+  // État affiché dans la fiche : l'entrée du jour si elle existe, sinon
+  // le brouillon, sinon tout coché sauf les blocs optionnels.
+  function sessionState(key) {
+    const exs = sessions[key].exercises;
+    const entry = todayEntry(key);
+    if (entry) {
+      const find = ex => (entry.exercises || []).find(e => e.name === ex.name);
+      return {
+        entry,
+        on: exs.map(ex => !!find(ex)),
+        vals: exs.map(ex => { const e = find(ex); return e && e.values && e.values.length ? String(e.values[0]) : ''; }),
+      };
+    }
+    const d = loadDrafts().byKey[key];
+    if (d && Array.isArray(d.on) && d.on.length === exs.length) {
+      return { on: d.on.map(Boolean), vals: exs.map((ex, i) => (d.vals && d.vals[i]) || '') };
+    }
+    return { on: exs.map(ex => !isOptional(ex)), vals: exs.map(() => '') };
   }
 
-  function startWorkout(key) {
+  function sessionMinutes(key) {
+    return parseInt(String(SESSION_META[key].duration).replace(/[^\d]/g, ''), 10) || 60;
+  }
+
+  // Les séries comptées sont celles du programme (décharge comprise) :
+  // un exercice coché vaut toutes ses séries, un bloc optionnel non
+  // coché ne compte pas dans le total.
+  function buildEntry(key, st, id, date) {
     const s = sessions[key];
-    if (!s) return;
-    if (session) { openPlayer(); return; }
-    const pending = loadActive();
-    if (pending && !confirm(`Une séance « ${pending.title} » est en cours. La remplacer ?`)) return;
-
-    session = {
-      key,
-      title: s.title,
-      day: s.day,
-      startedAt: Date.now(),
-      idx: 0,
-      exercises: s.exercises.map(ex => {
-        const meta = parseSets(ex.sets, ex.note);
-        return {
-          name: ex.name,
-          sets: ex.sets,
-          note: ex.note,
-          type: meta.type,
-          rest: meta.rest,
-          dist: isDistance(ex.sets),
-          drills: ex.drills ? ex.drills.map(d => ({ ...d, done: false })) : undefined,
-          prev: previousValues(key, ex.name),
-          best: settings.game && prEligible(key, meta.type) ? bestValue(ex.name) : null,
-          entries: Array.from({ length: deloadCount(meta.count) }, () => ({ done: false, value: '' })),
-        };
-      }),
-    };
-    saveActive();
-    openPlayer();
-    unlockVoice();
-    announceExercise();
+    const counts = setCounts(key);
+    let setsDone = 0, totalSets = 0;
+    const exercises = [];
+    s.exercises.forEach((ex, i) => {
+      if (!isOptional(ex) || st.on[i]) totalSets += counts[i];
+      if (!st.on[i]) return;
+      setsDone += counts[i];
+      const raw = String(st.vals[i] || '').trim().replace(',', '.');
+      exercises.push({ name: ex.name, type: parseSets(ex.sets, ex.note).type, values: numVal(raw) != null ? [raw] : [] });
+    });
+    return { id, date, key, title: s.title, durationMin: sessionMinutes(key), setsDone, totalSets, exercises };
   }
 
-  function resumeWorkout() {
-    const a = loadActive();
-    if (!a) { renderDashboard(); return; }
-    session = a;
-    openPlayer();
-  }
-
-  function discardWorkout() {
-    if (!confirm('Abandonner la séance en cours ? Les séries notées seront perdues.')) return;
-    clearActive();
-    renderDashboard();
-  }
-
-  function openPlayer() {
-    const modalOpen = document.getElementById('modal').classList.contains('open');
-    if (modalOpen) {
-      // Ferme la fiche sans animation d'historique : le player prend sa place.
-      document.getElementById('modal').classList.remove('open');
-      document.getElementById('modalOverlay').classList.remove('open');
-      swapLayer('modal', 'player');
-    } else if (!layers.includes('player')) {
-      pushLayer('player');
-    }
-    document.getElementById('playerTitle').textContent = session.title;
-    document.getElementById('player').classList.add('open');
-    syncInert();
-    renderExercise();
-    requestWakeLock();
-  }
-
-  function renderExercise() {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    const total = session.exercises.length;
-    const prev = ex.prev || [];
-
-    document.getElementById('playerMeta').textContent = `${session.day.replace(DAY_NAMES[new Date().getDay()], "Aujourd'hui")} · ${session.idx + 1} / ${total}`;
-    document.getElementById('playerBar').style.transform = `scaleX(${(session.idx + 1) / total})`;
-    document.getElementById('playerNextBtn').textContent =
-      session.idx === total - 1 ? 'Terminer' : 'Suivant';
-
-    const unit = unitFor(ex.type);
-    const rows = ex.entries.map((entry, i) => `
-      <div class="set-row ${entry.done ? 'done' : ''} ${isPr(ex, entry.value) ? 'pr' : ''}" id="setRow${i}">
-        <span class="set-num">${ex.entries.length > 1 ? 'Série ' + (i + 1) : 'Série'}</span>
-        <input class="set-input" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"
-               placeholder="${hintFor(ex, i)}" aria-label="${unit}, série ${i + 1}"
-               value="${entry.value}" oninput="setValue(${i}, this.value)"
-               onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); if (!session.exercises[session.idx].entries[${i}].done) toggleSet(${i}); }">
-        <span class="set-unit">${unit}</span>
-        <span class="pr-tag">Record</span>
-        <button class="set-check" onclick="toggleSet(${i})" aria-pressed="${entry.done}" aria-label="Valider la série ${i + 1}">${ICONS.check}</button>
-      </div>`).join('');
-
-    const prevHint = prev.length
-      ? `<div class="prev-hint">${ICONS.history}Dernière fois : <b>${prev.join(' · ')}</b> ${unit}</div>`
-      : '';
-
-    const prHint = ex.best != null
-      ? `<div class="prev-hint pr-hint">${ICONS.trophy}Record à battre : <b>${fmtNum(ex.best)}</b> ${unit} · +${XP.pr} XP</div>`
-      : '';
-
-    const holdBtn = ex.type === 'hold'
-      ? `<button class="btn-start secondary" style="margin-top:6px" onclick="startHoldTimer()">${ICONS.timer}${ex.dist ? 'Chrono de la fraction' : 'Chrono de hold'}</button>`
-      : '';
-
-    const drillsDone = ex.drills ? ex.drills.filter(d => d.done).length : 0;
-    const drillBlock = ex.drills
-      ? `<div class="player-sets-label caps" id="drillCount">Circuit — ${drillsDone} / ${ex.drills.length} · touche un nom pour la consigne</div>
-         <div class="drill-check">${ex.drills.map((d, i) => `
-          <div class="drill-row ${d.done ? 'done' : ''}" id="drillRow${i}">
-            <button class="drill-box" onclick="toggleDrill(${i})" aria-pressed="${d.done}" aria-label="Valider ${d.n}">${ICONS.check}</button>
-            <details class="drill-txt fold"><summary><span><b>${d.n}</b><em>${d.d}</em></span>${FOLD_CHEV}</summary><small>${d.c}</small></details>
-          </div>`).join('')}</div>`
-      : '';
-
-    const nextEx = session.exercises[session.idx + 1];
-    const upNext = nextEx
-      ? `<div class="up-next">
-          <div style="min-width:0"><div class="up-next-label caps">À suivre</div><div class="up-next-name">${nextEx.name}</div></div>
-          <div class="up-next-sets">${nextEx.sets}</div>
-        </div>`
-      : '';
-
-    const body = document.getElementById('playerBody');
-    body.innerHTML = `
-      <div class="player-ex-index caps">Exercice ${session.idx + 1} sur ${total}</div>
-      <div class="player-ex-name">${ex.name}</div>
-      <div class="player-ex-target">${ex.sets}</div>
-      <div class="player-ex-note">${ex.note}</div>
-      ${drillBlock}
-      <div class="player-sets-label caps">Séries — note tes ${unit}</div>
-      ${prevHint}
-      ${prHint}
-      ${rows}
-      ${holdBtn}
-      ${upNext}
-    `;
-    body.scrollTop = 0;
-    // Petite entrée en fondu à chaque exercice : repère visuel du changement.
-    body.classList.remove('enter');
-    void body.offsetWidth;
-    body.classList.add('enter');
-  }
-
-  // Valeur suggérée : la même série la dernière fois, sinon la série
-  // précédente d'aujourd'hui. Valider une série vide reprend cette valeur.
-  function hintFor(ex, i) {
-    const prev = ex.prev || [];
-    const v = prev[i] ?? prev[prev.length - 1] ?? (i > 0 ? ex.entries[i - 1].value : '');
-    return v === undefined || v === '' ? '—' : String(v);
-  }
-
-  function setValue(i, val) {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    ex.entries[i].value = val;
-    markPr(ex, i);
-    saveActive();
-  }
-
-  // Une valeur au-dessus du meilleur score passé : la ligne passe en « record ».
-  function isPr(ex, value) {
-    if (ex.best == null) return false;
-    const v = numVal(value);
-    return v != null && v > ex.best;
-  }
-
-  function markPr(ex, i) {
-    const row = document.getElementById('setRow' + i);
-    if (!row) return;
-    const pr = isPr(ex, ex.entries[i].value);
-    if (pr && !row.classList.contains('pr')) vibrate([20, 40, 20]);
-    row.classList.toggle('pr', pr);
-  }
-
-  function toggleSet(i) {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    const entry = ex.entries[i];
-    entry.done = !entry.done;
-    const row = document.getElementById('setRow' + i);
-
-    if (entry.done && entry.value === '') {
-      const hint = hintFor(ex, i);
-      if (hint !== '—') {
-        entry.value = hint;
-        row.querySelector('.set-input').value = hint;
-      }
-    }
-    row.classList.toggle('done', entry.done);
-    row.querySelector('.set-check').setAttribute('aria-pressed', entry.done);
-    markPr(ex, i);
-    // La suggestion de la série suivante peut dépendre de celle-ci.
-    const nextInput = document.querySelector(`#setRow${i + 1} .set-input`);
-    if (nextInput) nextInput.placeholder = hintFor(ex, i + 1);
-    saveActive();
-
-    if (entry.done) {
-      vibrate(30);
-      // Repos automatique, sauf sur la dernière série de l'exercice.
-      const isLast = i === ex.entries.length - 1;
-      if (settings.autoRest && ex.rest > 0 && !isLast) startRestTimer(Math.max(15, ex.rest + settings.restAdjust));
-    }
-  }
-
-  // Coche un drill de mobilité ; le circuit complet valide la série.
-  function toggleDrill(i) {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    if (!ex.drills || !ex.drills[i]) return;
-    const d = ex.drills[i];
-    d.done = !d.done;
-    if (d.done) vibrate(20);
-    saveActive();
-    const allDone = ex.drills.every(x => x.done);
-    if (allDone && ex.entries[0] && !ex.entries[0].done) {
-      renderDrillState(ex);
-      toggleSet(0);
+  function commitState(key, st) {
+    if (st.entry) {
+      Object.assign(st.entry, buildEntry(key, st, st.entry.id, st.entry.date));
+      saveStore();
+      gameCache = null;
+      renderDashboard();
     } else {
-      renderDrillState(ex);
+      saveDraft(key, st);
     }
   }
 
-  function renderDrillState(ex) {
-    ex.drills.forEach((d, i) => {
-      const row = document.getElementById('drillRow' + i);
-      if (!row) return;
-      row.classList.toggle('done', d.done);
-      row.querySelector('.drill-box').setAttribute('aria-pressed', d.done);
-    });
-    const label = document.getElementById('drillCount');
-    if (label) label.textContent = `Circuit — ${ex.drills.filter(d => d.done).length} / ${ex.drills.length} · touche un nom pour la consigne`;
-  }
-
-  function nextExercise() {
-    if (!session) return;
-    if (session.idx === session.exercises.length - 1) {
-      finishWorkout();
-      return;
+  function exerciseRow(key, ex, i, st) {
+    const on = st.on[i];
+    const type = parseSets(ex.sets, ex.note).type;
+    let score = '';
+    if (prEligible(key, type)) {
+      const prev = previousValues(key, ex.name).map(numVal).filter(v => v != null);
+      const best = settings.game ? bestValue(ex.name) : null;
+      const unit = unitFor(type);
+      const info = [prev.length ? `dernière fois ${fmtNum(Math.max(...prev))}` : '', best != null ? `record ${fmtNum(best)}` : '']
+        .filter(Boolean).join(' · ');
+      score = `<label class="ex-score">
+          <span>Meilleure série</span>
+          <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="—"
+                 value="${String(st.vals[i]).replace(/"/g, '&quot;')}" aria-label="Meilleure série, ${unit}" oninput="setExVal('${key}', ${i}, this.value)"
+                 onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); }">
+          <em>${unit}</em>${info ? `<small>${info}</small>` : ''}
+        </label>`;
     }
-    session.idx++;
-    saveActive();
-    renderExercise();
-    announceExercise();
+    return `<div class="exercise-item ${on ? 'on' : ''}" id="exRow${i}">
+        <button class="exercise-idx ex-check" onclick="toggleEx('${key}', ${i})" aria-pressed="${on}"
+                aria-label="${ex.name.replace(/"/g, '&quot;')} : fait">${ICONS.check}<span>${i + 1}</span></button>
+        <div class="exercise-name">${ex.name}${isOptional(ex) ? '<span class="ex-opt caps">Bonus</span>' : ''}<span class="exercise-note">${ex.note}</span>${drillListHtml(ex.drills)}${score}</div>
+        <div class="exercise-sets">${ex.sets}</div>
+      </div>`;
   }
 
-  function prevExercise() {
-    if (!session || session.idx === 0) return;
-    session.idx--;
-    saveActive();
-    renderExercise();
+  function finishBar(key, st) {
+    if (st.entry) {
+      return `<div class="modal-finish done">
+          <div class="modal-finish-msg">${ICONS.check}Séance enregistrée aujourd'hui</div>
+          <button class="modal-finish-undo" onclick="undoSession('${key}')">Annuler</button>
+        </div>`;
+    }
+    if (new Date().getDay() === 6) {
+      return '<div class="modal-finish"><div class="modal-finish-msg">Shabbat : repos complet, rien à enregistrer aujourd\'hui.</div></div>';
+    }
+    return `<div class="modal-finish"><button class="btn-start" onclick="finishSession('${key}')">${ICONS.check}Séance terminée</button></div>`;
   }
 
-  function confirmQuit() {
-    if (!session) return true;
-    const anyDone = session.exercises.some(e => e.entries.some(s => s.done));
-    return !anyDone || confirm('Quitter la séance ? La progression non enregistrée sera perdue.');
+  function toggleEx(key, i) {
+    const st = sessionState(key);
+    st.on[i] = !st.on[i];
+    commitState(key, st);
+    vibrate(15);
+    const row = document.getElementById('exRow' + i);
+    if (row) {
+      row.classList.toggle('on', st.on[i]);
+      row.querySelector('.ex-check').setAttribute('aria-pressed', st.on[i]);
+    }
   }
 
-  function quitWorkout() {
-    if (!session || !confirmQuit()) return;
-    clearActive();
-    closePlayer();
+  function setExVal(key, i, val) {
+    const st = sessionState(key);
+    st.vals[i] = val;
+    // Un score noté veut dire que l'exercice a été fait.
+    if (String(val).trim() && !st.on[i]) {
+      st.on[i] = true;
+      const row = document.getElementById('exRow' + i);
+      if (row) { row.classList.add('on'); row.querySelector('.ex-check').setAttribute('aria-pressed', true); }
+    }
+    commitState(key, st);
   }
 
-  function closePlayer(fromHistory = false) {
-    stopTimer();
-    releaseWakeLock();
-    if (fromHistory) clearActive();
-    session = null;
-    document.getElementById('player').classList.remove('open');
-    if (!fromHistory) popLayer('player');
-    syncInert();
-    renderDashboard();
-  }
-
-  function finishWorkout() {
-    if (!session) return;
-    const setsDone = session.exercises.reduce((n, e) => n + e.entries.filter(s => s.done).length, 0);
-    const totalSets = session.exercises.reduce((n, e) => n + e.entries.length, 0);
-    if (setsDone === 0 && !confirm('Aucune série validée. Enregistrer quand même la séance ?')) return;
-    const durationMin = Math.max(1, Math.round((Date.now() - session.startedAt) / 60000));
+  function finishSession(key) {
+    if (!sessions[key] || new Date().getDay() === 6) return;
+    if (todayEntry(key)) { openModal(key); return; }
+    const st = sessionState(key);
     const before = settings.game ? computeGame(store.history) : null;
-    const entryId = Date.now();
-
-    store.history.unshift({
-      id: entryId,
-      date: new Date().toISOString(),
-      key: session.key,
-      title: session.title,
-      durationMin,
-      setsDone,
-      totalSets,
-      exercises: session.exercises
-        .filter(e => e.entries.some(s => s.done))
-        .map(e => ({
-          name: e.name,
-          type: e.type,
-          values: e.entries.filter(s => s.done).map(s => s.value).filter(Boolean),
-        })),
-    });
+    const entry = buildEntry(key, st, Date.now(), new Date().toISOString());
+    store.history.unshift(entry);
     if (store.history.length > 300) store.history.length = 300;
     saveStore();
-    clearActive();
+    clearDraft(key);
+    gameCache = null;
+    vibrate([30, 60, 30]);
 
-    closePlayer();
-    switchTab('seances');
+    const modalOpen = document.getElementById('modal').classList.contains('open');
+    if (modalOpen) closeModal();
+    renderDashboard();
     if (before) {
-      // Laisse le player se refermer (et l'historique revenir) avant d'ouvrir la récompense.
+      // Laisse la fiche se refermer (et l'historique revenir) avant la récompense.
       const after = gameState();
-      setTimeout(() => showReward(before, after, { entryId }), 380);
+      setTimeout(() => showReward(before, after, { entryId: entry.id }), modalOpen ? 380 : 0);
     } else {
-      toast(`Séance enregistrée — ${setsDone}/${totalSets} séries · ${durationMin} min`);
+      toast(`Séance enregistrée · ${entry.setsDone}/${entry.totalSets} séries`);
     }
   }
 
-  /* ══════════════════════════════════════════════════════
-     TIMERS (repos + hold)
-     Les chronos se basent sur l'horloge (Date.now) et non sur un
-     compteur décrémenté : setInterval est ralenti ou suspendu quand
-     l'écran se verrouille, le temps affiché reste pourtant juste.
-     ══════════════════════════════════════════════════════ */
-  let timerId = null;
-  let timerMode = 'rest';
-  let timerEnd = 0;       // repos : instant de fin
-  let timerTotal = 0;     // repos : durée totale (pour l'anneau)
-  let holdStart = 0;      // hold : instant de départ
-  let lastShown = -1;
-  const RING_LEN = 339.29; // 2π × 54, rayon du cercle SVG
-
-  function timerOpen() {
-    return document.getElementById('timerPanel').classList.contains('open');
-  }
-
-  function setRing(fraction) {
-    document.getElementById('timerProgress').style.strokeDashoffset =
-      String(RING_LEN * (1 - Math.max(0, Math.min(1, fraction))));
-  }
-
-  function openTimerPanel(label, sub, canAdd) {
-    document.getElementById('timerLabel').textContent = label;
-    document.getElementById('timerSub').textContent = sub;
-    document.getElementById('timerAddBtn').hidden = !canAdd;
-    // Repos : on peut le passer ; hold/chrono : on l'arrête pour noter le temps.
-    const main = document.getElementById('timerMainBtn');
-    main.textContent = canAdd ? 'Passer' : 'Arrêter';
-    document.getElementById('timerPanel').classList.add('open');
-    syncInert();
-    main.focus({ preventScroll: true });
-    lastShown = -1;
-    clearInterval(timerId);
-    // 4 ticks/s : l'affichage change pile à la seconde sans dériver.
-    timerId = setInterval(tickTimer, 250);
-    tickTimer();
-  }
-
-  function startRestTimer(seconds) {
-    unlockAudio();
-    timerMode = 'rest';
-    timerTotal = seconds;
-    timerEnd = Date.now() + seconds * 1000;
-    unlockVoice();
-    openTimerPanel('Repos', 'Le chrono démarre tout seul après chaque série', true);
-  }
-
-  function startHoldTimer() {
-    unlockAudio();
-    timerMode = 'hold';
-    holdStart = Date.now();
-    const dist = session && session.exercises[session.idx].dist;
-    openTimerPanel(dist ? 'Chrono' : 'Hold',
-      dist ? 'Arrête à la fin de la fraction — le temps est reporté sur la série' : 'Arrête dès que la forme casse', false);
-  }
-
-  function restRemaining() {
-    return Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000));
-  }
-
-  function holdElapsed() {
-    return Math.floor((Date.now() - holdStart) / 1000);
-  }
-
-  function tickTimer() {
-    const valueEl = document.getElementById('timerValue');
-    if (timerMode === 'rest') {
-      const r = restRemaining();
-      if (r !== lastShown) {
-        lastShown = r;
-        valueEl.textContent = fmtTime(r);
-        if (settings.countdown && r > 0 && r <= 3 && timerTotal > 5) blip();
-        const warn = r <= 10;
-        valueEl.classList.toggle('warn', warn);
-        document.getElementById('timerRing').classList.toggle('warn', warn);
-        setRing(timerTotal ? r / timerTotal : 0);
-      }
-      if (r <= 0) {
-        if (settings.sound) beep();
-        vibrate([120, 80, 120]);
-        stopTimer();
-        const cur = session && session.exercises[session.idx];
-        const n = cur ? cur.entries.findIndex(e => !e.done) + 1 : 0;
-        speak(n > 0 ? `Repos terminé. Série ${n}.` : 'Repos terminé.');
-        toast('Repos terminé — série suivante');
-      }
-    } else {
-      const e = holdElapsed();
-      if (e !== lastShown) {
-        lastShown = e;
-        valueEl.textContent = fmtTime(e);
-        // L'anneau fait un tour par minute tenue.
-        setRing(e === 0 ? 0 : (e % 60 || 60) / 60);
-      }
-    }
-  }
-
-  function addTimer(sec) {
-    if (timerMode !== 'rest') return;
-    timerEnd += sec * 1000;
-    timerTotal = Math.max(timerTotal, restRemaining());
-    lastShown = -1;
-    tickTimer();
-  }
-
-  // "Passer" : sur un hold, on récupère le temps tenu dans la 1re série vide.
-  function dismissTimer() {
-    const held = timerMode === 'hold' ? holdElapsed() : 0;
-    stopTimer();
-    if (held > 0 && session) {
-      const ex = session.exercises[session.idx];
-      const target = ex.entries.find(e => !e.done && !e.value);
-      if (target) {
-        target.value = String(held);
-        saveActive();
-        renderExercise();
-        toast(`${held} s reportées sur la série`);
-      }
-    }
-  }
-
-  function stopTimer() {
-    clearInterval(timerId);
-    timerId = null;
-    document.getElementById('timerPanel').classList.remove('open');
-    document.getElementById('timerValue').classList.remove('warn');
-    document.getElementById('timerRing').classList.remove('warn');
-    syncInert();
-  }
-
-  function fmtTime(s) {
-    const m = Math.floor(Math.max(0, s) / 60);
-    const sec = Math.max(0, s) % 60;
-    return m + ':' + String(sec).padStart(2, '0');
+  // Un tap de trop sur « Séance terminée » : on retire l'entrée du jour,
+  // les coches repassent en brouillon.
+  function undoSession(key) {
+    const st = sessionState(key);
+    if (!st.entry || !confirm('Retirer la séance enregistrée aujourd\'hui ?')) return;
+    store.history = store.history.filter(h => h !== st.entry);
+    saveStore();
+    saveDraft(key, st);
+    gameCache = null;
+    renderDashboard();
+    openModal(key);
+    toast('Séance retirée');
   }
 
   function vibrate(pattern) {
     if (settings.haptics && navigator.vibrate) navigator.vibrate(pattern);
   }
 
-  /* Bip synthétisé — évite d'embarquer un fichier son dans le cache offline.
-     iOS n'autorise le son qu'après un geste : on crée le contexte audio une
-     fois, au premier tap, et on le réutilise pour tous les bips. */
-  let audioCtx = null;
-
-  function unlockAudio() {
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    } catch (e) { /* audio indisponible : la vibration suffit */ }
-  }
-  document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-
-  function beep() {
-    try {
-      unlockAudio();
-      if (!audioCtx) return;
-      const t = audioCtx.currentTime;
-      [0, 0.22].forEach(offset => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.frequency.value = 880;
-        gain.gain.setValueAtTime(0.25, t + offset);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.18);
-        osc.start(t + offset);
-        osc.stop(t + offset + 0.2);
-      });
-    } catch (e) { /* audio bloqué : la vibration suffit */ }
-  }
-
-  async function requestWakeLock() {
-    if (!settings.keepAwake) return;
-    try {
-      if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
-    } catch (e) { /* non critique */ }
-  }
-
-  function releaseWakeLock() {
-    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
-  }
-
-  // Au retour dans l'app : l'écran s'était peut-être verrouillé (wake lock
-  // perdu, chrono gelé) ou la date a changé (planning du jour à rafraîchir).
+  // Au retour dans l'app, la date a peut-être changé : planning du jour à rafraîchir.
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible') return;
-    if (session) requestWakeLock();
-    if (timerId) tickTimer();
-    if (!session) renderDashboard();
+    if (document.visibilityState === 'visible') renderDashboard();
   });
 
   /* ══════════════════════════════════════════════════════
@@ -6679,7 +5826,7 @@
     document.getElementById('deloadSwitch').checked = deloadActive();
     let foot = '';
     if (deloadActive()) {
-      foot = 'Active cette semaine : chaque exercice a moins de séries dans le player. Garde les mêmes mouvements et la même qualité, juste moins de volume.';
+      foot = 'Active cette semaine : chaque exercice compte moins de séries. Garde les mêmes mouvements et la même qualité, juste moins de volume.';
     } else if (settings.lastDeload) {
       const last = new Date(settings.lastDeload);
       const weeks = Math.floor((Date.now() - last) / (7 * DAY_MS));
@@ -6699,8 +5846,6 @@
     saveSettings();
     if (key === 'theme' || key === 'accent') applyAppearance();
     if (['age', 'height', 'sex'].includes(key)) calcMacros();
-    if (key === 'voice' && settings.voice) { unlockVoice(); speak('Annonces vocales activées'); }
-    if (key === 'keepAwake' && !settings.keepAwake) releaseWakeLock();
     if (key === 'name') renderDashboard();
     if (key === 'game') { applyGameVisibility(); renderDashboard(); }
     renderSettings();
@@ -6744,7 +5889,7 @@
       const b = e.target.closest('[data-seg] button');
       if (!b) return;
       const key = b.closest('[data-seg]').dataset.seg;
-      settings[key] = key === 'restAdjust' ? Number(b.dataset.v) : b.dataset.v;
+      settings[key] = b.dataset.v;
       settingChanged(key);
     });
   })();
@@ -7313,8 +6458,8 @@
      rien n'est stocké en double, une restauration redonne le même
      niveau, et l'historique d'avant la mise à jour compte déjà.
      Principes (sources dans RECHERCHES.md, section Gamification) :
-     - l'XP paie ce qui est réellement fait (séries validées,
-       records battus), pas un tapotement ;
+     - l'XP paie ce qui est fait (exercices cochés, records battus) ;
+       les records demandent un score noté, pas un simple tap ;
      - une seule séance par jour rapporte : s'entraîner deux fois
        le même jour ne donne rien de plus ;
      - le Shabbat ne rapporte rien et ne casse jamais la série ;
@@ -7451,7 +6596,7 @@
   const QUESTS = {
     six:   { icon: 'calendar', title: 'Semaine pleine', desc: 'Les 6 séances, Shabbat au repos', goal: 6, xp: 150, val: c => c.days },
     pr:    { icon: 'trophy', title: 'Chasseur de records', desc: 'Bats 2 records personnels', goal: 2, xp: 100, val: c => c.prs },
-    full:  { icon: 'star', title: 'Sans impasse', desc: 'Une séance validée à 100 %', goal: 1, xp: 75, val: c => c.full },
+    full:  { icon: 'star', title: 'Sans impasse', desc: 'Une séance faite sans rien décocher', goal: 1, xp: 75, val: c => c.full },
     micro: { icon: 'target', title: 'Équilibre du soir', desc: '3 micro-doses du soir cochées', goal: 3, xp: 75, val: c => c.micro },
     mob:   { icon: 'layers', title: 'Articulations prêtes', desc: '4 blocs de mobilité validés', goal: 4, xp: 75, val: c => c.mob },
     run3:  { icon: 'run', title: 'Troisième sortie', desc: 'La course facile optionnelle du dimanche', goal: 1, xp: 75, val: c => c.optRun },
@@ -7473,7 +6618,7 @@
     { id: 's50', icon: 'medal_s', name: 'Habitué', desc: '50 séances', test: s => [s.sessions, 50] },
     { id: 's100', icon: 'medal', name: 'Centurion', desc: '100 séances', test: s => [s.sessions, 100] },
     { id: 's250', icon: 'crown', name: 'Inarrêtable', desc: '250 séances', test: s => [s.sessions, 250] },
-    { id: 'sets1k', icon: 'stack', name: 'Mille séries', desc: '1 000 séries validées', test: s => [s.sets, 1000] },
+    { id: 'sets1k', icon: 'stack', name: 'Mille séries', desc: '1 000 séries faites', test: s => [s.sets, 1000] },
     { id: 'tour', icon: 'compass', name: 'Tour complet', desc: 'Les 6 séances faites au moins une fois', test: s => [s.keys, 6] },
     { id: 'week1', icon: 'calendar', name: 'Semaine validée', desc: '5 séances sur 6 en une semaine', test: s => [s.weeksValid, 1] },
     { id: 'weeks4', icon: 'cal_g', name: 'Un mois solide', desc: '4 semaines validées d\'affilée', test: s => [s.bestWeekStreak, 4] },
@@ -7549,7 +6694,7 @@
       const parts = [];
       if (!sat) {
         parts.push(['Séance terminée', XP.session]);
-        if (done) parts.push([`${done} série${done > 1 ? 's' : ''} validée${done > 1 ? 's' : ''}`, XP.set * Math.min(done, total || done)]);
+        if (done) parts.push([`${done} série${done > 1 ? 's' : ''} faite${done > 1 ? 's' : ''}`, XP.set * Math.min(done, total || done)]);
         if (total && done / total >= 0.9) parts.push(['Séance complète', XP.full]);
         if (prs.length) parts.push([`${prs.length} record${prs.length > 1 ? 's' : ''} battu${prs.length > 1 ? 's' : ''}`, XP.pr * prs.length]);
         if (optional) parts.push([`${optional} bloc${optional > 1 ? 's' : ''} optionnel${optional > 1 ? 's' : ''}`, XP.bonus * optional]);
@@ -8447,7 +7592,7 @@
           <div><b>${h.title}</b>${d.getDate()} ${MONTH_SHORT[d.getMonth()].toLowerCase()} · ${h.setsDone}/${h.totalSets} séries · ${h.durationMin} min</div>
           <button class="hist-del" onclick="deleteEntry(${h.id})" aria-label="Supprimer cette séance">${ICONS.trash}</button>
         </div>`;
-    }).join('') : '<p>Lance une séance depuis l\'onglet Séances, elle apparaîtra ici.</p>';
+    }).join('') : '<p>Touche « Séance terminée » dans l\'onglet Séances, elle apparaîtra ici.</p>';
   }
 
   function deleteEntry(id) {

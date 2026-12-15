@@ -587,6 +587,12 @@ couleurs d'accent (violet, vert, orange, rose).
   (Quêtes, Série, Arbre, Succès). Plus de graphique « Séries par exercice »
   sur la carte du jour ni de cartes « Phases » en bas de page.
 - **Barre d'onglets** flottante en pilule : seul l'onglet actif affiche son nom.
+- **Icône de l'app** en pixel art : l'athlète en full planche sur
+  parallettes, débardeur citron, sur fond violet avec halo et sol citron.
+  Grille de 32 × 32 dessinée par `scripts/make-icon.py`, agrandie sans lissage
+  en 1024, 512 et 192 px, plus une version masquable pour Android (marge de
+  sécurité). Sur iPhone, l'icône change à la prochaine installation sur
+  l'écran d'accueil.
 - **Progrès** : total d'XP en haut, carte de l'avatar (voir ci-dessous), compte
   à rebours jusqu'aux nouvelles quêtes (dimanche 0 h), podium des trois
   meilleures semaines en XP, puis la série, l'arbre et les succès.

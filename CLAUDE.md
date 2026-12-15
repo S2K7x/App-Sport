@@ -130,6 +130,10 @@ seule donnée propre au jeu). Ne pas stocker d'XP : tout doit rester dérivable.
   `planche_os_` : ne pas les renommer, ce serait perdre les données.
 - `scripts/check-app.js` vérifie que chaque icône demandée existe et que
   l'avatar se dessine avec chaque objet.
+- L'icône de l'app (`icon.png`, `icon-512.png`, `icon-192.png`,
+  `icon-maskable.png`) est générée par `scripts/make-icon.py` à partir d'une
+  grille de 32 × 32 : modifier le dessin là, relancer le script, ne pas
+  retoucher les PNG à la main.
 
 ## Règles d'interface
 

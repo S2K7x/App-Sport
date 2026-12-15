@@ -483,9 +483,6 @@
       line-height: 1.12;
     }
     .hero-sub { font-size: 13px; color: var(--on-navy-2); margin-top: 3px; }
-    .hero-chart { margin: 18px -4px 6px; }
-    .hero-chart svg { display: block; width: 100%; height: auto; }
-    .hero-chart-label { font-size: 11px; color: var(--on-navy-3); margin-top: 2px; }
     .hero-bottom {
       display: flex;
       align-items: flex-end;
@@ -573,92 +570,6 @@
     }
     .w-meta { font-size: 12px; color: var(--label-3); }
 
-
-    /* ── PHASES ── */
-    .phases-toggle {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px;
-      background: var(--surface);
-      border: none;
-      border-radius: var(--r-lg);
-      color: var(--label);
-      cursor: pointer;
-      box-shadow: var(--shadow);
-    }
-    .phases-toggle-label { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-    .phases-toggle-label small {
-      display: block;
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--label-3);
-      margin-top: 1px;
-    }
-    .phases-chevron {
-      color: var(--label-3);
-      transition: transform 0.28s ease;
-      flex-shrink: 0;
-    }
-    .phases-chevron.open { transform: rotate(180deg); }
-
-    .phases-content {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition: max-height 0.36s ease, opacity 0.28s ease, margin-top 0.36s ease;
-    }
-    .phases-content.open { max-height: 1000px; opacity: 1; margin-top: 10px; }
-
-    .phase-card {
-      background: var(--surface);
-      border-radius: var(--r-lg);
-      padding: 16px;
-      box-shadow: var(--shadow);
-    }
-    .phase-card.phase-current {
-      background: linear-gradient(150deg, var(--navy-2), var(--navy));
-      color: var(--on-navy);
-    }
-    .phase-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    .phase-badge {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 4px 9px;
-      border-radius: 6px;
-      background: var(--accent);
-      color: var(--on-accent);
-    }
-    .phase-badge.phase-badge-dim { background: var(--fill); color: var(--label-2); }
-    .phase-period { font-size: 12px; color: var(--label-3); }
-    .phase-current .phase-period { color: var(--on-navy-2); }
-    .phase-title { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px; }
-    .phase-targets { display: flex; flex-direction: column; gap: 6px; }
-    .phase-target {
-      font-size: 14px;
-      color: var(--label-2);
-      padding-left: 15px;
-      position: relative;
-      line-height: 1.4;
-    }
-    .phase-current .phase-target { color: var(--on-navy-2); }
-    .phase-target::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 7px;
-      width: 6px;
-      height: 6px;
-      border-radius: 2px;
-      background: var(--accent);
-    }
-    .phase-current .phase-target::before { background: var(--accent-2); }
 
     /* ── BOUTONS ── */
     .btn-start {
@@ -895,18 +806,6 @@
       font-size: 9.5px; padding: 2px 6px; border-radius: 5px;
       background: var(--accent-soft); color: var(--accent-ink);
     }
-    .ex-score {
-      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 9px;
-      font-size: 12.5px; font-weight: 500; color: var(--label-2);
-    }
-    .ex-score input {
-      width: 64px; height: 34px; padding: 0 8px; border-radius: 9px;
-      border: 1px solid var(--separator); background: var(--surface); color: var(--label);
-      font: inherit; font-size: 15px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
-    }
-    .ex-score input:focus { outline: none; border-color: var(--accent-ink); }
-    .ex-score em { font-style: normal; color: var(--label-3); }
-    .ex-score small { flex-basis: 100%; font-size: 11.5px; color: var(--label-3); }
     .modal-finish {
       position: sticky; bottom: 0; z-index: 2;
       margin: 20px -4px 0; padding: 14px 4px calc(6px + env(safe-area-inset-bottom));
@@ -1898,6 +1797,22 @@
     .skill-node.next .skill-dot { background: var(--surface); border-color: var(--accent-ink); color: var(--accent-ink); animation: pulse 2.2s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 var(--accent-line); } 50% { box-shadow: 0 0 0 6px transparent; } }
     .skill-txt { flex: 1; min-width: 0; }
+    .skill-node.asking .skill-name { font-weight: 600; }
+    .skill-confirm {
+      margin: 2px 0 10px 46px; padding: 12px; border-radius: var(--r-md);
+      background: var(--surface-2); border: 1px solid var(--accent-line);
+      animation: rise 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+    .skill-confirm p { font-size: 13px; line-height: 1.45; color: var(--label-2); margin-bottom: 10px; }
+    .skill-confirm-btns { display: flex; gap: 8px; }
+    .skill-confirm-btns button {
+      flex: 1; min-height: 42px; border-radius: 999px; cursor: pointer;
+      font: inherit; font-size: 13.5px; font-weight: 700;
+      border: 1px solid var(--separator); background: transparent; color: var(--label-2);
+    }
+    .skill-confirm-btns .yes { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .skill-confirm-btns .yes.danger { background: transparent; border-color: rgba(229, 72, 77, 0.6); color: #e5484d; }
+    .skill-confirm + .skill-node::before { display: none; }
     .skill-name { font-size: 14px; font-weight: 500; line-height: 1.3; }
     .skill-node.locked .skill-name { color: var(--label-3); }
     .skill-meta { font-size: 11.5px; color: var(--label-3); margin-top: 1px; }
@@ -1948,8 +1863,6 @@
     .game-rules b { color: var(--label); }
 
     /* Phases sur l'accueil : objectifs atteints */
-    .phase-target.done { text-decoration: line-through; text-decoration-color: var(--accent-line); opacity: 0.7; }
-    .phase-target.done::before { background: var(--accent); border-radius: 50%; }
 
     /* Écran de récompense */
     .reward {
@@ -2407,55 +2320,6 @@
       <div class="section-head"><span class="section-title caps">Mes séances</span></div>
       <div class="w-list" id="seanceList"></div>
 
-      <!-- Phases de progression -->
-      <div class="section-head"><span class="section-title caps">Progression</span></div>
-      <div class="phases-section">
-        <button class="phases-toggle" onclick="togglePhases()" aria-expanded="false" aria-controls="phasesContent">
-          <span class="phases-toggle-label">Phases de progression<small>3 phases · 18 mois vers la full planche</small></span>
-          <svg class="phases-chevron" id="phasesChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-        <div class="phases-content" id="phasesContent" inert>
-          <div class="phase-card phase-current">
-            <div class="phase-header">
-              <span class="phase-badge">Phase 1</span>
-              <span class="phase-period">Mois 1–3 · En cours</span>
-            </div>
-            <div class="phase-title">Consolider le Tuck Planche</div>
-            <div class="phase-targets">
-              <div class="phase-target">Tuck planche 15 s × 3 séries propres</div>
-              <div class="phase-target">Advanced tuck 8 s</div>
-              <div class="phase-target">Freestanding handstand 30 s</div>
-              <div class="phase-target">Wall HSPU négatif contrôlé 4 × 5 (descente 4-5 s)</div>
-            </div>
-          </div>
-          <div class="phase-card">
-            <div class="phase-header">
-              <span class="phase-badge phase-badge-dim">Phase 2</span>
-              <span class="phase-period">Mois 4–9</span>
-            </div>
-            <div class="phase-title">Advanced Tuck → Straddle</div>
-            <div class="phase-targets">
-              <div class="phase-target">Advanced tuck 12-15 s × 3 séries</div>
-              <div class="phase-target">Straddle planche 5 s contrôlé</div>
-              <div class="phase-target">Wall HSPU strict 3 × 5 amplitude complète</div>
-            </div>
-          </div>
-          <div class="phase-card">
-            <div class="phase-header">
-              <span class="phase-badge phase-badge-dim">Phase 3</span>
-              <span class="phase-period">Mois 10–18</span>
-            </div>
-            <div class="phase-title">Straddle → Full Planche</div>
-            <div class="phase-targets">
-              <div class="phase-target">Straddle planche 10 s</div>
-              <div class="phase-target">Full planche 2-3 s contrôlé</div>
-              <div class="phase-target">Deficit HSPU (10-15 cm) 3 × 5</div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
 
     <!-- ═══ PAGE — PROGRÈS (mode jeu) ═══ -->
@@ -2483,18 +2347,16 @@
       <div class="phase-steps" id="phaseSteps"></div>
       <div id="skillTree"></div>
 
-      <div class="section-head"><span class="section-title caps">Records personnels</span></div>
-      <div id="recordList"></div>
 
       <div class="section-head"><span class="section-title caps">Succès</span><span class="section-note" id="badgeCount"></span></div>
       <div class="badge-grid" id="badgeGrid"></div>
 
       <div class="section-head"><span class="section-title caps">Comment ça marche</span></div>
       <div class="pref-group game-rules">
-        <p><b>XP.</b> Une séance terminée rapporte 50 XP, chaque série faite 5 XP (un exercice coché compte toutes ses séries), une séance faite à 90 % ou plus 25 XP, chaque record battu 20 XP et chaque bloc optionnel (course du dimanche, micro-dose du soir) 15 XP. Une seule séance par jour compte. Une activité importée de ta montre vaut 60 XP le jour prévu.</p>
+        <p><b>XP.</b> Une séance terminée rapporte 50 XP, chaque série faite 5 XP (un exercice coché compte toutes ses séries), une séance faite à 90 % ou plus 25 XP, et chaque bloc optionnel (course du dimanche, micro-dose du soir) 15 XP. Une seule séance par jour compte. Une activité importée de ta montre vaut 60 XP le jour prévu.</p>
         <p><b>Semaine validée.</b> 5 séances sur 6 : +100 XP et un joker. Les quêtes ajoutent 75 à 150 XP chacune. Valider un palier de l'arbre rapporte de 100 à 625 XP.</p>
         <p><b>Le repos compte.</b> Le Shabbat ne rapporte rien et ne casse jamais la série. Aucune quête ne demande une séance en plus : le jeu suit le programme, il ne le remplace pas. En décharge, fais moins de séries sans culpabiliser : la série de jours tient.</p>
-        <p><b>Honnêteté.</b> Les records viennent des valeurs que tu notes, les paliers de l'arbre se cochent à la main. Coche seulement ce qui est tenu en forme stricte : c'est ta vraie progression que l'app suit.</p>
+        <p><b>Honnêteté.</b> Les séances et les paliers de l'arbre se cochent à la main. Décoche ce que tu as sauté, et valide un palier seulement ce qui est tenu en forme stricte : c'est ta vraie progression que l'app suit.</p>
         <p><b>Pourquoi.</b> Les essais montrent un effet petit à moyen de la gamification sur l'activité physique, qui s'estompe quand le jeu s'arrête : elle aide à tenir, elle ne remplace pas l'envie de progresser. Se fixer des objectifs et suivre sa progression par écrit sont les leviers les mieux étayés. Sources dans RECHERCHES.md.</p>
       </div>
     </div>
@@ -2892,7 +2754,7 @@
       <div class="pref-group">
         <label class="pref-row"><span class="pref-label">Semaine de décharge<small>Environ 40 % de séries en moins, jusqu'à samedi</small></span>
           <input class="switch" type="checkbox" id="deloadSwitch"></label>
-        <label class="pref-row"><span class="pref-label">Mode jeu<small>Niveaux, série, quêtes, records et arbre de compétences</small></span>
+        <label class="pref-row"><span class="pref-label">Mode jeu<small>Niveaux, série, quêtes et arbre de compétences</small></span>
           <input class="switch" type="checkbox" data-set="game"></label>
         <label class="pref-row" id="hapticsRow"><span class="pref-label">Vibrations</span>
           <input class="switch" type="checkbox" data-set="haptics"></label>
@@ -3087,7 +2949,7 @@
     </div>
     <div class="wd-sub" id="wdSub"></div>
     <div class="wd-grid" id="wdGrid"></div>
-    <p class="wd-note">L'équipement et les décors se débloquent avec ta progression réelle : niveau, série, semaines validées, records, paliers de l'arbre. C'est purement esthétique : aucun objet ne rapporte d'XP.</p>
+    <p class="wd-note">L'équipement et les décors se débloquent avec ta progression réelle : niveau, série, semaines validées, paliers de l'arbre. C'est purement esthétique : aucun objet ne rapporte d'XP.</p>
   </div>
 </div>
 
@@ -3249,27 +3111,6 @@
 
   function dateBadge(d, cls = '') {
     return `<div class="date-badge ${cls}"><b>${d.getDate()}</b><span>${MONTH_SHORT[d.getMonth()]}</span></div>`;
-  }
-
-  /* Graphique en marches (séries par exercice), façon maquette :
-     barres pleines + « ombre » plus claire décalée. */
-  function stepChart(values, opts = {}) {
-    const w = 300, h = opts.h || 110, pad = 4;
-    const max = Math.max(...values, 1);
-    const n = values.length;
-    const bw = (w - pad * 2) / n;
-    let back = '', front = '', grid = '';
-    [0.33, 0.66, 1].forEach(t => {
-      const y = h - (h - 8) * t;
-      grid += `<line x1="0" x2="${w}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>`;
-    });
-    values.forEach((v, i) => {
-      const bh = Math.max(6, (h - 8) * (v / max));
-      const x = pad + i * bw;
-      back  += `<rect x="${x + bw * 0.28}" y="${h - bh - 7}" width="${bw}" height="${bh + 7}" fill="rgba(255,255,255,0.10)"/>`;
-      front += `<rect x="${x}" y="${h - bh}" width="${bw + 0.5}" height="${bh}" style="fill:${opts.hi === i ? '#fff' : 'var(--accent)'}" ${i % 2 && opts.hi !== i ? 'fill-opacity="0.88"' : ''}/>`;
-    });
-    return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${grid}${back}${front}</svg>`;
   }
 
   /* ══════════════════════════════════════════════════════
@@ -3509,7 +3350,7 @@
 
     const st = sessionState(id);
     html += `<div class="modal-section-title caps">Exercices</div>
-      <p class="ex-help">${st.entry ? 'Séance enregistrée. Tu peux encore cocher un bloc fait plus tard, comme la micro-dose du soir.' : 'Tout est coché : décoche ce que tu as sauté. Le score est optionnel.'}</p>`;
+      <p class="ex-help">${st.entry ? 'Séance enregistrée. Tu peux encore cocher un bloc fait plus tard, comme la micro-dose du soir.' : 'Tout est coché : décoche ce que tu as sauté.'}</p>`;
     html += '<div class="exercise-list">';
     s.exercises.forEach((ex, i) => { html += exerciseRow(id, ex, i, st); });
     html += '</div>';
@@ -4800,8 +4641,6 @@
           <div class="hero-title">${s.title}</div>
           <div class="hero-sub">${DAY_NAMES[today]} ${now.getDate()} ${MONTH_SHORT[now.getMonth()].toLowerCase()} · ${countLabel(todayKey)}</div>
           ${imported ? `<div class="hero-sub">${imported.source} : ${workoutLine(imported)}</div>` : ''}
-          <div class="hero-chart">${stepChart(setCounts(todayKey))}</div>
-          <div class="hero-chart-label">Séries par exercice</div>
           <div class="hero-bottom">
             <div class="hero-stat"><b class="num">${times}</b><span>fois réalisée</span></div>
             <div class="hero-actions">
@@ -4850,17 +4689,6 @@
     return n >= 10000 ? Math.round(n / 1000) + 'k'
          : n >= 1000 ? (n / 1000).toFixed(1).replace('.', ',') + 'k'
          : String(n);
-  }
-
-  // ── PHASES TOGGLE ──
-  function togglePhases() {
-    const content = document.getElementById('phasesContent');
-    const chevron = document.getElementById('phasesChevron');
-    const isOpen = content.classList.contains('open');
-    content.classList.toggle('open', !isOpen);
-    content.inert = isOpen;
-    chevron.classList.toggle('open', !isOpen);
-    document.querySelector('.phases-toggle').setAttribute('aria-expanded', !isOpen);
   }
 
   /* ══════════════════════════════════════════════════════
@@ -4973,8 +4801,7 @@
      Pas de séance à « démarrer » ni d'étapes à suivre : la fiche
      montre le programme, et un bouton enregistre la séance une fois
      faite. Les exercices sont cochés par défaut (les blocs optionnels
-     non) : on ne décoche que ce qu'on a sauté. Le score, une valeur
-     par exercice de force, est optionnel ; il alimente les records.
+     non) : on ne décoche que ce qu'on a sauté. Aucune valeur à noter.
      Avant l'enregistrement, les coches vivent dans un brouillon du
      jour ; après, elles modifient directement l'entrée d'historique.
      ══════════════════════════════════════════════════════ */
@@ -5055,8 +4882,8 @@
       if (!isOptional(ex) || st.on[i]) totalSets += counts[i];
       if (!st.on[i]) return;
       setsDone += counts[i];
-      const raw = String(st.vals[i] || '').trim().replace(',', '.');
-      exercises.push({ name: ex.name, type: parseSets(ex.sets, ex.note).type, values: numVal(raw) != null ? [raw] : [] });
+      // Les anciennes valeurs notées (ancien lecteur) sont gardées si l'entrée est modifiée.
+      exercises.push({ name: ex.name, type: parseSets(ex.sets, ex.note).type, values: st.vals[i] ? [st.vals[i]] : [] });
     });
     return { id, date, key, title: s.title, durationMin: sessionMinutes(key), setsDone, totalSets, exercises };
   }
@@ -5074,26 +4901,10 @@
 
   function exerciseRow(key, ex, i, st) {
     const on = st.on[i];
-    const type = parseSets(ex.sets, ex.note).type;
-    let score = '';
-    if (prEligible(key, type)) {
-      const prev = previousValues(key, ex.name).map(numVal).filter(v => v != null);
-      const best = settings.game ? bestValue(ex.name) : null;
-      const unit = unitFor(type);
-      const info = [prev.length ? `dernière fois ${fmtNum(Math.max(...prev))}` : '', best != null ? `record ${fmtNum(best)}` : '']
-        .filter(Boolean).join(' · ');
-      score = `<label class="ex-score">
-          <span>Meilleure série</span>
-          <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="—"
-                 value="${String(st.vals[i]).replace(/"/g, '&quot;')}" aria-label="Meilleure série, ${unit}" oninput="setExVal('${key}', ${i}, this.value)"
-                 onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); }">
-          <em>${unit}</em>${info ? `<small>${info}</small>` : ''}
-        </label>`;
-    }
     return `<div class="exercise-item ${on ? 'on' : ''}" id="exRow${i}">
         <button class="exercise-idx ex-check" onclick="toggleEx('${key}', ${i})" aria-pressed="${on}"
                 aria-label="${ex.name.replace(/"/g, '&quot;')} : fait">${ICONS.check}<span>${i + 1}</span></button>
-        <div class="exercise-name">${ex.name}${isOptional(ex) ? '<span class="ex-opt caps">Bonus</span>' : ''}<span class="exercise-note">${ex.note}</span>${drillListHtml(ex.drills)}${score}</div>
+        <div class="exercise-name">${ex.name}${isOptional(ex) ? '<span class="ex-opt caps">Bonus</span>' : ''}<span class="exercise-note">${ex.note}</span>${drillListHtml(ex.drills)}</div>
         <div class="exercise-sets">${ex.sets}</div>
       </div>`;
   }
@@ -5121,18 +4932,6 @@
       row.classList.toggle('on', st.on[i]);
       row.querySelector('.ex-check').setAttribute('aria-pressed', st.on[i]);
     }
-  }
-
-  function setExVal(key, i, val) {
-    const st = sessionState(key);
-    st.vals[i] = val;
-    // Un score noté veut dire que l'exercice a été fait.
-    if (String(val).trim() && !st.on[i]) {
-      st.on[i] = true;
-      const row = document.getElementById('exRow' + i);
-      if (row) { row.classList.add('on'); row.querySelector('.ex-check').setAttribute('aria-pressed', true); }
-    }
-    commitState(key, st);
   }
 
   function finishSession(key) {
@@ -6238,7 +6037,7 @@
         rows: [[0, ['......kkkk......', '.....kvvvvk.....', '....kvvvvvvkkk..', '....kkkkkkkkkkk.']]] },
       { id: 'lunettes', name: 'Lunettes de soleil', need: '15 séances avant 8 h', prog: s => [s.early, 15],
         rows: [[5, ['...kkbkkkkbkk...']]] },
-      { id: 'bandana', name: 'Bandana', need: '10 records battus', prog: s => [s.prCount, 10],
+      { id: 'bandana', name: 'Bandana', need: '2 paliers de l\'arbre', prog: s => [s.skills, 2],
         rows: [[0, ['......kkkk......', '.....kllllk.....', '....kllLlllk....', '....kkkkkkkkll..', '............l...']]] },
       { id: 'casque', name: 'Casque audio', need: '10 courses', prog: s => [s.runs, 10],
         rows: [[-1, ['.....kkkkkk.....', '....kvvvvvvk....']], [3, ['...kk......kk...', '...kvk....kvk...', '...kvk....kvk...', '...kk......kk...']]] },
@@ -6268,7 +6067,7 @@
         rows: [[10, ['....xx....xx....', '....xxxxxxxx....', '....xXxxxxXx....', '....xxxxxxxx....', '....xXxxxxXx....', '....xxxxxxxx....']]] },
       { id: 'serviette', name: 'Serviette', need: '30 séances avant 8 h', prog: s => [s.early, 30],
         rows: [[8, ['.....kwwwwk.....', '....kwWkkWwk....', '....kw....wk....']]] },
-      { id: 'magnesie', name: 'Magnésie', need: '25 records battus', prog: s => [s.prCount, 25], hands: '#f4f4f6' },
+      { id: 'magnesie', name: 'Magnésie', need: '6 paliers de l\'arbre', prog: s => [s.skills, 6], hands: '#f4f4f6' },
       { id: 'medaille', name: 'Médaille', need: '8 semaines validées d\'affilée', prog: s => [s.bestWeekStreak, 8],
         rows: [[9, ['......r..r......', '.......rr.......', '......kggk......', '......kgGk......', '.......kk.......']]] },
       { id: 'anneaux', name: 'Anneaux sur l\'épaule', need: 'Premier palier muscle-up', prog: () => [game.skills.mu1 ? 1 : 0, 1],
@@ -6277,7 +6076,7 @@
     shoes: [
       { id: 'blanc', name: 'Baskets blanches', color: '#ffffff' },
       { id: 'citron', name: 'Baskets citron', color: '#b9f23f', need: '10 courses', prog: s => [s.runs, 10] },
-      { id: 'violet', name: 'Baskets violettes', color: '#6b5eff', need: '5 records battus', prog: s => [s.prCount, 5] },
+      { id: 'violet', name: 'Baskets violettes', color: '#6b5eff', need: '4 paliers de l\'arbre', prog: s => [s.skills, 4] },
       { id: 'rouge', name: 'Baskets rouges', color: '#ff4d5a', need: 'Niveau 12', prog: s => [s.level.lvl, 12] },
       { id: 'or', name: 'Baskets or', color: '#ffc531', need: 'Série de 60 jours', prog: s => [s.bestStreak, 60] },
     ],
@@ -6458,8 +6257,8 @@
      rien n'est stocké en double, une restauration redonne le même
      niveau, et l'historique d'avant la mise à jour compte déjà.
      Principes (sources dans RECHERCHES.md, section Gamification) :
-     - l'XP paie ce qui est fait (exercices cochés, records battus) ;
-       les records demandent un score noté, pas un simple tap ;
+     - l'XP paie ce qui est fait (exercices cochés, paliers validés) ;
+       les records ne viennent plus que de l'historique noté avant ;
      - une seule séance par jour rapporte : s'entraîner deux fois
        le même jour ne donne rien de plus ;
      - le Shabbat ne rapporte rien et ne casse jamais la série ;
@@ -6533,7 +6332,7 @@
   /* ── Arbre de compétences ──
      Paliers dans l'ordre, cochés à la main quand ils sont tenus en
      forme stricte. Le chiffre est la phase du programme (cartes
-     « Phases de progression ») dont le palier est un objectif. */
+     de progression) dont le palier est un objectif. */
   const SKILL_TREE = [
     { id: 'planche', name: 'Planche', items: [
       ['pl1', 'Frog stand 30 s'],
@@ -6586,8 +6385,6 @@
     id: it[0], name: it[1], phase: it[2] || null, track: t.id, idx: i, xp: 100 + 75 * i,
   })));
   const SKILL_BY_ID = Object.fromEntries(SKILL_LIST.map(s => [s.id, s]));
-  // Ordre des objectifs dans les cartes « Phases de progression » de l'accueil.
-  const PHASE_TARGET_IDS = ['pl3', 'pl4', 'hs3', 'hp2', 'pl5', 'pl6', 'hp3', 'pl7', 'pl8', 'hp4'];
 
   /* ── Quêtes de la semaine ──
      Trois par semaine : « semaine pleine » plus deux qui tournent.
@@ -6595,14 +6392,13 @@
      demande une séance en plus ni de toucher au Shabbat. */
   const QUESTS = {
     six:   { icon: 'calendar', title: 'Semaine pleine', desc: 'Les 6 séances, Shabbat au repos', goal: 6, xp: 150, val: c => c.days },
-    pr:    { icon: 'trophy', title: 'Chasseur de records', desc: 'Bats 2 records personnels', goal: 2, xp: 100, val: c => c.prs },
     full:  { icon: 'star', title: 'Sans impasse', desc: 'Une séance faite sans rien décocher', goal: 1, xp: 75, val: c => c.full },
     micro: { icon: 'target', title: 'Équilibre du soir', desc: '3 micro-doses du soir cochées', goal: 3, xp: 75, val: c => c.micro },
     mob:   { icon: 'layers', title: 'Articulations prêtes', desc: '4 blocs de mobilité validés', goal: 4, xp: 75, val: c => c.mob },
     run3:  { icon: 'run', title: 'Troisième sortie', desc: 'La course facile optionnelle du dimanche', goal: 1, xp: 75, val: c => c.optRun },
     early: { icon: 'sun', title: 'Lève-tôt', desc: '4 séances commencées avant 8 h', goal: 4, xp: 75, val: c => c.early },
   };
-  const QUEST_POOL = ['pr', 'full', 'micro', 'mob', 'run3', 'early'];
+  const QUEST_POOL = ['full', 'micro', 'mob', 'run3', 'early'];
 
   function questsFor(weekStart) {
     const w = Math.round(weekStart.getTime() / (7 * DAY_MS));
@@ -6625,9 +6421,6 @@
     { id: 'weeks12', icon: 'shield', name: 'Trimestre de fer', desc: '12 semaines validées d\'affilée', test: s => [s.bestWeekStreak, 12] },
     { id: 'streak7', icon: 'flame', name: 'Sur la lancée', desc: 'Série de 7 jours', test: s => [s.bestStreak, 7] },
     { id: 'streak30', icon: 'flame_b', name: 'Flamme éternelle', desc: 'Série de 30 jours', test: s => [s.bestStreak, 30] },
-    { id: 'pr1', icon: 'trophy_b', name: 'Premier record', desc: 'Un record personnel battu', test: s => [s.prCount, 1] },
-    { id: 'pr10', icon: 'trophy_s', name: 'Collectionneur', desc: '10 records battus', test: s => [s.prCount, 10] },
-    { id: 'pr50', icon: 'trophy', name: 'Briseur de plafonds', desc: '50 records battus', test: s => [s.prCount, 50] },
     { id: 'early10', icon: 'sun', name: 'Lève-tôt', desc: '10 séances commencées avant 8 h', test: s => [s.early, 10] },
     { id: 'run10', icon: 'run', name: 'Coureur', desc: '10 courses', test: s => [s.runs, 10] },
     { id: 'skill1', icon: 'sprout', name: 'Premier palier', desc: 'Un palier de l\'arbre validé', test: s => [s.skills, 1] },
@@ -6833,11 +6626,6 @@
     return s;
   }
 
-  function bestValue(name) {
-    const b = gameState().best[name];
-    return b ? b.value : null;
-  }
-
   /* ── Rendu ── */
   function ringSvg(frac, r, cls = '') {
     const c = 2 * Math.PI * r;
@@ -6855,18 +6643,17 @@
 
   function renderGameStrip() {
     const wrap = document.getElementById('gameTiles');
-    if (!settings.game) { wrap.innerHTML = ''; renderPhaseTargets(null); return; }
+    if (!settings.game) { wrap.innerHTML = ''; return; }
     const s = gameState();
     const q = s.quests[s.curWeekK] || [];
     const qDone = q.filter(x => x.done).length;
     wrap.innerHTML = `
       <div class="tile-grid">
         <button class="tile violet" onclick="goProgress('questList')"><span class="tile-ico">${PIX.target}</span><b>Quêtes</b><small>${qDone} / ${q.length || 3} cette semaine</small></button>
-        <button class="tile lime" onclick="goProgress('recordList')"><span class="tile-ico">${PIX.trophy}</span><b>Records</b><small>${s.prCount} battu${s.prCount > 1 ? 's' : ''}</small></button>
+        <button class="tile lime" onclick="goProgress('streakCard')"><span class="tile-ico">${PIX.flame}</span><b>Série</b><small>${s.streak} jour${s.streak > 1 ? 's' : ''} de suite</small></button>
         <button class="tile" onclick="goProgress('skillTree')"><span class="tile-ico">${PIX.tree}</span><b>Arbre</b><small>${s.skills} / ${SKILL_LIST.length} paliers</small></button>
         <button class="tile" onclick="goProgress('badgeGrid')"><span class="tile-ico">${PIX.medal}</span><b>Succès</b><small>${s.badges.length} / ${BADGES.length}</small></button>
       </div>`;
-    renderPhaseTargets(s);
   }
 
   /* ══════════════════════════════════════════════════════
@@ -7036,7 +6823,7 @@
           <div class="av-tiles">
             <div class="av-tile"><div class="t-top">${PIX.flame}<b>${s.streak}</b></div><span>SÉRIE</span></div>
             <div class="av-tile"><div class="t-top">${PIX.bolt}<b>${L.lvl}</b></div><span>NIVEAU</span></div>
-            <div class="av-tile"><div class="t-top">${PIX.trophy}<b>${s.prCount}</b></div><span>RECORDS</span></div>
+            <div class="av-tile"><div class="t-top">${PIX.tree}<b>${s.skills}</b></div><span>PALIERS</span></div>
           </div>
         </div>
       </div>`;
@@ -7224,26 +7011,13 @@
     document.getElementById('wdSave').disabled = JSON.stringify(wdDraft) === JSON.stringify(effectiveAvatar(game.avatar, s));
   }
 
-  // Coche les objectifs atteints dans les cartes « Phases » de l'accueil
-  // et déplace la mise en avant sur la phase en cours.
-  function renderPhaseTargets(s) {
-    const targets = document.querySelectorAll('#phasesContent .phase-target');
-    targets.forEach((el, i) => el.classList.toggle('done', !!(s && game.skills[PHASE_TARGET_IDS[i]])));
-    const cards = document.querySelectorAll('#phasesContent .phase-card');
-    const cur = s ? currentPhase() : 1;
-    cards.forEach((card, i) => {
-      const on = i + 1 === cur;
-      card.classList.toggle('phase-current', on);
-      card.querySelector('.phase-badge').classList.toggle('phase-badge-dim', !on);
-      const p = card.querySelector('.phase-period');
-      p.textContent = p.textContent.replace(/ · (En cours|Terminée)$/, '') + (on ? ' · En cours' : i + 1 < cur ? ' · Terminée' : '');
-    });
-  }
-
   function phaseProgress(n) {
     const ids = SKILL_LIST.filter(x => x.phase === n).map(x => x.id);
     return { done: ids.filter(id => game.skills[id]).length, total: ids.length };
   }
+
+  // Durées prévues des phases (MonAppTacking.md, 18 mois vers la full planche).
+  const PHASE_MONTHS = ['Mois 1–3', 'Mois 4–9', 'Mois 10–18'];
 
   function currentPhase() {
     for (const n of [1, 2, 3]) {
@@ -7306,7 +7080,7 @@
     document.getElementById('phaseSteps').innerHTML = [1, 2, 3].map(n => {
       const p = phaseProgress(n);
       const cls = p.done === p.total ? 'complete' : n === cur ? 'current' : '';
-      return `<div class="phase-step ${cls}"><b>Phase ${n}</b><span>${p.done}/${p.total} objectifs</span>
+      return `<div class="phase-step ${cls}"><b>Phase ${n}</b><span>${PHASE_MONTHS[n - 1]} · ${p.done}/${p.total}</span>
         <div class="xp-bar"><i style="width:${(p.done / p.total * 100).toFixed(0)}%"></i></div></div>`;
     }).join('');
     document.getElementById('skillTree').innerHTML = SKILL_TREE.map(t => {
@@ -7319,26 +7093,16 @@
             const isNext = !isDone && (i === 0 || game.skills[items[i - 1].id]);
             const cls = isDone ? 'done' : isNext ? 'next' : 'locked';
             const meta = isDone ? `Validé le ${new Date(game.skills[x.id]).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}`
-              : isNext ? 'Prochain palier · touche quand c\'est tenu' : 'Verrouillé';
-            return `<button class="skill-node ${cls}" onclick="toggleSkill('${x.id}')" aria-label="${x.name}, ${meta}">
+              : isNext ? 'Prochain palier · touche quand c\'est tenu, puis confirme' : 'Verrouillé';
+            const ask = skillAsk === x.id;
+            return `<button class="skill-node ${cls} ${ask ? 'asking' : ''}" onclick="toggleSkill('${x.id}')" aria-expanded="${ask}" aria-label="${x.name}, ${meta}">
                 <span class="skill-dot">${isDone ? ICONS.check : isNext ? ICONS.target : ICONS.lock}</span>
                 <span class="skill-txt"><span class="skill-name">${x.name}${x.phase ? `<span class="skill-ph">P${x.phase}</span>` : ''}</span><span class="skill-meta" style="display:block">${meta}</span></span>
                 <span class="skill-xp">+${x.xp}</span>
-              </button>`;
+              </button>${ask ? skillConfirmHtml(x, isDone) : ''}`;
           }).join('')}
         </div>`;
     }).join('');
-
-    // Records
-    const recs = Object.entries(s.best)
-      .sort((a, b) => new Date(b[1].date) - new Date(a[1].date)).slice(0, 10);
-    document.getElementById('recordList').innerHTML = recs.length ? `<div class="pref-group">${recs.map(([n, r]) => `
-        <div class="rec-row">
-          <span class="rec-ico">${PIX.trophy}</span>
-          <div class="rec-main"><div class="rec-name">${n}</div><div class="rec-date">${new Date(r.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}</div></div>
-          <div class="rec-val">${fmtNum(r.value)}<small>${unitFor(r.type)}</small></div>
-        </div>`).join('')}</div>`
-      : `<div class="pref-group"><p class="game-empty">Note tes reps et tes secondes pendant les séances : la meilleure série de chaque exercice devient ton record, et le battre rapporte ${XP.pr} XP.</p></div>`;
 
     // Succès
     document.getElementById('badgeCount').textContent = `${s.badges.length} / ${BADGES.length}`;
@@ -7383,24 +7147,59 @@
       </div>`;
   }
 
-  /* ── Paliers de l'arbre ── */
+  /* ── Paliers de l'arbre ──
+     Un tap ne valide rien : il ouvre une confirmation sous le palier,
+     et c'est le bouton « Valider » (ou « Retirer ») qui agit. Un
+     mauvais tap en faisant défiler la page ne coche donc rien. */
+  let skillAsk = null;
+
+  function skillConfirmHtml(sk, isDone) {
+    return isDone
+      ? `<div class="skill-confirm" role="group" aria-label="Retirer ${sk.name}">
+          <p>Retirer ce palier de tes paliers validés ? Son XP est retirée aussi.</p>
+          <div class="skill-confirm-btns"><button onclick="skillCancel()">Annuler</button><button class="yes danger" onclick="skillConfirm('${sk.id}')">Retirer</button></div>
+        </div>`
+      : `<div class="skill-confirm" role="group" aria-label="Valider ${sk.name}">
+          <p>Tenu en forme stricte, sans tricher sur la position ? C'est ta progression réelle que l'arbre suit.</p>
+          <div class="skill-confirm-btns"><button onclick="skillCancel()">Annuler</button><button class="yes" onclick="skillConfirm('${sk.id}')">Valider · +${sk.xp} XP</button></div>
+        </div>`;
+  }
+
   function toggleSkill(id) {
     const sk = SKILL_BY_ID[id];
     if (!sk) return;
     const items = SKILL_LIST.filter(x => x.track === sk.track);
+    if (skillAsk === id) { skillCancel(); return; }
     if (game.skills[id]) {
       const after = items[sk.idx + 1];
       if (after && game.skills[after.id]) { toast('Retire d\'abord le palier suivant'); return; }
-      if (!confirm(`Retirer « ${sk.name} » de tes paliers validés ?`)) return;
+    } else {
+      const prev = items[sk.idx - 1];
+      if (prev && !game.skills[prev.id]) { toast(`D'abord : ${prev.name}`); return; }
+    }
+    skillAsk = id;
+    renderProgress();
+    const box = document.querySelector('.skill-confirm');
+    if (box) box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function skillCancel() {
+    skillAsk = null;
+    renderProgress();
+  }
+
+  function skillConfirm(id) {
+    const sk = SKILL_BY_ID[id];
+    if (!sk || skillAsk !== id) return;
+    skillAsk = null;
+    if (game.skills[id]) {
       delete game.skills[id];
       saveGame();
       renderProgress();
       renderGameStrip();
+      toast('Palier retiré');
       return;
     }
-    const prev = items[sk.idx - 1];
-    if (prev && !game.skills[prev.id]) { toast(`D'abord : ${prev.name}`); return; }
-    if (!confirm(`Valider « ${sk.name} » ?\n\nCoche-le seulement s'il est tenu en forme stricte, sans tricher sur la position : c'est ta progression réelle que l'arbre suit.`)) return;
     const before = computeGame(store.history);
     game.skills[id] = new Date().toISOString();
     saveGame();

@@ -3,7 +3,7 @@
 // 1. Syntaxe du script principal (une apostrophe non échappée casse toute l'app).
 // 2. Si Playwright est disponible : charge l'app et liste, pour chaque exercice,
 //    ce que parseSets en déduit (nombre de séries, unité, repos) et les drills.
-// 3. Mode jeu : calcul de l'état et lien entre phases et arbre de compétences.
+// 3. Mode jeu : calcul de l'état, phases de l'arbre et quêtes.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
@@ -48,14 +48,13 @@ try {
       });
     }
     r.macros = macroTargets();
-    // Mode jeu : l'état se calcule sans erreur, et chaque objectif des cartes
-    // « Phases » de l'accueil est relié à un palier de l'arbre.
+    // Mode jeu : l'état se calcule sans erreur, chaque phase a ses paliers
+    // dans l'arbre et chaque quête tirée existe.
     const g = gameState();
-    const targets = document.querySelectorAll('#phasesContent .phase-target').length;
     r.game = {
       niveau: g.level.lvl, xp: g.xp, paliers: SKILL_LIST.length, succes: BADGES.length,
-      phases: targets === PHASE_TARGET_IDS.length && PHASE_TARGET_IDS.every(id => SKILL_BY_ID[id])
-        ? 'OK' : `MANQUANT(S) : ${targets} objectifs pour ${PHASE_TARGET_IDS.length} paliers`,
+      phases: [1, 2, 3].every(n => SKILL_LIST.some(x => x.phase === n)) ? 'OK' : 'PHASE SANS PALIER',
+      quetes: QUEST_POOL.every(id => QUESTS[id]) ? 'OK' : 'QUÊTE MANQUANTE',
     };
     // Pixel art : chaque icône demandée par une quête, un succès ou une
     // séance existe, et l'avatar se dessine avec chaque objet.

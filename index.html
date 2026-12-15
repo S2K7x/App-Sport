@@ -8,8 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#eef0f4" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
-  <meta name="apple-mobile-web-app-title" content="PLANCHE OS">
-  <title>PLANCHE OS</title>
+  <meta name="apple-mobile-web-app-title" content="Kaliz">
+  <title>Kaliz</title>
   <script>
     try {
       var p = JSON.parse(localStorage.getItem('planche_os_settings_v1') || '{}');
@@ -22,7 +22,7 @@
   <link rel="icon" href="icon.png" type="image/png">
   <style>
     /* ════════════════════════════════════════════════════════
-       PLANCHE OS — système de design
+       KALIZ — système de design
        Surfaces claires, cartes « hero » bleu nuit, accent bleu roi,
        grands chiffres fins et petits libellés en capitales espacées.
        Aucune police distante : l'app garde son rendu hors ligne.
@@ -66,13 +66,9 @@
       --on-navy: #ffffff;
       --on-navy-2: rgba(255, 255, 255, 0.76);
       --on-navy-3: rgba(255, 255, 255, 0.46);
-      --stage: #121317;           /* fond du player et de la récompense */
+      --stage: #121317;           /* fond de la récompense */
       --logo-shadow: #5546f2;
 
-      --body-fill: #26272e;
-      --body-line: #8d93a8;
-      --muscle-1: var(--accent);
-      --muscle-2: #8c80ff;
 
       --tabbar-bg: rgba(27, 28, 33, 0.94);
       --shadow: none;
@@ -95,9 +91,6 @@
         --accent-ink: color-mix(in srgb, var(--accent) 48%, #15161b);
         --accent-soft: color-mix(in srgb, var(--accent) 24%, transparent);
         --accent-line: color-mix(in srgb, var(--accent) 60%, #15161b);
-        --body-fill: #ffffff;
-        --body-line: #2a2d3a;
-        --muscle-2: #a79eff;
         --shadow: 0 1px 2px rgba(20, 22, 40, 0.04), 0 8px 24px rgba(20, 22, 40, 0.07);
         --shadow-hero: 0 18px 40px rgba(85, 70, 242, 0.3);
         --shadow-lift: 0 18px 50px rgba(20, 22, 40, 0.22);
@@ -116,9 +109,6 @@
       --accent-ink: color-mix(in srgb, var(--accent) 48%, #15161b);
       --accent-soft: color-mix(in srgb, var(--accent) 24%, transparent);
       --accent-line: color-mix(in srgb, var(--accent) 60%, #15161b);
-      --body-fill: #ffffff;
-      --body-line: #2a2d3a;
-      --muscle-2: #a79eff;
       --shadow: 0 1px 2px rgba(20, 22, 40, 0.04), 0 8px 24px rgba(20, 22, 40, 0.07);
       --shadow-hero: 0 18px 40px rgba(85, 70, 242, 0.3);
       --shadow-lift: 0 18px 50px rgba(20, 22, 40, 0.22);
@@ -326,37 +316,6 @@
     .tab-btn.active .tab-label { display: block; }
 
     /* ── REPRISE DE SÉANCE ── */
-    .resume-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 14px 14px 16px;
-      margin-bottom: 12px;
-      border-radius: var(--r-lg);
-      background: linear-gradient(150deg, var(--navy-2), var(--navy));
-      color: var(--on-navy);
-      box-shadow: var(--shadow-hero);
-      animation: rise 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-    .resume-main { flex: 1; min-width: 0; }
-    .resume-eyebrow { color: #b7c0ff; font-size: 10px; }
-    .resume-title { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .resume-sub { font-size: 12px; color: var(--on-navy-2); }
-    .resume-x {
-      width: 36px;
-      height: 44px;
-      border: none;
-      background: none;
-      color: var(--on-navy-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .resume-x svg { width: 14px; height: 14px; }
-    .resume-card { flex-wrap: wrap; }
-    .resume-card .hero-btn { flex: 1 1 100%; justify-content: center; margin-top: 4px; }
 
     /* ── TABLEAU DE BORD : CHIFFRES CLÉS ── */
     .kpi-row {
@@ -586,12 +545,13 @@
 
     .w-fig {
       width: 58px;
+      height: 58px;
       flex-shrink: 0;
       background: var(--surface-2);
       border-radius: var(--r-md);
-      padding: 6px 3px;
+      padding: 9px;
     }
-    .w-fig svg { display: block; width: 100%; height: auto; }
+    .w-fig svg { display: block; width: 100%; height: 100%; }
 
     .w-main { flex: 1; min-width: 0; }
     .w-day { color: var(--accent-ink); font-size: 10px; margin-bottom: 3px; }
@@ -613,22 +573,6 @@
     }
     .w-meta { font-size: 12px; color: var(--label-3); }
 
-    .w-play {
-      width: 44px;
-      height: 44px;
-      flex-shrink: 0;
-      border-radius: 50%;
-      border: none;
-      background: var(--accent-soft);
-      color: var(--accent-ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-    .w-play svg { width: 15px; height: 15px; margin-left: 2px; }
-    .w-card.today .w-play { background: var(--accent); color: var(--on-accent); }
-    .w-play:active { transform: scale(0.92); }
 
     /* ── PHASES ── */
     .phases-toggle {
@@ -839,25 +783,17 @@
 
     .modal-section-title { color: var(--label-3); margin: 22px 0 10px; }
 
-    /* Silhouettes face / dos */
-    .body-map {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin: 8px auto 0;
-      max-width: 300px;
+    /* Fiche séance : bandeau illustré en pixel art */
+    .modal-art {
+      position: relative; overflow: hidden; border-radius: 20px; aspect-ratio: 16 / 7;
+      background: var(--navy); margin-bottom: 6px;
     }
-    .body-map figure { flex: 1; text-align: center; }
-    .body-map svg { display: block; width: 100%; height: auto; }
-    .body-map figcaption { font-size: 10px; letter-spacing: 0.1em; color: var(--label-3); margin-top: 4px; }
-
-    .fig .bd { fill: var(--body-fill); stroke: var(--body-line); stroke-width: 0.7; stroke-linejoin: round; }
-    .fig .m { fill: var(--body-fill); stroke: var(--body-line); stroke-width: 0.7; stroke-linejoin: round; }
-    .fig .m.on1 { fill: var(--muscle-1); }
-    .fig .m.on2 { fill: var(--muscle-2); }
-    .fig .ln { fill: none; stroke: var(--body-line); stroke-width: 0.5; opacity: 0.6; }
-    .w-fig .fig .bd, .w-fig .fig .m { stroke-width: 1.1; }
-    .w-fig .fig .ln { display: none; }
+    .modal-art .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .modal-art span {
+      position: absolute; left: 50%; bottom: 10%; width: 34%; aspect-ratio: 1; transform: translateX(-50%);
+      filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.25));
+    }
+    .modal-art span svg { width: 100%; height: 100%; }
 
     .muscle-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .muscle-chip {
@@ -941,6 +877,55 @@
       padding-top: 2px;
     }
 
+    /* Fiche séance : exercices à cocher, fin en un geste */
+    .ex-help { font-size: 13px; color: var(--label-2); line-height: 1.45; margin: -4px 0 10px; }
+    button.ex-check {
+      width: 30px; height: 30px; border-radius: 9px; padding: 0; cursor: pointer;
+      border: 1.5px solid var(--separator); background: transparent; color: var(--label-3);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    button.ex-check:active { transform: scale(0.9); }
+    .ex-check svg { display: none; width: 16px; height: 16px; }
+    .exercise-item.on .ex-check { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .exercise-item.on .ex-check svg { display: block; animation: pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
+    .exercise-item.on .ex-check span { display: none; }
+    .exercise-item:not(.on) .exercise-name { opacity: 0.55; }
+    .ex-opt {
+      display: inline-block; margin-left: 7px; vertical-align: 2px;
+      font-size: 9.5px; padding: 2px 6px; border-radius: 5px;
+      background: var(--accent-soft); color: var(--accent-ink);
+    }
+    .ex-score {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin-top: 9px;
+      font-size: 12.5px; font-weight: 500; color: var(--label-2);
+    }
+    .ex-score input {
+      width: 64px; height: 34px; padding: 0 8px; border-radius: 9px;
+      border: 1px solid var(--separator); background: var(--surface); color: var(--label);
+      font: inherit; font-size: 15px; font-weight: 600; text-align: center; font-variant-numeric: tabular-nums;
+    }
+    .ex-score input:focus { outline: none; border-color: var(--accent-ink); }
+    .ex-score em { font-style: normal; color: var(--label-3); }
+    .ex-score small { flex-basis: 100%; font-size: 11.5px; color: var(--label-3); }
+    .modal-finish {
+      position: sticky; bottom: 0; z-index: 2;
+      margin: 20px -4px 0; padding: 14px 4px calc(6px + env(safe-area-inset-bottom));
+      background: linear-gradient(to bottom, transparent, var(--surface) 30%);
+    }
+    .modal-finish .btn-start { margin: 0; }
+    .modal-finish.done { display: flex; align-items: center; gap: 10px; }
+    .modal-finish-msg {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      font-size: 14px; font-weight: 600; color: var(--label-2);
+    }
+    .modal-finish.done .modal-finish-msg { color: var(--accent-ink); }
+    .modal-finish-msg svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .modal-finish-undo {
+      min-height: 40px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--separator); background: transparent; color: var(--label-2);
+      font: inherit; font-size: 13px; font-weight: 600;
+    }
+
     /* Blocs dépliants (<details>) */
     .fold > summary {
       list-style: none;
@@ -1011,357 +996,8 @@
     .modal-tip-label { color: var(--on-navy-2); margin-bottom: 7px; }
     .modal-tip p { font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, 0.86); }
 
-    /* ── WORKOUT PLAYER ── */
-    .player {
-      position: fixed;
-      inset: 0;
-      z-index: 1200;
-      background: var(--stage);
-      display: flex;
-      flex-direction: column;
-      transform: translateY(100%);
-      /* visibility suit l'animation : une fois refermé le player sort de
-         l'ordre de tabulation et de l'arbre d'accessibilité. */
-      visibility: hidden;
-      transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.36s;
-    }
-    .player.open { transform: translateY(0); visibility: visible; }
-
-    .player-top {
-      padding: calc(env(safe-area-inset-top) + 14px) var(--gutter) 34px;
-      background: linear-gradient(150deg, var(--navy-2), var(--navy));
-      color: var(--on-navy);
-      flex-shrink: 0;
-    }
-    .player-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .player-meta { color: var(--on-navy-2); }
-    .player-title {
-      font-size: 26px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      line-height: 1.12;
-      margin-bottom: 16px;
-    }
-
-    .player-quit {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .player-quit svg { width: 14px; height: 14px; }
-
-    .player-bar-track {
-      height: 4px;
-      border-radius: 2px;
-      background: rgba(255, 255, 255, 0.16);
-      overflow: hidden;
-    }
-    .player-bar-fill {
-      height: 100%;
-      width: 100%;
-      background: #fff;
-      border-radius: 2px;
-      transform: scaleX(0);
-      transform-origin: left center;
-      transition: transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .player-body.enter > * { animation: rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-    .player-body.enter > *:nth-child(2) { animation-delay: 0.03s; }
-    .player-body.enter > *:nth-child(n+3) { animation-delay: 0.06s; }
     @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-    .prev-hint {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      color: var(--label-2);
-      margin: -2px 0 12px;
-    }
-    .prev-hint svg { width: 15px; height: 15px; color: var(--accent-ink); flex-shrink: 0; }
-    .prev-hint b { color: var(--label); font-weight: 600; font-variant-numeric: tabular-nums; }
-
-    .player-body {
-      flex: 1;
-      overflow-y: auto;
-      padding: 26px var(--gutter);
-      margin-top: -18px;
-      background: var(--bg);
-      border-radius: 24px 24px 0 0;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-    }
-    .player-body::-webkit-scrollbar { display: none; }
-
-    .player-ex-index { color: var(--accent-ink); margin-bottom: 6px; }
-    .player-ex-name {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.028em;
-      line-height: 1.12;
-      margin-bottom: 12px;
-    }
-    .player-ex-target {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 7px;
-      background: var(--accent);
-      color: var(--on-accent);
-      font-size: 13.5px;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-    .player-ex-note {
-      font-size: 15px;
-      line-height: 1.5;
-      color: var(--label-2);
-      margin-bottom: 24px;
-    }
-
-    .player-sets-label { color: var(--label-3); margin-bottom: 10px; }
-
-    .drill-check { margin-bottom: 22px; }
-    .drill-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      width: 100%;
-      text-align: left;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      border: 1.5px solid transparent;
-      color: var(--label);
-      transition: border-color 0.2s ease, opacity 0.2s ease;
-    }
-    .drill-row.done { border-color: var(--accent-line); }
-    .drill-row.done .drill-txt { opacity: 0.55; }
-    .drill-box {
-      padding: 0;
-      background: none;
-      cursor: pointer;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: 1.5px solid var(--separator);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-      color: transparent;
-    }
-    .drill-box svg { width: 15px; height: 15px; }
-    .drill-row.done .drill-box { background: var(--accent); border-color: var(--accent-ink); color: var(--on-accent); }
-    .drill-txt { flex: 1; min-width: 0; }
-    .drill-txt > summary { align-items: flex-start; }
-    .drill-txt > summary .fold-chev { margin-top: 3px; }
-    .drill-txt b { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-    .drill-txt em {
-      font-style: normal;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--accent-ink);
-      margin-left: 6px;
-      white-space: nowrap;
-    }
-    .drill-txt small {
-      display: block;
-      font-size: 13px;
-      color: var(--label-2);
-      line-height: 1.45;
-      margin-top: 3px;
-    }
-
-    .set-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px 10px 16px;
-      border-radius: var(--r-md);
-      background: var(--surface);
-      box-shadow: var(--shadow);
-      border: 1.5px solid transparent;
-      margin-bottom: 8px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-    .set-row.done { border-color: var(--accent-line); }
-    .set-check:active { transform: scale(0.9); }
-    .set-row.done .set-check svg { animation: pop 0.28s cubic-bezier(0.3, 1.6, 0.5, 1); }
     @keyframes pop { from { transform: scale(0.4); } to { transform: scale(1); } }
-
-    .set-num {
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--label-3);
-      width: 54px;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-    .set-row.done .set-num { color: var(--accent-ink); }
-
-    .set-input {
-      flex: 1;
-      min-width: 0;
-      background: var(--surface-2);
-      border: 1.5px solid transparent;
-      border-radius: var(--r-sm);
-      color: var(--label);
-      padding: 7px 10px;
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-    .set-input::placeholder { color: var(--label-3); }
-    .set-input::-webkit-outer-spin-button,
-    .set-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
-    .set-input:focus { outline: none; border-color: var(--accent-ink); }
-
-    .set-unit { font-size: 12px; font-weight: 500; color: var(--label-3); width: 30px; flex-shrink: 0; }
-
-    .set-check {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1.5px solid var(--separator);
-      background: transparent;
-      color: var(--label-3);
-      cursor: pointer;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.18s ease;
-    }
-    .set-check svg { width: 15px; height: 15px; }
-    .set-row.done .set-check {
-      background: var(--accent);
-      border-color: var(--accent-ink);
-      color: var(--on-accent);
-    }
-
-    .up-next {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 22px;
-      padding: 14px 16px;
-      border-radius: var(--r-md);
-      background: var(--accent-soft);
-    }
-    .up-next-label { color: var(--accent-ink); font-size: 10px; }
-    .up-next-name { font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; }
-    .up-next-sets { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--label-2); text-align: right; }
-
-    .player-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
-      border-top: 1px solid var(--separator);
-      background: var(--surface);
-      flex-shrink: 0;
-    }
-    .player-actions-row { display: flex; gap: 9px; }
-    .player-actions-row .btn-start { flex: 1; }
-    .player-actions-row .btn-start.secondary { flex: 0 0 60px; }
-
-    /* ── TIMER ── */
-    .timer-panel {
-      position: fixed;
-      inset: 0;
-      z-index: 1300;
-      background: radial-gradient(120% 80% at 50% 20%, var(--navy-2) 0%, var(--navy) 55%, #11175a 100%);
-      color: var(--on-navy);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 28px;
-      text-align: center;
-      opacity: 0;
-      visibility: hidden;
-      transform: scale(1.04);
-      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.28s;
-    }
-    .timer-panel.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-
-    .timer-label { color: var(--on-navy-2); margin-bottom: 18px; }
-    .timer-ring {
-      position: relative;
-      width: min(72vw, 280px);
-      aspect-ratio: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-    .timer-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-    .timer-ring .trk { fill: none; stroke: rgba(255, 255, 255, 0.12); stroke-width: 5; }
-    .timer-ring .prg {
-      fill: none;
-      stroke: #fff;
-      stroke-width: 5;
-      stroke-linecap: round;
-      transition: stroke-dashoffset 1s linear, stroke 0.2s ease;
-    }
-    .timer-ring.warn .prg { stroke: #8e9bff; }
-    .timer-value {
-      font-size: 76px;
-      font-weight: 200;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
-      color: #fff;
-    }
-    .timer-value.warn { color: #b7c0ff; }
-    .timer-sub {
-      font-size: 14px;
-      color: var(--on-navy-2);
-      margin-bottom: 26px;
-      max-width: 260px;
-      line-height: 1.45;
-    }
-    .timer-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-    .timer-btn {
-      padding: 14px 26px;
-      border-radius: var(--r-sm);
-      border: none;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .timer-btn:active { opacity: 0.7; transform: scale(0.97); }
-    .timer-btn { min-height: 48px; }
-    #timerAddBtn { text-transform: none; letter-spacing: 0.02em; }
-    .timer-btn.primary { background: var(--accent); box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25); }
 
     /* ── PAGE SYNCHRO ── */
     .sync-stats {
@@ -2311,17 +1947,6 @@
     .game-rules p:first-of-type { padding-top: 14px; }
     .game-rules b { color: var(--label); }
 
-    /* Record dans le player */
-    .pr-hint svg { color: var(--gold); }
-    .pr-tag {
-      display: none;
-      font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 3px 7px; border-radius: 6px;
-      background: var(--gold); color: #fff;
-    }
-    .set-row.pr { border-color: var(--gold); background: linear-gradient(90deg, var(--gold-soft), var(--surface) 70%); }
-    .set-row.pr .pr-tag { display: inline-block; animation: pop 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
-
     /* Phases sur l'accueil : objectifs atteints */
     .phase-target.done { text-decoration: line-through; text-decoration-color: var(--accent-line); opacity: 0.7; }
     .phase-target.done::before { background: var(--accent); border-radius: 50%; }
@@ -2401,17 +2026,17 @@
        DESIGN ARCADE — cartes violettes, accent citron, pixel art
        ══════════════════════════════════════════════════════ */
     .pix, .avatar-pix, .scene { display: block; image-rendering: pixelated; }
-    .wordmark { display: block; height: 30px; width: auto; max-width: 100%; }
+    .wordmark { display: block; height: 40px; width: auto; max-width: 100%; }
     .home-head { align-items: center; margin-bottom: 20px; }
     .home-head .page-eyebrow { margin-bottom: 8px; }
 
     /* Boutons des cartes violettes : pilule blanche */
-    .hero .hero-btn, .resume-card .hero-btn {
+    .hero .hero-btn {
       background: #fff; color: #15161b; border-radius: 999px;
       letter-spacing: 0.02em; text-transform: none; font-size: 15px; font-weight: 800;
       padding: 13px 22px;
     }
-    .hero .hero-btn.ghost, .resume-card .hero-btn.ghost { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .hero .hero-btn.ghost { background: rgba(255, 255, 255, 0.16); color: #fff; }
     .hero-title { font-weight: 800; letter-spacing: -0.03em; }
     .hero { border-radius: 26px; }
 
@@ -2516,7 +2141,6 @@
     /* Liste des séances : cartes plus franches */
     .w-card { border-radius: 22px; }
     .w-title { font-weight: 800; }
-    .w-play { border-radius: 999px; }
     .last-row { border-radius: 20px; }
 
     /* ── PROGRÈS : avatar ── */
@@ -2549,9 +2173,9 @@
       position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 999px;
       background: rgba(15, 16, 19, 0.72); color: #fff; font-size: 12px; font-weight: 800;
     }
-    .av-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 4px 4px; }
+    .av-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 14px 2px 4px; }
     .av-slot { display: flex; flex-direction: column; align-items: center; gap: 5px; border: none; background: none; color: inherit; cursor: pointer; padding: 0; min-width: 0; }
-    .av-ring { position: relative; width: 62px; height: 62px; }
+    .av-ring { position: relative; width: 56px; height: 56px; }
     .av-ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
     .av-ring .trk { fill: none; stroke: var(--fill); stroke-width: 4; }
     .av-ring .prg { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset 0.9s ease; }
@@ -2560,7 +2184,15 @@
       display: flex; align-items: center; justify-content: center;
     }
     .av-thumb svg { width: 76%; height: 76%; }
-    .av-slot b { font-size: 11.5px; font-weight: 800; }
+    .av-slot b { font-size: 10.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    .av-phys { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; font-size: 12.5px; color: var(--label-2); }
+    .av-phys > svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .av-phys b { color: var(--label); font-weight: 800; }
+    .av-phys-bar { flex: 1; min-width: 60px; height: 6px; border-radius: 6px; background: var(--fill); overflow: hidden; }
+    .av-phys-bar i { display: block; height: 100%; background: var(--navy-2); }
+    .av-phys small { font-size: 11px; color: var(--label-3); font-variant-numeric: tabular-nums; }
+    .page-pix { width: 44px; height: 44px; flex-shrink: 0; }
+    .page-pix svg { width: 100%; height: 100%; }
     .av-slot small { font-size: 10.5px; color: var(--label-3); font-variant-numeric: tabular-nums; margin-top: -4px; }
     .av-info { padding: 10px 8px 0; }
     .av-name { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
@@ -2724,7 +2356,6 @@
       box-shadow: var(--shadow-lift);
       transition: opacity 0.26s ease, transform 0.26s ease;
     }
-    .player.open ~ .toast { bottom: calc(96px + env(safe-area-inset-bottom)); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     /* Respect des préférences d'accessibilité */
@@ -2748,7 +2379,7 @@
       <div class="page-header home-head">
         <div>
           <div class="page-eyebrow caps" id="dashEyebrow">Programme</div>
-          <h1 class="page-title" id="dashTitle" aria-label="Planche OS, séances"></h1>
+          <h1 class="page-title" id="dashTitle" aria-label="Kaliz, séances"></h1>
         </div>
         <div class="date-badge" id="todayBadge"></div>
       </div>
@@ -2760,7 +2391,6 @@
       </div>
 
       <!-- Séance interrompue (app fermée en cours de route) -->
-      <div id="resumeWrap"></div>
 
       <!-- Séance du jour -->
       <div id="heroWrap"></div>
@@ -2861,7 +2491,7 @@
 
       <div class="section-head"><span class="section-title caps">Comment ça marche</span></div>
       <div class="pref-group game-rules">
-        <p><b>XP.</b> Une séance terminée rapporte 50 XP, chaque série validée 5 XP, une séance faite à 90 % ou plus 25 XP, chaque record battu 20 XP et chaque bloc optionnel (course du dimanche, micro-dose du soir) 15 XP. Une seule séance par jour compte. Une activité importée de ta montre vaut 60 XP le jour prévu.</p>
+        <p><b>XP.</b> Une séance terminée rapporte 50 XP, chaque série faite 5 XP (un exercice coché compte toutes ses séries), une séance faite à 90 % ou plus 25 XP, chaque record battu 20 XP et chaque bloc optionnel (course du dimanche, micro-dose du soir) 15 XP. Une seule séance par jour compte. Une activité importée de ta montre vaut 60 XP le jour prévu.</p>
         <p><b>Semaine validée.</b> 5 séances sur 6 : +100 XP et un joker. Les quêtes ajoutent 75 à 150 XP chacune. Valider un palier de l'arbre rapporte de 100 à 625 XP.</p>
         <p><b>Le repos compte.</b> Le Shabbat ne rapporte rien et ne casse jamais la série. Aucune quête ne demande une séance en plus : le jeu suit le programme, il ne le remplace pas. En décharge, fais moins de séries sans culpabiliser : la série de jours tient.</p>
         <p><b>Honnêteté.</b> Les records viennent des valeurs que tu notes, les paliers de l'arbre se cochent à la main. Coche seulement ce qui est tenu en forme stricte : c'est ta vraie progression que l'app suit.</p>
@@ -2876,6 +2506,7 @@
           <div class="page-eyebrow caps">Alimentation</div>
           <div class="page-title">Nutrition</div>
         </div>
+        <div class="page-pix" data-pix="apple"></div>
       </div>
 
       <div class="seg nutri-tabs" role="tablist" aria-label="Sections de la nutrition">
@@ -3145,6 +2776,7 @@
           <div class="page-eyebrow caps">Jeûne intermittent</div>
           <div class="page-title">Fast</div>
         </div>
+        <div class="page-pix" data-pix="hourglass"></div>
       </div>
 
       <div id="fastHero"></div>
@@ -3211,6 +2843,7 @@
           <div class="page-eyebrow caps">Préférences</div>
           <div class="page-title">Réglages</div>
         </div>
+        <div class="page-pix" data-pix="gear"></div>
       </div>
 
       <div class="hero profile-hero">
@@ -3254,27 +2887,6 @@
       </div>
       <p class="pref-foot" id="zonesFoot"></p>
 
-      <!-- Séances -->
-      <div class="section-head"><span class="section-title caps">Pendant la séance</span></div>
-      <div class="pref-group">
-        <label class="pref-row"><span class="pref-label">Repos automatique<small>Le chrono démarre après chaque série validée</small></span>
-          <input class="switch" type="checkbox" data-set="autoRest"></label>
-        <div class="pref-row stack"><span class="pref-label">Durée des repos<small>Ajoutée ou retirée à chaque repos du programme</small></span>
-          <div class="seg" data-seg="restAdjust" role="group" aria-label="Ajustement des repos">
-            <button data-v="-15">−15 s</button><button data-v="0">Programme</button><button data-v="15">+15 s</button><button data-v="30">+30 s</button>
-          </div></div>
-        <label class="pref-row"><span class="pref-label">Bip de fin de repos</span>
-          <input class="switch" type="checkbox" data-set="sound"></label>
-        <label class="pref-row"><span class="pref-label">Décompte 3-2-1<small>Trois bips courts avant la fin du repos</small></span>
-          <input class="switch" type="checkbox" data-set="countdown"></label>
-        <label class="pref-row"><span class="pref-label">Annonces vocales<small>Exercice suivant et fin de repos, à voix haute</small></span>
-          <input class="switch" type="checkbox" data-set="voice"></label>
-        <label class="pref-row" id="hapticsRow"><span class="pref-label">Vibrations</span>
-          <input class="switch" type="checkbox" data-set="haptics"></label>
-        <label class="pref-row"><span class="pref-label">Écran toujours allumé<small>Pendant une séance</small></span>
-          <input class="switch" type="checkbox" data-set="keepAwake"></label>
-      </div>
-
       <!-- Programme -->
       <div class="section-head"><span class="section-title caps">Programme</span></div>
       <div class="pref-group">
@@ -3282,6 +2894,8 @@
           <input class="switch" type="checkbox" id="deloadSwitch"></label>
         <label class="pref-row"><span class="pref-label">Mode jeu<small>Niveaux, série, quêtes, records et arbre de compétences</small></span>
           <input class="switch" type="checkbox" data-set="game"></label>
+        <label class="pref-row" id="hapticsRow"><span class="pref-label">Vibrations</span>
+          <input class="switch" type="checkbox" data-set="haptics"></label>
       </div>
       <p class="pref-foot" id="deloadFoot"></p>
 
@@ -3349,13 +2963,13 @@
         <summary><span>2. Créer le Raccourci<small>~5 min, une seule fois</small></span></summary>
         <div class="guide-body">
           <ol>
-            <li>App <b>Raccourcis</b> → <b>+</b> → nomme-le « Synchro Planche OS ».</li>
+            <li>App <b>Raccourcis</b> → <b>+</b> → nomme-le « Synchro Kaliz ».</li>
             <li>Ajoute <b>Rechercher des échantillons de santé</b> : type <b>Entraînements</b>, filtre <b>Date de début</b> dans les <b>14 derniers jours</b>.</li>
             <li>Ajoute <b>Répéter avec chaque</b> élément.</li>
             <li>Dans la boucle, ajoute <b>Dictionnaire</b> avec ces clés, chacune reliée à une propriété de l'<b>Élément répété</b> :
               <code>type</code> (Type), <code>start</code> (Date de début — touche la variable et choisis le format <b>ISO 8601</b>), <code>duration</code> (Durée), <code>distance</code> (Distance), <code>energy</code> (Énergie), <code>source</code> (Source).</li>
             <li>Après la boucle : <b>Copier dans le presse-papiers</b> les <b>Résultats de Répéter</b>.</li>
-            <li>Lance-le, ouvre Planche OS → Réglages → <b>Coller depuis Raccourcis</b>.</li>
+            <li>Lance-le, ouvre Kaliz → Réglages → <b>Coller depuis Raccourcis</b>.</li>
           </ol>
           <p>Les noms de propriétés varient un peu selon la version d'iOS ; l'app accepte les clés en français ou en anglais, et les valeurs avec unités (« 5,02 km », « 32 min »).</p>
           <p><b>Optionnel — récupération :</b> refais les étapes 2 à 4 avec <b>Fréquence cardiaque au repos</b> (clés <code>type</code> = texte « repos », <code>start</code>, <code>value</code> = Valeur), puis combine les deux listes avec <b>Ajouter à la variable</b> avant de copier. L'app compare ta FC de repos sur 7 jours à celle des semaines précédentes.</p>
@@ -3390,7 +3004,7 @@
         <button class="pref-row pref-btn danger" onclick="resetAll()">Tout réinitialiser</button>
       </div>
 
-      <p class="pref-foot about">PLANCHE OS · toutes tes données restent sur ce téléphone, rien n'est envoyé sur Internet.</p>
+      <p class="pref-foot about">Kaliz · toutes tes données restent sur ce téléphone, rien n'est envoyé sur Internet.</p>
     </div>
 
   </div>
@@ -3451,42 +3065,6 @@
   <div class="modal-body" id="modalBody"></div>
 </div>
 
-<!-- ═══ WORKOUT PLAYER ═══ -->
-<div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="playerTitle" inert>
-  <div class="player-top">
-    <div class="player-top-row">
-      <div class="player-meta caps" id="playerMeta"></div>
-      <button class="player-quit" onclick="quitWorkout()" aria-label="Quitter la séance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
-    </div>
-    <div class="player-title" id="playerTitle"></div>
-    <div class="player-bar-track"><div class="player-bar-fill" id="playerBar"></div></div>
-  </div>
-  <div class="player-body" id="playerBody"></div>
-  <div class="player-actions">
-    <div class="player-actions-row">
-      <button class="btn-start secondary" onclick="prevExercise()" aria-label="Exercice précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="btn-start" id="playerNextBtn" onclick="nextExercise()">Suivant</button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ TIMER PLEIN ÉCRAN ═══ -->
-<div class="timer-panel" id="timerPanel" role="dialog" aria-modal="true" aria-labelledby="timerLabel">
-  <div class="timer-label caps" id="timerLabel">Repos</div>
-  <div class="timer-ring" id="timerRing">
-    <svg viewBox="0 0 120 120" aria-hidden="true">
-      <circle class="trk" cx="60" cy="60" r="54"/>
-      <circle class="prg" id="timerProgress" cx="60" cy="60" r="54" stroke-dasharray="339.29" stroke-dashoffset="0"/>
-    </svg>
-    <div class="timer-value" id="timerValue">0:00</div>
-  </div>
-  <div class="timer-sub" id="timerSub"></div>
-  <div class="timer-btns">
-    <button class="timer-btn" id="timerAddBtn" onclick="addTimer(15)">+15 s</button>
-    <button class="timer-btn primary" id="timerMainBtn" onclick="dismissTimer()">Passer</button>
-  </div>
-</div>
-
 <!-- ═══ RÉCOMPENSE (fin de séance, palier) ═══ -->
 <div class="reward" id="reward" role="dialog" aria-modal="true" aria-label="Récompense" inert>
   <div class="reward-burst" id="rewardBurst" aria-hidden="true"></div>
@@ -3524,7 +3102,7 @@
   const DEFAULT_SETTINGS = {
     name: '', age: 23, height: 170, sex: 'h',
     theme: 'dark', accent: 'bleu', design: 2,
-    autoRest: true, restAdjust: 0, sound: true, countdown: true, voice: false, haptics: true, keepAwake: true,
+    haptics: true,
     hrMax: null, hrRest: null, zoneMethod: 'max',
     deloadUntil: null, lastDeload: null,
     game: true,
@@ -3615,66 +3193,6 @@
     return [Math.round(max * z.lo / 100), Math.round(max * z.hi / 100)];
   }
 
-  /* ── Voix ── */
-  let voiceReady = false;
-
-  // iOS n'autorise la synthèse vocale qu'après un premier appel pendant un geste.
-  function unlockVoice() {
-    if (voiceReady || !settings.voice || !('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.speak(new SpeechSynthesisUtterance(''));
-      voiceReady = true;
-    } catch (e) { /* voix indisponible */ }
-  }
-
-  function speak(text) {
-    if (!settings.voice || !('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'fr-FR';
-      u.rate = 1.05;
-      speechSynthesis.speak(u);
-    } catch (e) { /* voix indisponible */ }
-  }
-
-  // "4 × 3-6 reps" → "4 séries de 3 à 6 répétitions", lisible à voix haute.
-  function spokenSets(sets) {
-    return String(sets)
-      .split(/\s*\/\s*/)[0]
-      .replace(/(\d)\s*[×x]\s*/g, '$1 séries de ')
-      .replace(/(\d)\s*-\s*(\d)/g, '$1 à $2')
-      .replace(/\breps?\b/g, 'répétitions')
-      .replace(/(\d)\s*s\b/g, '$1 secondes')
-      .replace(/(\d)\s*min\b/g, '$1 minutes')
-      .replace(/(\d)\s*km\b/g, '$1 kilomètres')
-      .replace(/(\d)\s*m\b/g, '$1 mètres');
-  }
-
-  function announceExercise() {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    speak(`${ex.name}. ${spokenSets(ex.sets)}.`);
-  }
-
-  // Bip court du décompte 3-2-1.
-  function blip() {
-    try {
-      unlockAudio();
-      if (!audioCtx) return;
-      const t = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.frequency.value = 660;
-      gain.gain.setValueAtTime(0.18, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
-      osc.start(t);
-      osc.stop(t + 0.1);
-    } catch (e) { /* audio bloqué */ }
-  }
-
   // ── TAB NAVIGATION ──
   function switchTab(name) {
     const page = document.getElementById('page-' + name);
@@ -3731,85 +3249,6 @@
 
   function dateBadge(d, cls = '') {
     return `<div class="date-badge ${cls}"><b>${d.getDate()}</b><span>${MONTH_SHORT[d.getMonth()]}</span></div>`;
-  }
-
-  /* ══════════════════════════════════════════════════════
-     SILHOUETTES MUSCULAIRES
-     Une moitié de corps (côté gauche, axe x = 50) est décrite une
-     seule fois ; l'autre moitié est son miroir. Chaque zone porte
-     le nom d'un groupe musculaire, allumé selon la séance.
-     ══════════════════════════════════════════════════════ */
-  const BODY = {
-    front: [
-      ['traps',     'M45 29 C42 33 37 35 33 36 L40 38 L45 36 Z'],
-      ['delts',     'M33 35.5 C25 36 21 42 21 50 C24 52.5 27.5 52.5 29.5 50.5 C30.5 44.5 33.5 40.5 38.5 38.2 Z'],
-      ['chest',     'M39 38 C44 36.5 48.5 37 50 38 L50 55.5 C44.5 58 36.5 57 31 52 C30.5 45 33.5 40.5 39 38 Z'],
-      ['biceps',    'M21 51.5 C19 58 19 65 21.5 70.5 C25 71 28 69 29.3 65.5 C30.3 60 29.8 55 29.5 51.5 C26.5 53.5 23.5 53.5 21 51.5 Z'],
-      ['forearms',  'M21.5 72.5 C18.5 80 17 89 16.5 97.5 L21.5 98.5 C24.5 90.5 27.5 81.5 29.3 67.5 C27.5 71 24.5 72.5 21.5 72.5 Z'],
-      ['serratus',  'M31 53 C31.5 57 32.5 60 34 62.5 L38.5 58.5 C35.5 57.5 33 55.5 31 53 Z'],
-      ['obliques',  'M34 63 C35.5 72 37 83 39 92.5 C40 94 41 93.5 41.2 89 L42 59 C39 58.8 36.5 60 34 63 Z'],
-      ['abs',       'M42.5 58.5 L50 58.5 L50 96 C45.5 96 42.5 93 41.8 88 Z'],
-      ['quads',     'M38.5 99 C34 111 33.5 129 36.5 146 C40 150.5 45 150.5 47.2 146 C49.3 132 49.3 118 48.5 110.5 C44.5 108.5 40.5 104.5 38.5 99 Z'],
-      ['calves',    'M37 156 C35 168 36 182 39 192 L44 192 C46 182 47 168 46 156 C43 158 40 158 37 156 Z'],
-    ],
-    back: [
-      ['traps',     'M45 27 C43 32 37.5 35 32.5 36.5 L39 41 L50 57 L50 27 Z'],
-      ['delts',     'M33 35.5 C25 36 21 42 21 50 C24 52.5 27.5 52.5 29.5 50.5 C30.5 44.5 33.5 40.5 38.5 38.2 Z'],
-      ['triceps',   'M21 51.5 C19 58 19 65 21.5 70.5 C25 71 28 69 29.3 65.5 C30.3 60 29.8 55 29.5 51.5 C26.5 53.5 23.5 53.5 21 51.5 Z'],
-      ['forearms',  'M21.5 72.5 C18.5 80 17 89 16.5 97.5 L21.5 98.5 C24.5 90.5 27.5 81.5 29.3 67.5 C27.5 71 24.5 72.5 21.5 72.5 Z'],
-      ['rhomboids', 'M39.5 41.5 L50 57 L50 65 C45 61.5 41 55.5 39 47 Z'],
-      ['lats',      'M32 43 C30.5 54 33 67 38 79 C42 76.5 46 73 50 70.5 L50 65.5 C45 62 40.5 55.5 38.6 46 L36 40 C34 40.3 32.8 41.3 32 43 Z'],
-      ['lowerback', 'M38.5 80.5 C39.5 86 41 91.5 42 95 L50 95 L50 72 C46 74.5 42 77.5 38.5 80.5 Z'],
-      ['glutes',    'M39.5 96 C35 102 36 112 41 116 C45 118 49 116.5 50 113 L50 96 Z'],
-      ['hamstrings','M37.2 118.5 C35 128 36 140 38 148 C41 151 45 151 47 148 C49 138 49 126 48.5 118 C45 120 40.5 120.5 37.2 118.5 Z'],
-      ['calves',    'M37 156 C34 164 35 174 38 182 C41 184 44 183 45.5 180 C47 172 47 162 46 156 C43 158 40 158 37 156 Z'],
-    ],
-  };
-
-  // Contour neutre : tête, cou, mains, bassin, genoux, pieds.
-  const BODY_BASE = {
-    front: 'M39.5 93.5 C38.5 100 40.5 106 44.5 109.5 L50 111.5 L50 96.5 C45.5 96.5 41.5 96 39.5 93.5 Z',
-    back:  'M38 183 L44.5 183 L44.5 192 L38.5 192 Z',
-    common: '<ellipse class="bd" cx="50" cy="14" rx="8.5" ry="10.5"/><rect class="bd" x="45" y="23" width="10" height="7" rx="2"/>',
-    half: '<ellipse class="bd" cx="18.8" cy="103.5" rx="3.6" ry="5.2"/><ellipse class="bd" cx="42" cy="152" rx="4.8" ry="4"/><path class="bd" d="M38.5 193 L45 193 L46.5 199.5 L35.5 199.5 Z"/>',
-  };
-
-  const MUSCLE_MAP = {
-    'Épaules': ['delts'], 'Deltoïdes': ['delts'], 'Deltoïde post.': ['delts'],
-    'Triceps': ['triceps'], 'Pectoraux': ['chest'], 'Serratus': ['serratus'],
-    'Core': ['abs', 'obliques', 'lowerback'],
-    'Grand dorsal': ['lats'], 'Rhomboïdes': ['rhomboids'],
-    'Trapèze moyen': ['traps', 'rhomboids'], 'Trapèze inf.': ['rhomboids', 'traps'],
-    'Biceps': ['biceps'], 'Avant-bras': ['forearms'], 'Poignets': ['forearms'],
-    'Quadriceps': ['quads'], 'Ischio-jambiers': ['hamstrings'],
-    'Fessiers': ['glutes'], 'Mollets': ['calves'],
-  };
-
-  // Les deux premiers muscles listés sont les moteurs principaux (bleu plein),
-  // les suivants sont secondaires (bleu clair).
-  function muscleLevels(muscles) {
-    const lv = {};
-    muscles.forEach((m, i) => {
-      (MUSCLE_MAP[m] || []).forEach(z => {
-        const v = i < 2 ? 1 : 2;
-        if (!lv[z] || v < lv[z]) lv[z] = v;
-      });
-    });
-    return lv;
-  }
-
-  function bodySvg(view, lv) {
-    const half = BODY[view].map(([z, d]) =>
-      `<path class="m ${lv[z] ? 'on' + lv[z] : ''}" d="${d}"/>`).join('')
-      + `<path class="bd" d="${BODY_BASE[view]}"/>` + BODY_BASE.half
-      + (view === 'front' ? '<path class="ln" d="M42.3 68.5 H50 M42 78.5 H50 M42 87.5 H50"/>' : '');
-    return `<svg class="fig" viewBox="12 0 76 202" aria-hidden="true">${BODY_BASE.common}
-      <g>${half}</g><g transform="matrix(-1 0 0 1 100 0)">${half}</g></svg>`;
-  }
-
-  function bodyPair(muscles) {
-    const lv = muscleLevels(muscles);
-    return { front: bodySvg('front', lv), back: bodySvg('back', lv) };
   }
 
   /* Graphique en marches (séries par exercice), façon maquette :
@@ -3880,7 +3319,7 @@
       day: 'Dimanche · Push Force',
       title: 'Planche Force Max',
       exercises: [
-        { name: 'Mobilité handstand & planche', sets: '10-12 min', note: 'Poignets → haut du dos → épaules → hanches → serratus → gainage. Coche chaque drill au fur et à mesure. À 7 h le corps est encore froid et raide : ne raccourcis jamais ce bloc.',
+        { name: 'Mobilité handstand & planche', sets: '10-12 min', note: 'Poignets → haut du dos → épaules → hanches → serratus → gainage.. À 7 h le corps est encore froid et raide : ne raccourcis jamais ce bloc.',
           drills: drills('wrists', 'catCow', 'thread', 'puppy', 'wallSlide', 'hipFlexor', 'extRot', 'pullApart', 'scapPU', 'leanRock', 'hollow') },
         { name: 'Handstand skill', sets: '8-10 min', note: 'Drills mur ou freestanding, esprit frais. L\'équilibre se corrige d\'abord avec les poignets : appuie dans les doigts quand tu pars vers le dos, dans la paume quand tu reviens vers le ventre, épaules et hanches verrouillées. C\'est ce qui distingue les gymnastes les plus stables (Kerwin & Trewartha 2001).' },
         { name: 'Tuck Planche isométrique', sets: '5 × 8-10 s', note: 'En premier : c\'est ton objectif n°1, et les gains de force sont les plus grands sur l\'exercice fait en début de séance (Nunes et al. 2021). Intent "pousser le sol", bras verrouillés. Séries 4 et 5 : essaie le palier suivant (advanced tuck, dos plat) 3-5 s, même avec un élastique d\'aide. La force isométrique se gagne surtout à l\'angle travaillé : il faut toucher la position visée chaque semaine. Repos 2-3 min' },
@@ -3915,7 +3354,7 @@
       day: 'Mardi · Pull Force',
       title: 'Tirage & Front Lever',
       exercises: [
-        { name: 'Mobilité épaules & haut du dos', sets: '10 min', note: 'Flexion ET extension d\'épaule, rotation thoracique, puis gainage avant le handstand. Coche chaque drill au fur et à mesure.',
+        { name: 'Mobilité épaules & haut du dos', sets: '10 min', note: 'Flexion ET extension d\'épaule, rotation thoracique, puis gainage avant le handstand..',
           drills: drills('wrists', 'catCow', 'thread', 'dislocate', 'scapPull', 'skinCat', 'wallSlide', 'hipFlexor', 'hollow') },
         { name: 'Handstand skill', sets: '8-10 min', note: 'Expositions freestanding courtes, qualité avant durée. Corrige avec les poignets (doigts / paume), pas avec les hanches.' },
         { name: 'Chest-to-bar explosif', sets: '4 × 3-5 reps', note: 'Pull ultra-haut, coudes vers hanches, chaque rep la plus rapide possible. Repos 2 min' },
@@ -3933,7 +3372,7 @@
       day: 'Mercredi · Planche Volume',
       title: 'Planche & HSPU Volume',
       exercises: [
-        { name: 'Mobilité handstand & planche', sets: '10 min', note: 'Version volume : plus de flexion d\'épaule et de compression. Coche chaque drill au fur et à mesure.',
+        { name: 'Mobilité handstand & planche', sets: '10 min', note: 'Version volume : plus de flexion d\'épaule et de compression..',
           drills: drills('wrists', 'catCow', 'dislocate', 'wallSlide', 'hipFlexor', 'extRot', 'scapPU', 'leanRock', 'pikeComp', 'hollow') },
         { name: 'Handstand skill', sets: '8-10 min', note: 'Expositions freestanding. Poignets sensibles : reste au mur' },
         { name: 'Planche volume — 60 s total', sets: '6×10s / 5×12s / 4×15s', note: 'Repos 90 s, progresser le format chaque semaine. Poignet ou coude sensible : reste au format de la semaine passée, ne progresse pas' },
@@ -3968,7 +3407,7 @@
       day: 'Vendredi · Jambes + Muscle-up',
       title: 'Jambes, Muscle-up & Handstand',
       exercises: [
-        { name: 'Mobilité hanches & handstand', sets: '10-12 min', note: 'Hanches d\'abord (prépare aussi les jambes), puis ligne d\'épaule et gainage pour le long bloc handstand. Coche chaque drill au fur et à mesure.',
+        { name: 'Mobilité hanches & handstand', sets: '10-12 min', note: 'Hanches d\'abord (prépare aussi les jambes), puis ligne d\'épaule et gainage pour le long bloc handstand..',
           drills: drills('wrists', 'legSwing', 'hip9090', 'cossack', 'squatPry', 'hipFlexor', 'wallSlide', 'wallShrug', 'hollow') },
         { name: 'Handstand long', sets: '10-12 min', note: 'Chest-to-wall, freestanding, shapes' },
         { name: 'Muscle-up — false grip + négatif lent', sets: '3 × 3-4 reps', note: 'Avant chaque série : 10 s de false grip (poignet fléchi par-dessus l\'anneau). Puis négatif 5-7 s, ou Ring MU strict en reps de qualité. Jamais à l\'échec. Skill explosif = frais, juste après le handstand. Si le biceps ou le coude tire dimanche matin, fais le muscle-up une semaine sur deux. Repos 2-3 min' },
@@ -4041,13 +3480,9 @@
     document.getElementById('modalDay').textContent = dayLabel(id);
     document.getElementById('modalTitle').textContent = s.title;
 
-    const fig = bodyPair(s.muscles);
     const totalSets = setCounts(id).reduce((a, b) => a + b, 0);
 
-    let html = `<div class="body-map">
-        <figure>${fig.front}<figcaption class="caps">Face</figcaption></figure>
-        <figure>${fig.back}<figcaption class="caps">Dos</figcaption></figure>
-      </div>`;
+    let html = `<div class="modal-art">${sceneSvg(id === 'cardio' || id === 'cardio2' ? 'stade' : 'sportek')}<span>${PIX[SESSION_ART[id]] || PIX.bolt}</span></div>`;
 
     html += '<div class="modal-section-title caps">Muscles ciblés</div>';
     html += '<div class="muscle-chips">' + s.muscles.map((m, i) =>
@@ -4072,15 +3507,11 @@
       </div>`;
     }
 
-    html += '<div class="modal-section-title caps">Exercices</div>';
+    const st = sessionState(id);
+    html += `<div class="modal-section-title caps">Exercices</div>
+      <p class="ex-help">${st.entry ? 'Séance enregistrée. Tu peux encore cocher un bloc fait plus tard, comme la micro-dose du soir.' : 'Tout est coché : décoche ce que tu as sauté. Le score est optionnel.'}</p>`;
     html += '<div class="exercise-list">';
-    s.exercises.forEach((ex, i) => {
-      html += `<div class="exercise-item">
-        <div class="exercise-idx">${i + 1}</div>
-        <div class="exercise-name">${ex.name}<span class="exercise-note">${ex.note}</span>${drillListHtml(ex.drills)}</div>
-        <div class="exercise-sets">${ex.sets}</div>
-      </div>`;
-    });
+    s.exercises.forEach((ex, i) => { html += exerciseRow(id, ex, i, st); });
     html += '</div>';
 
     if (s.exercises.some(ex => ex.drills && ex.drills.some(d => d === DRILL.wallSlide))) {
@@ -4095,7 +3526,7 @@
       <p>${s.tip}</p>
     </details>`;
 
-    html += `<button class="btn-start" style="margin-top:20px" onclick="startWorkout('${id}')">${ICONS.play}Démarrer la séance</button>`;
+    html += finishBar(id, st);
 
     const body = document.getElementById('modalBody');
     body.innerHTML = html;
@@ -4126,7 +3557,7 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     COUCHES (fiche séance, player) ET BOUTON RETOUR
+     COUCHES (fiche séance, récompense, vestiaire) ET BOUTON RETOUR
      Chaque couche ouverte ajoute une entrée d'historique : le
      retour Android / le geste retour ferment la couche au lieu
      de quitter l'app. Le reste de la page devient `inert` pour
@@ -4151,15 +3582,6 @@
     }
   }
 
-  // La fiche se ferme pour laisser place au player : on réutilise son
-  // entrée d'historique plutôt que d'enchaîner back() puis pushState().
-  function swapLayer(from, to) {
-    const i = layers.lastIndexOf(from);
-    if (i < 0) { pushLayer(to); return; }
-    layers[i] = to;
-    try { history.replaceState({ layer: to }, ''); } catch (e) {}
-  }
-
   window.addEventListener('popstate', () => {
     if (ignorePop) { ignorePop--; return; }
     const top = layers[layers.length - 1];
@@ -4167,14 +3589,6 @@
     if (top === 'modal') {
       layers.pop();
       closeModal(true);
-    } else if (top === 'player') {
-      // Retour pendant la séance : ferme d'abord le chrono, sinon
-      // demande confirmation. Dans les deux cas où l'on reste dans le
-      // player, on remet l'entrée d'historique consommée.
-      if (timerOpen()) { dismissTimer(); history.pushState({ layer: 'player' }, ''); return; }
-      if (!confirmQuit()) { history.pushState({ layer: 'player' }, ''); return; }
-      layers.pop();
-      closePlayer(true);
     } else if (top === 'reward') {
       layers.pop();
       closeReward(true);
@@ -4186,19 +3600,16 @@
 
   function syncInert() {
     const modalOpen = document.getElementById('modal').classList.contains('open');
-    const playerOpen = document.getElementById('player').classList.contains('open');
     const rewardOn = document.getElementById('reward').classList.contains('open');
     const wardrobeOn = document.getElementById('wardrobe').classList.contains('open');
-    document.getElementById('app').inert = modalOpen || playerOpen || rewardOn || wardrobeOn;
+    document.getElementById('app').inert = modalOpen || rewardOn || wardrobeOn;
     document.getElementById('wardrobe').inert = !wardrobeOn;
-    document.getElementById('player').inert = !playerOpen || timerOpen() || rewardOn;
     document.getElementById('reward').inert = !rewardOn;
   }
 
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (timerOpen()) dismissTimer();
-    else if (document.getElementById('reward').classList.contains('open')) closeReward();
+    if (document.getElementById('reward').classList.contains('open')) closeReward();
     else if (document.getElementById('wardrobe').classList.contains('open')) closeWardrobe();
     else if (document.getElementById('modal').classList.contains('open')) closeModal();
   });
@@ -5355,25 +4766,9 @@
 
     document.getElementById('dashEyebrow').textContent = settings.name.trim() ? `Salut ${settings.name.trim()}` : 'Programme';
     const title = document.getElementById('dashTitle');
-    if (!title.firstChild) title.innerHTML = pixelWord('PLANCHE OS');
+    if (!title.firstChild) title.innerHTML = pixelWord('KALIZ');
     document.getElementById('todayBadge').innerHTML =
       `<b>${now.getDate()}</b><span>${MONTH_SHORT[now.getMonth()]}</span>`;
-
-    // Séance interrompue
-    const pending = session ? null : loadActive();
-    document.getElementById('resumeWrap').innerHTML = pending ? (() => {
-      const done = pending.exercises.reduce((n, e) => n + e.entries.filter(s => s.done).length, 0);
-      const total = pending.exercises.reduce((n, e) => n + e.entries.length, 0);
-      return `<div class="resume-card">
-          <div class="resume-main">
-            <div class="resume-eyebrow caps">Séance en cours</div>
-            <div class="resume-title">${pending.title}</div>
-            <div class="resume-sub">Exercice ${pending.idx + 1}/${pending.exercises.length} · ${done}/${total} séries</div>
-          </div>
-          <button class="resume-x" onclick="discardWorkout()" aria-label="Abandonner la séance">${ICONS.close}</button>
-          <button class="hero-btn" onclick="resumeWorkout()">${ICONS.play}Reprendre</button>
-        </div>`;
-    })() : '';
 
     renderGameStrip();
     renderWeekCard();
@@ -5411,7 +4806,9 @@
             <div class="hero-stat"><b class="num">${times}</b><span>fois réalisée</span></div>
             <div class="hero-actions">
               <button class="hero-btn ghost" onclick="openModal('${todayKey}')" aria-label="Voir le détail">${ICONS.list}</button>
-              <button class="hero-btn" onclick="startWorkout('${todayKey}')">${ICONS.play}Démarrer</button>
+              ${todayEntry(todayKey)
+                ? `<button class="hero-btn ghost" onclick="openModal('${todayKey}')">${ICONS.check}Enregistrée</button>`
+                : `<button class="hero-btn" onclick="finishSession('${todayKey}')">${ICONS.check}Séance terminée</button>`}
             </div>
           </div>
         </div>`;
@@ -5435,17 +4832,15 @@
       const s = sessions[key];
       const meta = SESSION_META[key];
       const isToday = meta.dow === today;
-      const fig = bodyPair(s.muscles);
       return `<div class="w-card ${isToday ? 'today' : ''}" role="button" tabindex="0" aria-label="${s.title}, ${dayLabel(key)}"
           onclick="openModal('${key}')" onkeydown="if (event.target === this && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openModal('${key}'); }">
-          <div class="w-fig">${meta.blocks ? fig.back : (key === 'b' ? fig.back : fig.front)}</div>
+          <div class="w-fig">${PIX[SESSION_ART[key]] || PIX.bolt}</div>
           <div class="w-main">
             <div class="w-day caps">${dayLabel(key)}</div>
             <div class="w-title">${s.title}</div>
             <div class="w-chips">${s.muscles.slice(0, 3).map(m => `<span class="w-chip">${m}</span>`).join('')}</div>
             <div class="w-meta">${countLabel(key)}</div>
           </div>
-          <button class="w-play" onclick="event.stopPropagation(); startWorkout('${key}')" aria-label="Démarrer ${s.title}">${ICONS.play}</button>
         </div>`;
     }).join('');
   }
@@ -5574,33 +4969,45 @@
   }
 
   /* ══════════════════════════════════════════════════════
-     WORKOUT PLAYER
-     La séance en cours est sauvegardée à chaque action : si iOS
-     tue l'app en arrière-plan ou si l'onglet recharge, rien n'est
-     perdu et la séance peut être reprise depuis l'accueil.
+     FIN DE SÉANCE EN UN GESTE
+     Pas de séance à « démarrer » ni d'étapes à suivre : la fiche
+     montre le programme, et un bouton enregistre la séance une fois
+     faite. Les exercices sont cochés par défaut (les blocs optionnels
+     non) : on ne décoche que ce qu'on a sauté. Le score, une valeur
+     par exercice de force, est optionnel ; il alimente les records.
+     Avant l'enregistrement, les coches vivent dans un brouillon du
+     jour ; après, elles modifient directement l'entrée d'historique.
      ══════════════════════════════════════════════════════ */
-  const ACTIVE_KEY = 'planche_os_active';
-  const ACTIVE_MAX_AGE = 12 * 3600 * 1000; // au-delà, la séance est considérée abandonnée
-  let session = null;   // séance en cours
-  let wakeLock = null;
+  const DRAFT_KEY = 'planche_os_draft';
+  // Ancien lecteur pas à pas : une séance restée « en cours » n'a plus d'écran.
+  try { localStorage.removeItem('planche_os_active'); } catch (e) {}
 
-  function saveActive() {
-    if (!session) return;
-    try { localStorage.setItem(ACTIVE_KEY, JSON.stringify({ ...session, savedAt: Date.now() })); } catch (e) {}
-  }
-
-  function clearActive() {
-    try { localStorage.removeItem(ACTIVE_KEY); } catch (e) {}
-  }
-
-  function loadActive() {
+  function loadDrafts() {
     try {
-      const a = JSON.parse(localStorage.getItem(ACTIVE_KEY) || 'null');
-      if (!a || !sessions[a.key] || !Array.isArray(a.exercises)) return null;
-      if (Date.now() - (a.savedAt || 0) > ACTIVE_MAX_AGE) { clearActive(); return null; }
-      return a;
-    } catch (e) { return null; }
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      return d && d.day === dayKey(new Date()) && d.byKey ? d : { day: dayKey(new Date()), byKey: {} };
+    } catch (e) { return { day: dayKey(new Date()), byKey: {} }; }
   }
+
+  function saveDraft(key, st) {
+    const d = loadDrafts();
+    d.byKey[key] = { on: st.on, vals: st.vals };
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  function clearDraft(key) {
+    const d = loadDrafts();
+    delete d.byKey[key];
+    try { localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); } catch (e) {}
+  }
+
+  // Séance de cette clé déjà enregistrée aujourd'hui dans l'app.
+  function todayEntry(key) {
+    const today = new Date().toDateString();
+    return store.history.find(h => h.key === key && new Date(h.date).toDateString() === today) || null;
+  }
+
+  function isOptional(ex) { return OPTIONAL_RE.test(ex.name); }
 
   // Valeurs notées la dernière fois sur cet exercice (même séance).
   function previousValues(key, name) {
@@ -5612,517 +5019,168 @@
     return [];
   }
 
-  // "6 × 400 m", "5 km" : effort mesuré au temps, où plus court = mieux.
-  function isDistance(sets) {
-    return /\d\s*k?m\b/i.test(sets || '');
+  // État affiché dans la fiche : l'entrée du jour si elle existe, sinon
+  // le brouillon, sinon tout coché sauf les blocs optionnels.
+  function sessionState(key) {
+    const exs = sessions[key].exercises;
+    const entry = todayEntry(key);
+    if (entry) {
+      const find = ex => (entry.exercises || []).find(e => e.name === ex.name);
+      return {
+        entry,
+        on: exs.map(ex => !!find(ex)),
+        vals: exs.map(ex => { const e = find(ex); return e && e.values && e.values.length ? String(e.values[0]) : ''; }),
+      };
+    }
+    const d = loadDrafts().byKey[key];
+    if (d && Array.isArray(d.on) && d.on.length === exs.length) {
+      return { on: d.on.map(Boolean), vals: exs.map((ex, i) => (d.vals && d.vals[i]) || '') };
+    }
+    return { on: exs.map(ex => !isOptional(ex)), vals: exs.map(() => '') };
   }
 
-  function startWorkout(key) {
+  function sessionMinutes(key) {
+    return parseInt(String(SESSION_META[key].duration).replace(/[^\d]/g, ''), 10) || 60;
+  }
+
+  // Les séries comptées sont celles du programme (décharge comprise) :
+  // un exercice coché vaut toutes ses séries, un bloc optionnel non
+  // coché ne compte pas dans le total.
+  function buildEntry(key, st, id, date) {
     const s = sessions[key];
-    if (!s) return;
-    if (session) { openPlayer(); return; }
-    const pending = loadActive();
-    if (pending && !confirm(`Une séance « ${pending.title} » est en cours. La remplacer ?`)) return;
-
-    session = {
-      key,
-      title: s.title,
-      day: s.day,
-      startedAt: Date.now(),
-      idx: 0,
-      exercises: s.exercises.map(ex => {
-        const meta = parseSets(ex.sets, ex.note);
-        return {
-          name: ex.name,
-          sets: ex.sets,
-          note: ex.note,
-          type: meta.type,
-          rest: meta.rest,
-          dist: isDistance(ex.sets),
-          drills: ex.drills ? ex.drills.map(d => ({ ...d, done: false })) : undefined,
-          prev: previousValues(key, ex.name),
-          best: settings.game && prEligible(key, meta.type) ? bestValue(ex.name) : null,
-          entries: Array.from({ length: deloadCount(meta.count) }, () => ({ done: false, value: '' })),
-        };
-      }),
-    };
-    saveActive();
-    openPlayer();
-    unlockVoice();
-    announceExercise();
+    const counts = setCounts(key);
+    let setsDone = 0, totalSets = 0;
+    const exercises = [];
+    s.exercises.forEach((ex, i) => {
+      if (!isOptional(ex) || st.on[i]) totalSets += counts[i];
+      if (!st.on[i]) return;
+      setsDone += counts[i];
+      const raw = String(st.vals[i] || '').trim().replace(',', '.');
+      exercises.push({ name: ex.name, type: parseSets(ex.sets, ex.note).type, values: numVal(raw) != null ? [raw] : [] });
+    });
+    return { id, date, key, title: s.title, durationMin: sessionMinutes(key), setsDone, totalSets, exercises };
   }
 
-  function resumeWorkout() {
-    const a = loadActive();
-    if (!a) { renderDashboard(); return; }
-    session = a;
-    openPlayer();
-  }
-
-  function discardWorkout() {
-    if (!confirm('Abandonner la séance en cours ? Les séries notées seront perdues.')) return;
-    clearActive();
-    renderDashboard();
-  }
-
-  function openPlayer() {
-    const modalOpen = document.getElementById('modal').classList.contains('open');
-    if (modalOpen) {
-      // Ferme la fiche sans animation d'historique : le player prend sa place.
-      document.getElementById('modal').classList.remove('open');
-      document.getElementById('modalOverlay').classList.remove('open');
-      swapLayer('modal', 'player');
-    } else if (!layers.includes('player')) {
-      pushLayer('player');
-    }
-    document.getElementById('playerTitle').textContent = session.title;
-    document.getElementById('player').classList.add('open');
-    syncInert();
-    renderExercise();
-    requestWakeLock();
-  }
-
-  function renderExercise() {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    const total = session.exercises.length;
-    const prev = ex.prev || [];
-
-    document.getElementById('playerMeta').textContent = `${session.day.replace(DAY_NAMES[new Date().getDay()], "Aujourd'hui")} · ${session.idx + 1} / ${total}`;
-    document.getElementById('playerBar').style.transform = `scaleX(${(session.idx + 1) / total})`;
-    document.getElementById('playerNextBtn').textContent =
-      session.idx === total - 1 ? 'Terminer' : 'Suivant';
-
-    const unit = unitFor(ex.type);
-    const rows = ex.entries.map((entry, i) => `
-      <div class="set-row ${entry.done ? 'done' : ''} ${isPr(ex, entry.value) ? 'pr' : ''}" id="setRow${i}">
-        <span class="set-num">${ex.entries.length > 1 ? 'Série ' + (i + 1) : 'Série'}</span>
-        <input class="set-input" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off"
-               placeholder="${hintFor(ex, i)}" aria-label="${unit}, série ${i + 1}"
-               value="${entry.value}" oninput="setValue(${i}, this.value)"
-               onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); if (!session.exercises[session.idx].entries[${i}].done) toggleSet(${i}); }">
-        <span class="set-unit">${unit}</span>
-        <span class="pr-tag">Record</span>
-        <button class="set-check" onclick="toggleSet(${i})" aria-pressed="${entry.done}" aria-label="Valider la série ${i + 1}">${ICONS.check}</button>
-      </div>`).join('');
-
-    const prevHint = prev.length
-      ? `<div class="prev-hint">${ICONS.history}Dernière fois : <b>${prev.join(' · ')}</b> ${unit}</div>`
-      : '';
-
-    const prHint = ex.best != null
-      ? `<div class="prev-hint pr-hint">${ICONS.trophy}Record à battre : <b>${fmtNum(ex.best)}</b> ${unit} · +${XP.pr} XP</div>`
-      : '';
-
-    const holdBtn = ex.type === 'hold'
-      ? `<button class="btn-start secondary" style="margin-top:6px" onclick="startHoldTimer()">${ICONS.timer}${ex.dist ? 'Chrono de la fraction' : 'Chrono de hold'}</button>`
-      : '';
-
-    const drillsDone = ex.drills ? ex.drills.filter(d => d.done).length : 0;
-    const drillBlock = ex.drills
-      ? `<div class="player-sets-label caps" id="drillCount">Circuit — ${drillsDone} / ${ex.drills.length} · touche un nom pour la consigne</div>
-         <div class="drill-check">${ex.drills.map((d, i) => `
-          <div class="drill-row ${d.done ? 'done' : ''}" id="drillRow${i}">
-            <button class="drill-box" onclick="toggleDrill(${i})" aria-pressed="${d.done}" aria-label="Valider ${d.n}">${ICONS.check}</button>
-            <details class="drill-txt fold"><summary><span><b>${d.n}</b><em>${d.d}</em></span>${FOLD_CHEV}</summary><small>${d.c}</small></details>
-          </div>`).join('')}</div>`
-      : '';
-
-    const nextEx = session.exercises[session.idx + 1];
-    const upNext = nextEx
-      ? `<div class="up-next">
-          <div style="min-width:0"><div class="up-next-label caps">À suivre</div><div class="up-next-name">${nextEx.name}</div></div>
-          <div class="up-next-sets">${nextEx.sets}</div>
-        </div>`
-      : '';
-
-    const body = document.getElementById('playerBody');
-    body.innerHTML = `
-      <div class="player-ex-index caps">Exercice ${session.idx + 1} sur ${total}</div>
-      <div class="player-ex-name">${ex.name}</div>
-      <div class="player-ex-target">${ex.sets}</div>
-      <div class="player-ex-note">${ex.note}</div>
-      ${drillBlock}
-      <div class="player-sets-label caps">Séries — note tes ${unit}</div>
-      ${prevHint}
-      ${prHint}
-      ${rows}
-      ${holdBtn}
-      ${upNext}
-    `;
-    body.scrollTop = 0;
-    // Petite entrée en fondu à chaque exercice : repère visuel du changement.
-    body.classList.remove('enter');
-    void body.offsetWidth;
-    body.classList.add('enter');
-  }
-
-  // Valeur suggérée : la même série la dernière fois, sinon la série
-  // précédente d'aujourd'hui. Valider une série vide reprend cette valeur.
-  function hintFor(ex, i) {
-    const prev = ex.prev || [];
-    const v = prev[i] ?? prev[prev.length - 1] ?? (i > 0 ? ex.entries[i - 1].value : '');
-    return v === undefined || v === '' ? '—' : String(v);
-  }
-
-  function setValue(i, val) {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    ex.entries[i].value = val;
-    markPr(ex, i);
-    saveActive();
-  }
-
-  // Une valeur au-dessus du meilleur score passé : la ligne passe en « record ».
-  function isPr(ex, value) {
-    if (ex.best == null) return false;
-    const v = numVal(value);
-    return v != null && v > ex.best;
-  }
-
-  function markPr(ex, i) {
-    const row = document.getElementById('setRow' + i);
-    if (!row) return;
-    const pr = isPr(ex, ex.entries[i].value);
-    if (pr && !row.classList.contains('pr')) vibrate([20, 40, 20]);
-    row.classList.toggle('pr', pr);
-  }
-
-  function toggleSet(i) {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    const entry = ex.entries[i];
-    entry.done = !entry.done;
-    const row = document.getElementById('setRow' + i);
-
-    if (entry.done && entry.value === '') {
-      const hint = hintFor(ex, i);
-      if (hint !== '—') {
-        entry.value = hint;
-        row.querySelector('.set-input').value = hint;
-      }
-    }
-    row.classList.toggle('done', entry.done);
-    row.querySelector('.set-check').setAttribute('aria-pressed', entry.done);
-    markPr(ex, i);
-    // La suggestion de la série suivante peut dépendre de celle-ci.
-    const nextInput = document.querySelector(`#setRow${i + 1} .set-input`);
-    if (nextInput) nextInput.placeholder = hintFor(ex, i + 1);
-    saveActive();
-
-    if (entry.done) {
-      vibrate(30);
-      // Repos automatique, sauf sur la dernière série de l'exercice.
-      const isLast = i === ex.entries.length - 1;
-      if (settings.autoRest && ex.rest > 0 && !isLast) startRestTimer(Math.max(15, ex.rest + settings.restAdjust));
-    }
-  }
-
-  // Coche un drill de mobilité ; le circuit complet valide la série.
-  function toggleDrill(i) {
-    if (!session) return;
-    const ex = session.exercises[session.idx];
-    if (!ex.drills || !ex.drills[i]) return;
-    const d = ex.drills[i];
-    d.done = !d.done;
-    if (d.done) vibrate(20);
-    saveActive();
-    const allDone = ex.drills.every(x => x.done);
-    if (allDone && ex.entries[0] && !ex.entries[0].done) {
-      renderDrillState(ex);
-      toggleSet(0);
+  function commitState(key, st) {
+    if (st.entry) {
+      Object.assign(st.entry, buildEntry(key, st, st.entry.id, st.entry.date));
+      saveStore();
+      gameCache = null;
+      renderDashboard();
     } else {
-      renderDrillState(ex);
+      saveDraft(key, st);
     }
   }
 
-  function renderDrillState(ex) {
-    ex.drills.forEach((d, i) => {
-      const row = document.getElementById('drillRow' + i);
-      if (!row) return;
-      row.classList.toggle('done', d.done);
-      row.querySelector('.drill-box').setAttribute('aria-pressed', d.done);
-    });
-    const label = document.getElementById('drillCount');
-    if (label) label.textContent = `Circuit — ${ex.drills.filter(d => d.done).length} / ${ex.drills.length} · touche un nom pour la consigne`;
-  }
-
-  function nextExercise() {
-    if (!session) return;
-    if (session.idx === session.exercises.length - 1) {
-      finishWorkout();
-      return;
+  function exerciseRow(key, ex, i, st) {
+    const on = st.on[i];
+    const type = parseSets(ex.sets, ex.note).type;
+    let score = '';
+    if (prEligible(key, type)) {
+      const prev = previousValues(key, ex.name).map(numVal).filter(v => v != null);
+      const best = settings.game ? bestValue(ex.name) : null;
+      const unit = unitFor(type);
+      const info = [prev.length ? `dernière fois ${fmtNum(Math.max(...prev))}` : '', best != null ? `record ${fmtNum(best)}` : '']
+        .filter(Boolean).join(' · ');
+      score = `<label class="ex-score">
+          <span>Meilleure série</span>
+          <input type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="—"
+                 value="${String(st.vals[i]).replace(/"/g, '&quot;')}" aria-label="Meilleure série, ${unit}" oninput="setExVal('${key}', ${i}, this.value)"
+                 onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.blur(); }">
+          <em>${unit}</em>${info ? `<small>${info}</small>` : ''}
+        </label>`;
     }
-    session.idx++;
-    saveActive();
-    renderExercise();
-    announceExercise();
+    return `<div class="exercise-item ${on ? 'on' : ''}" id="exRow${i}">
+        <button class="exercise-idx ex-check" onclick="toggleEx('${key}', ${i})" aria-pressed="${on}"
+                aria-label="${ex.name.replace(/"/g, '&quot;')} : fait">${ICONS.check}<span>${i + 1}</span></button>
+        <div class="exercise-name">${ex.name}${isOptional(ex) ? '<span class="ex-opt caps">Bonus</span>' : ''}<span class="exercise-note">${ex.note}</span>${drillListHtml(ex.drills)}${score}</div>
+        <div class="exercise-sets">${ex.sets}</div>
+      </div>`;
   }
 
-  function prevExercise() {
-    if (!session || session.idx === 0) return;
-    session.idx--;
-    saveActive();
-    renderExercise();
+  function finishBar(key, st) {
+    if (st.entry) {
+      return `<div class="modal-finish done">
+          <div class="modal-finish-msg">${ICONS.check}Séance enregistrée aujourd'hui</div>
+          <button class="modal-finish-undo" onclick="undoSession('${key}')">Annuler</button>
+        </div>`;
+    }
+    if (new Date().getDay() === 6) {
+      return '<div class="modal-finish"><div class="modal-finish-msg">Shabbat : repos complet, rien à enregistrer aujourd\'hui.</div></div>';
+    }
+    return `<div class="modal-finish"><button class="btn-start" onclick="finishSession('${key}')">${ICONS.check}Séance terminée</button></div>`;
   }
 
-  function confirmQuit() {
-    if (!session) return true;
-    const anyDone = session.exercises.some(e => e.entries.some(s => s.done));
-    return !anyDone || confirm('Quitter la séance ? La progression non enregistrée sera perdue.');
+  function toggleEx(key, i) {
+    const st = sessionState(key);
+    st.on[i] = !st.on[i];
+    commitState(key, st);
+    vibrate(15);
+    const row = document.getElementById('exRow' + i);
+    if (row) {
+      row.classList.toggle('on', st.on[i]);
+      row.querySelector('.ex-check').setAttribute('aria-pressed', st.on[i]);
+    }
   }
 
-  function quitWorkout() {
-    if (!session || !confirmQuit()) return;
-    clearActive();
-    closePlayer();
+  function setExVal(key, i, val) {
+    const st = sessionState(key);
+    st.vals[i] = val;
+    // Un score noté veut dire que l'exercice a été fait.
+    if (String(val).trim() && !st.on[i]) {
+      st.on[i] = true;
+      const row = document.getElementById('exRow' + i);
+      if (row) { row.classList.add('on'); row.querySelector('.ex-check').setAttribute('aria-pressed', true); }
+    }
+    commitState(key, st);
   }
 
-  function closePlayer(fromHistory = false) {
-    stopTimer();
-    releaseWakeLock();
-    if (fromHistory) clearActive();
-    session = null;
-    document.getElementById('player').classList.remove('open');
-    if (!fromHistory) popLayer('player');
-    syncInert();
-    renderDashboard();
-  }
-
-  function finishWorkout() {
-    if (!session) return;
-    const setsDone = session.exercises.reduce((n, e) => n + e.entries.filter(s => s.done).length, 0);
-    const totalSets = session.exercises.reduce((n, e) => n + e.entries.length, 0);
-    if (setsDone === 0 && !confirm('Aucune série validée. Enregistrer quand même la séance ?')) return;
-    const durationMin = Math.max(1, Math.round((Date.now() - session.startedAt) / 60000));
+  function finishSession(key) {
+    if (!sessions[key] || new Date().getDay() === 6) return;
+    if (todayEntry(key)) { openModal(key); return; }
+    const st = sessionState(key);
     const before = settings.game ? computeGame(store.history) : null;
-    const entryId = Date.now();
-
-    store.history.unshift({
-      id: entryId,
-      date: new Date().toISOString(),
-      key: session.key,
-      title: session.title,
-      durationMin,
-      setsDone,
-      totalSets,
-      exercises: session.exercises
-        .filter(e => e.entries.some(s => s.done))
-        .map(e => ({
-          name: e.name,
-          type: e.type,
-          values: e.entries.filter(s => s.done).map(s => s.value).filter(Boolean),
-        })),
-    });
+    const entry = buildEntry(key, st, Date.now(), new Date().toISOString());
+    store.history.unshift(entry);
     if (store.history.length > 300) store.history.length = 300;
     saveStore();
-    clearActive();
+    clearDraft(key);
+    gameCache = null;
+    vibrate([30, 60, 30]);
 
-    closePlayer();
-    switchTab('seances');
+    const modalOpen = document.getElementById('modal').classList.contains('open');
+    if (modalOpen) closeModal();
+    renderDashboard();
     if (before) {
-      // Laisse le player se refermer (et l'historique revenir) avant d'ouvrir la récompense.
+      // Laisse la fiche se refermer (et l'historique revenir) avant la récompense.
       const after = gameState();
-      setTimeout(() => showReward(before, after, { entryId }), 380);
+      setTimeout(() => showReward(before, after, { entryId: entry.id }), modalOpen ? 380 : 0);
     } else {
-      toast(`Séance enregistrée — ${setsDone}/${totalSets} séries · ${durationMin} min`);
+      toast(`Séance enregistrée · ${entry.setsDone}/${entry.totalSets} séries`);
     }
   }
 
-  /* ══════════════════════════════════════════════════════
-     TIMERS (repos + hold)
-     Les chronos se basent sur l'horloge (Date.now) et non sur un
-     compteur décrémenté : setInterval est ralenti ou suspendu quand
-     l'écran se verrouille, le temps affiché reste pourtant juste.
-     ══════════════════════════════════════════════════════ */
-  let timerId = null;
-  let timerMode = 'rest';
-  let timerEnd = 0;       // repos : instant de fin
-  let timerTotal = 0;     // repos : durée totale (pour l'anneau)
-  let holdStart = 0;      // hold : instant de départ
-  let lastShown = -1;
-  const RING_LEN = 339.29; // 2π × 54, rayon du cercle SVG
-
-  function timerOpen() {
-    return document.getElementById('timerPanel').classList.contains('open');
-  }
-
-  function setRing(fraction) {
-    document.getElementById('timerProgress').style.strokeDashoffset =
-      String(RING_LEN * (1 - Math.max(0, Math.min(1, fraction))));
-  }
-
-  function openTimerPanel(label, sub, canAdd) {
-    document.getElementById('timerLabel').textContent = label;
-    document.getElementById('timerSub').textContent = sub;
-    document.getElementById('timerAddBtn').hidden = !canAdd;
-    // Repos : on peut le passer ; hold/chrono : on l'arrête pour noter le temps.
-    const main = document.getElementById('timerMainBtn');
-    main.textContent = canAdd ? 'Passer' : 'Arrêter';
-    document.getElementById('timerPanel').classList.add('open');
-    syncInert();
-    main.focus({ preventScroll: true });
-    lastShown = -1;
-    clearInterval(timerId);
-    // 4 ticks/s : l'affichage change pile à la seconde sans dériver.
-    timerId = setInterval(tickTimer, 250);
-    tickTimer();
-  }
-
-  function startRestTimer(seconds) {
-    unlockAudio();
-    timerMode = 'rest';
-    timerTotal = seconds;
-    timerEnd = Date.now() + seconds * 1000;
-    unlockVoice();
-    openTimerPanel('Repos', 'Le chrono démarre tout seul après chaque série', true);
-  }
-
-  function startHoldTimer() {
-    unlockAudio();
-    timerMode = 'hold';
-    holdStart = Date.now();
-    const dist = session && session.exercises[session.idx].dist;
-    openTimerPanel(dist ? 'Chrono' : 'Hold',
-      dist ? 'Arrête à la fin de la fraction — le temps est reporté sur la série' : 'Arrête dès que la forme casse', false);
-  }
-
-  function restRemaining() {
-    return Math.max(0, Math.ceil((timerEnd - Date.now()) / 1000));
-  }
-
-  function holdElapsed() {
-    return Math.floor((Date.now() - holdStart) / 1000);
-  }
-
-  function tickTimer() {
-    const valueEl = document.getElementById('timerValue');
-    if (timerMode === 'rest') {
-      const r = restRemaining();
-      if (r !== lastShown) {
-        lastShown = r;
-        valueEl.textContent = fmtTime(r);
-        if (settings.countdown && r > 0 && r <= 3 && timerTotal > 5) blip();
-        const warn = r <= 10;
-        valueEl.classList.toggle('warn', warn);
-        document.getElementById('timerRing').classList.toggle('warn', warn);
-        setRing(timerTotal ? r / timerTotal : 0);
-      }
-      if (r <= 0) {
-        if (settings.sound) beep();
-        vibrate([120, 80, 120]);
-        stopTimer();
-        const cur = session && session.exercises[session.idx];
-        const n = cur ? cur.entries.findIndex(e => !e.done) + 1 : 0;
-        speak(n > 0 ? `Repos terminé. Série ${n}.` : 'Repos terminé.');
-        toast('Repos terminé — série suivante');
-      }
-    } else {
-      const e = holdElapsed();
-      if (e !== lastShown) {
-        lastShown = e;
-        valueEl.textContent = fmtTime(e);
-        // L'anneau fait un tour par minute tenue.
-        setRing(e === 0 ? 0 : (e % 60 || 60) / 60);
-      }
-    }
-  }
-
-  function addTimer(sec) {
-    if (timerMode !== 'rest') return;
-    timerEnd += sec * 1000;
-    timerTotal = Math.max(timerTotal, restRemaining());
-    lastShown = -1;
-    tickTimer();
-  }
-
-  // "Passer" : sur un hold, on récupère le temps tenu dans la 1re série vide.
-  function dismissTimer() {
-    const held = timerMode === 'hold' ? holdElapsed() : 0;
-    stopTimer();
-    if (held > 0 && session) {
-      const ex = session.exercises[session.idx];
-      const target = ex.entries.find(e => !e.done && !e.value);
-      if (target) {
-        target.value = String(held);
-        saveActive();
-        renderExercise();
-        toast(`${held} s reportées sur la série`);
-      }
-    }
-  }
-
-  function stopTimer() {
-    clearInterval(timerId);
-    timerId = null;
-    document.getElementById('timerPanel').classList.remove('open');
-    document.getElementById('timerValue').classList.remove('warn');
-    document.getElementById('timerRing').classList.remove('warn');
-    syncInert();
-  }
-
-  function fmtTime(s) {
-    const m = Math.floor(Math.max(0, s) / 60);
-    const sec = Math.max(0, s) % 60;
-    return m + ':' + String(sec).padStart(2, '0');
+  // Un tap de trop sur « Séance terminée » : on retire l'entrée du jour,
+  // les coches repassent en brouillon.
+  function undoSession(key) {
+    const st = sessionState(key);
+    if (!st.entry || !confirm('Retirer la séance enregistrée aujourd\'hui ?')) return;
+    store.history = store.history.filter(h => h !== st.entry);
+    saveStore();
+    saveDraft(key, st);
+    gameCache = null;
+    renderDashboard();
+    openModal(key);
+    toast('Séance retirée');
   }
 
   function vibrate(pattern) {
     if (settings.haptics && navigator.vibrate) navigator.vibrate(pattern);
   }
 
-  /* Bip synthétisé — évite d'embarquer un fichier son dans le cache offline.
-     iOS n'autorise le son qu'après un geste : on crée le contexte audio une
-     fois, au premier tap, et on le réutilise pour tous les bips. */
-  let audioCtx = null;
-
-  function unlockAudio() {
-    try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-    } catch (e) { /* audio indisponible : la vibration suffit */ }
-  }
-  document.addEventListener('pointerdown', unlockAudio, { once: true, passive: true });
-
-  function beep() {
-    try {
-      unlockAudio();
-      if (!audioCtx) return;
-      const t = audioCtx.currentTime;
-      [0, 0.22].forEach(offset => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.frequency.value = 880;
-        gain.gain.setValueAtTime(0.25, t + offset);
-        gain.gain.exponentialRampToValueAtTime(0.001, t + offset + 0.18);
-        osc.start(t + offset);
-        osc.stop(t + offset + 0.2);
-      });
-    } catch (e) { /* audio bloqué : la vibration suffit */ }
-  }
-
-  async function requestWakeLock() {
-    if (!settings.keepAwake) return;
-    try {
-      if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
-    } catch (e) { /* non critique */ }
-  }
-
-  function releaseWakeLock() {
-    if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
-  }
-
-  // Au retour dans l'app : l'écran s'était peut-être verrouillé (wake lock
-  // perdu, chrono gelé) ou la date a changé (planning du jour à rafraîchir).
+  // Au retour dans l'app, la date a peut-être changé : planning du jour à rafraîchir.
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState !== 'visible') return;
-    if (session) requestWakeLock();
-    if (timerId) tickTimer();
-    if (!session) renderDashboard();
+    if (document.visibilityState === 'visible') renderDashboard();
   });
 
   /* ══════════════════════════════════════════════════════
@@ -6768,7 +5826,7 @@
     document.getElementById('deloadSwitch').checked = deloadActive();
     let foot = '';
     if (deloadActive()) {
-      foot = 'Active cette semaine : chaque exercice a moins de séries dans le player. Garde les mêmes mouvements et la même qualité, juste moins de volume.';
+      foot = 'Active cette semaine : chaque exercice compte moins de séries. Garde les mêmes mouvements et la même qualité, juste moins de volume.';
     } else if (settings.lastDeload) {
       const last = new Date(settings.lastDeload);
       const weeks = Math.floor((Date.now() - last) / (7 * DAY_MS));
@@ -6788,8 +5846,6 @@
     saveSettings();
     if (key === 'theme' || key === 'accent') applyAppearance();
     if (['age', 'height', 'sex'].includes(key)) calcMacros();
-    if (key === 'voice' && settings.voice) { unlockVoice(); speak('Annonces vocales activées'); }
-    if (key === 'keepAwake' && !settings.keepAwake) releaseWakeLock();
     if (key === 'name') renderDashboard();
     if (key === 'game') { applyGameVisibility(); renderDashboard(); }
     renderSettings();
@@ -6833,26 +5889,39 @@
       const b = e.target.closest('[data-seg] button');
       if (!b) return;
       const key = b.closest('[data-seg]').dataset.seg;
-      settings[key] = key === 'restAdjust' ? Number(b.dataset.v) : b.dataset.v;
+      settings[key] = b.dataset.v;
       settingChanged(key);
     });
   })();
 
   /* ══════════════════════════════════════════════════════
      PIXEL ART — icônes, logo et avatar dessinés en grilles de
-     caractères, rendus en SVG net (shape-rendering: crispEdges).
-     Aucune image externe : tout tient dans ce fichier et marche
-     hors ligne. Une ligne = une rangée de pixels ; « . » = vide.
+     caractères. Aucune image externe : tout tient dans ce fichier
+     et marche hors ligne. Une ligne = une rangée de pixels ;
+     « . » = vide ; chaque lettre = une couleur de la palette.
+     Techniques retenues (voir MonAppTacking.md, Design) :
+     - rendu en SVG, un seul <path> par couleur (au lieu d'un
+       <rect> par pixel) : beaucoup moins d'éléments, pas de
+       jointures visibles, et un cache évite de redessiner ;
+     - petite palette en rampes, ombres décalées vers le violet
+       plutôt que noircies (hue shifting) ;
+     - contour sélectif automatique (outline) : foncé côté ombre
+       (bas, droite), teinte sombre de la couleur côté lumière ;
+     - recoloration de palette (palette swap) : un même dessin
+       donne la médaille de bronze, d'argent et d'or.
      ══════════════════════════════════════════════════════ */
   const PAL = {
-    k: '#15161a', w: '#ffffff', W: '#e6e8ef', s: '#c9ceda', S: '#8d93a6',
-    r: '#ff4d4d', R: '#c22f3a', o: '#ff9a1f', y: '#ffd23f', Y: '#f2a50c',
-    g: '#ffc531', G: '#d9931a', l: '#b9f23f', L: '#6fae12', d: '#3c8f1f',
-    v: '#6b5eff', V: '#4536d6', b: '#3fa9ff', B: '#1f6fd1', p: '#ff5fa2',
-    t: '#d9a066', T: '#9c6a3c', f: '#3d9a3a', n: '#7a4b2a',
+    k: '#1b1729', w: '#ffffff', W: '#e6e8ef', s: '#c9ceda', S: '#7f84a6',
+    r: '#ff4d5a', R: '#b8284a', o: '#ff9a1f', y: '#ffd23f', Y: '#f09a1a',
+    g: '#ffc531', G: '#c9741a', l: '#b9f23f', L: '#5fa31a', d: '#2f7a3a',
+    v: '#6b5eff', V: '#4030c9', b: '#3fa9ff', B: '#2a63c9', p: '#ff5fa2',
+    t: '#d9a066', T: '#9c5f45', f: '#3d9a3a', n: '#6e3f34', c: '#9aa0b4', C: '#5d6283',
   };
+  // Teinte sombre de chaque couleur, pour le contour côté lumière.
+  const RAMP = { w: 's', W: 'S', s: 'S', S: 'k', c: 'C', C: 'k', r: 'R', R: 'k', o: 'R', y: 'Y', Y: 'G',
+    g: 'G', G: 'n', l: 'L', L: 'd', d: 'k', v: 'V', V: 'k', b: 'B', B: 'V', p: 'R', t: 'T', T: 'n', f: 'd', n: 'k' };
 
-  // Moitiés gauches de 8 colonnes, complétées en miroir : icônes symétriques.
+  // Moitiés gauches complétées en miroir : icônes symétriques.
   const mirror = rows => rows.map(r => r + [...r].reverse().join(''));
   const pad = (rows, top, w = 16) => [...Array(top).fill('.'.repeat(w)), ...rows];
   // Superpose `top` sur `base` : chaque caractère autre que « . » remplace.
@@ -6867,22 +5936,56 @@
     });
     return out;
   }
+  // Grille procédurale : f(x, y) renvoie une lettre ou « . ».
+  function grid(w, h, f) {
+    return Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => f(x, y)).join(''));
+  }
+  // Contour sélectif : ajoute un pixel autour de la forme (la grille
+  // grandit d'un pixel de chaque côté). Côté ombre (le pixel plein est
+  // au-dessus ou à gauche) : contour sombre ; côté lumière : teinte
+  // sombre de la couleur voisine. Les dessins se font donc sans contour.
+  function selout(rows) {
+    const h = rows.length + 2, w = Math.max(...rows.map(r => r.length)) + 2;
+    const at = (x, y) => (rows[y - 1] || '')[x - 1] || '.';
+    return grid(w, h, (x, y) => {
+      const c = at(x, y);
+      if (c !== '.') return c;
+      const up = at(x, y - 1), left = at(x - 1, y), down = at(x, y + 1), right = at(x + 1, y);
+      if (up !== '.' || left !== '.') return 'k';
+      const n = down !== '.' ? down : right;
+      return n !== '.' ? (RAMP[n] || 'k') : '.';
+    });
+  }
 
+  const svgCache = new Map();
+  // Un <path> par couleur ; chaque suite horizontale de pixels est un
+  // sous-chemin « M x y h n v1 h-n z ».
   function pixelSvg(rows, pal = PAL, cls = 'pix', extra = '') {
+    const used = new Set(rows.join(''));
+    const key = cls + '\u0001' + extra + '\u0001' + rows.join('/') + '\u0001' + [...used].map(c => c + (pal[c] || '')).join('');
+    const hit = svgCache.get(key);
+    if (hit) return hit;
     const h = rows.length, w = Math.max(...rows.map(r => r.length));
-    let rects = '';
+    const paths = {};
     rows.forEach((row, y) => {
       for (let x = 0; x < row.length;) {
-        const c = row[x];
-        if (c === '.' || !pal[c]) { x++; continue; }
+        const ch = row[x];
+        const col = pal[ch];
+        if (ch === '.' || !col) { x++; continue; }
         let x2 = x + 1;
-        while (x2 < row.length && row[x2] === c) x2++;
-        rects += `<rect x="${x}" y="${y}" width="${x2 - x}" height="1" fill="${pal[c]}"/>`;
+        while (x2 < row.length && row[x2] === ch) x2++;
+        (paths[col] = paths[col] || []).push(`M${x} ${y}h${x2 - x}v1h-${x2 - x}z`);
         x = x2;
       }
     });
-    return `<svg class="${cls}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true" ${extra}>${rects}</svg>`;
+    const body = Object.entries(paths).map(([col, d]) => `<path fill="${col}" d="${d.join('')}"/>`).join('');
+    const svg = `<svg class="${cls}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" aria-hidden="true" ${extra}>${body}</svg>`;
+    if (svgCache.size > 600) svgCache.clear();
+    svgCache.set(key, svg);
+    return svg;
   }
+
+  const disc = (cx, cy, r) => (x, y) => Math.hypot(x - cx, y - cy) <= r;
 
   const PIX_ROWS = {
     flame: pad(mirror([
@@ -6929,7 +6032,7 @@
     ]),
     parallettes: pad(mirror([
       '.kkkkkkk', '.kllllll', '.kLLLLLL', '.kkkkkkk', '..kk..kk', '..kk..kk', '..kk..kk', 'kkkkkkkk',
-    ]).map(r => r), 5).map(r => r),
+    ]), 5),
     box: mirror([
       '.......l', '......ll', '.....lll', '....llll', '.......l', '.......l', '.......l', '..kkkkkk',
       '..kttttt', '..kttttt', '..kTTTTT', '..kttttt', '..kttttt', '..kkkkkk', '........', '........',
@@ -6943,10 +6046,6 @@
       '.....kvvyvk.....', '....kyvvyvk..v..', '...kvvyvvk......', '..kvyvvyk...p...', '.kvvyvvk........',
       '.kyvvvk.........', 'kkkkkk..........',
     ], 2),
-    sun: (() => {
-      const top = mirror(['.......o', '..o....o', '...o....', '.....kkk', '....kyyy', '...kyyyy', '...kyyww', 'oo.kyyyw']);
-      return [...top, ...top.slice().reverse()];
-    })(),
     lock: pad(mirror([
       '.....kkk', '....k...', '....k...', '....k...', '..kkkkkk', '..ksssss', '..ksssss', '..kssssk',
       '..kssssk', '..ksssss', '..ksssss', '..kkkkkk',
@@ -6959,34 +6058,89 @@
       '...kkkkk', '..klwlll', '.kllllll', 'kkkkkkkk', '.kLlllll', '..kLllll', '...kLlll', '....kLll',
       '.....kLl', '......kL', '.......k',
     ]), 3),
-    target: (() => {
-      const rows = [];
-      for (let y = 0; y < 16; y++) {
-        let row = '';
-        for (let x = 0; x < 16; x++) {
-          const d = Math.hypot(x - 7.5, y - 7.5);
-          row += d > 7.6 ? '.' : d > 6.8 ? 'k' : d > 5.2 ? 'r' : d > 3.7 ? 'w' : d > 2.2 ? 'r' : d > 1 ? 'w' : 'r';
-        }
-        rows.push(row);
-      }
-      return rows;
+    sun: (() => {
+      const top = mirror(['.......o', '..o....o', '...o....', '.....kkk', '....kyyy', '...kyyyy', '...kyyww', 'oo.kyyyw']);
+      return [...top, ...top.slice().reverse()];
     })(),
+    target: grid(16, 16, (x, y) => {
+      const d = Math.hypot(x - 7.5, y - 7.5);
+      return d > 7.6 ? '.' : d > 6.8 ? 'k' : d > 5.2 ? 'r' : d > 3.7 ? 'w' : d > 2.2 ? 'r' : d > 1 ? 'w' : 'r';
+    }),
+
+    /* ── Dessinés sans contour : selout() l'ajoute ── */
+    apple: selout(overlay(grid(14, 13, (x, y) => {
+      if (y < 3) return '.';
+      const inA = disc(4.6, 7.4, 4.6)(x, y) || disc(8.4, 7.4, 4.6)(x, y);
+      if (!inA || (y === 12 && (x === 6 || x === 7))) return '.';
+      return x + y > 16 ? 'R' : 'r';
+    }), ['......d.......', '......dll.....', '.......ll.....', '..w...........', '.ww...........'], 0)),
+    heart: selout(pad(['.rrr....rrr..', 'rrwrr..rrrrr.', 'rwrrrrrrrrrrr', 'rrrrrrrrrrrrr', 'rrrrrrrrrrrRr',
+      '.rrrrrrrrrRr.', '..rrrrrrrRr..', '...rrrrrRr...', '....rrrRr....', '.....rRr.....', '......r......'], 1, 13)),
+    drop: selout(overlay(mirror(['......', '.....b', '.....b', '....bb', '...bbb', '..bbbb', '.bbbbb',
+      '.bbbbb', 'bbbbbb', 'bbbbbb', 'bbbbbb', '.bbbbb', '..bbbb']).map(r => '.' + r + '.'),
+      ['', '', '', '', '', '', '...w', '..ww', '..w', '', '.........B', '........BB', '.......BB'])),
+    moon: selout(grid(14, 14, (x, y) => (disc(6.5, 6.5, 6.4)(x, y) && !disc(10, 4.6, 5.2)(x, y))
+      ? (Math.hypot(x - 6.5, y - 6.5) > 5.2 ? 'Y' : 'y') : '.')),
+    hourglass: selout([
+      'nnnnnnnnnnnn', '.wwwwwwwwww.', '.wyyyyyyyyw.', '..wyyyyyyw..', '...wyyyyw...', '....wyyw....',
+      '.....ww.....', '.....ww.....', '....wwyw....', '...wwwyyw...', '..wwwyyyyw..', '.wyyyyyyyyw.', 'nnnnnnnnnnnn',
+    ]),
+    stack: selout(['..vvvvvvvv..', '.vvwvvvvvvv.', '.VVVVVVVVVV.', '............', '..llllllll..', '.llwlllllll.',
+      '.LLLLLLLLLL.', '............', '..yyyyyyyy..', '.yywyyyyyyy.', '.YYYYYYYYYY.']),
+    compass: selout(grid(14, 14, (x, y) => {
+      const d = Math.hypot(x - 6.5, y - 6.5);
+      if (d > 6.6) return '.';
+      if (d > 5.3) return 'g';
+      const dx = x - 6.5, dy = y - 6.5;
+      if (Math.abs(dx) < 1.2 && dy < 0 && dy > -5) return 'r';
+      if (Math.abs(dx) < 1.2 && dy > 0 && dy < 5) return 's';
+      return 'w';
+    })),
+    sprout: selout(['.ll.......ll.', 'llll.....llll', 'lllLl...lLlll', '.llLLl.lLLll.', '...LLLdLLL...',
+      '......d......', '......d......', '......d......', '..nnnnnnnnn..', '..TTTTTTTTT..', '...ttttttt...']),
+    planche: selout(pad([
+      '...........tt.', '..........tttt', 'ttttvvvvlllltt', 'ttttvvvvllll..', '..........tt..', '..........tt..',
+      '.........ttt..', '..............', 'ssssssssssssss',
+    ], 2, 14)),
+    handstand: selout([
+      '......tt......', '......tt......', '......tt......', '......tt......', '.....vvvv.....', '.....vvvv.....',
+      '.....llll.....', '.....llll.....', '....tllllt....', '....t.tt.t....', '....t.tt.t....', '...tt....tt...',
+      'ssssssssssssss',
+    ]),
+    gear: selout(grid(14, 14, (x, y) => {
+      const dx = x - 6.5, dy = y - 6.5, d = Math.hypot(dx, dy);
+      const a = Math.atan2(dy, dx);
+      const tooth = Math.cos(a * 8) > 0.3;
+      if (d < 2.1) return '.';
+      if (d < 4.8) return d < 3 ? 'S' : 's';
+      if (d < 6.6 && tooth) return 'c';
+      return '.';
+    })),
+    chest: selout(['..GGGGGGGG..', '.GTTTTTTTTG.', 'GTTTTTTTTTTG', 'GGGGGgyGGGGG', 'GttttyytttTG',
+      'GttttggtttTG', 'GttttttttttG', 'GTTTTTTTTTTG', 'GGGGGGGGGGGG']),
+  };
+
+  // Recolorations : même dessin, autre palette.
+  const PIX_VARIANTS = {
+    medal_b: ['medal', { g: '#e0965a', G: '#9a4f2a', w: '#f7cfa6' }],
+    medal_s: ['medal', { g: '#dfe3ee', G: '#8f94b0' }],
+    trophy_b: ['trophy', { g: '#e0965a', G: '#9a4f2a', w: '#f7cfa6' }],
+    trophy_s: ['trophy', { g: '#dfe3ee', G: '#8f94b0' }],
+    flame_b: ['flame', { r: '#2a63c9', o: '#3fa9ff', y: '#d6f0ff' }],
+    cal_g: ['calendar', { r: '#5fa31a' }],
   };
 
   const PIX = {};
   for (const [k, rows] of Object.entries(PIX_ROWS)) PIX[k] = pixelSvg(rows);
+  for (const [k, [base, swap]] of Object.entries(PIX_VARIANTS)) PIX[k] = pixelSvg(PIX_ROWS[base], { ...PAL, ...swap });
 
   /* ── Logo en police pixel 5 × 7 ── */
   const GLYPHS = {
-    P: ['####.', '#...#', '#...#', '####.', '#....', '#....', '#....'],
-    L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+    K: ['#...#', '#..#.', '#.#..', '##...', '#.#..', '#..#.', '#...#'],
     A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
-    N: ['#...#', '##..#', '#.#.#', '#..##', '#...#', '#...#', '#...#'],
-    C: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'],
-    H: ['#...#', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
-    E: ['#####', '#....', '#....', '####.', '#....', '#....', '#####'],
-    O: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
-    S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+    L: ['#....', '#....', '#....', '#....', '#....', '#....', '#####'],
+    I: ['###', '.#.', '.#.', '.#.', '.#.', '.#.', '###'],
+    Z: ['#####', '....#', '...#.', '..#..', '.#...', '#....', '#####'],
     ' ': ['..', '..', '..', '..', '..', '..', '..'],
   };
 
@@ -6996,37 +6150,59 @@
     const glyphs = [...text].map(ch => GLYPHS[ch] || GLYPHS[' ']);
     const rows = Array.from({ length: 7 }, (_, y) => glyphs.map(g => g[y]).join('...'));
     const w = rows[0].length + 2, h = 8;
-    let rects = '';
-    // Ombre décalée d'un pixel, puis le texte.
-    [['var(--logo-shadow)', 1], ['var(--label)', 0]].forEach(([fill, o]) => {
+    const d = { shadow: '', label: '' };
+    [['shadow', 1], ['label', 0]].forEach(([k, o]) => {
       rows.forEach((row, y) => {
         for (let x = 0; x < row.length;) {
           if (row[x] !== '#') { x++; continue; }
           let x2 = x + 1;
           while (row[x2] === '#') x2++;
-          rects += `<rect x="${x + o}" y="${y + o}" width="${x2 - x + 1}" height="1" fill="${fill}"/>`;
+          d[k] += `M${x + o} ${y + o}h${x2 - x + 1}v1h-${x2 - x + 1}z`;
           x = x2;
         }
       });
     });
-    return `<svg class="wordmark" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${text}">${rects}</svg>`;
+    return `<svg class="wordmark" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges" role="img" aria-label="${text}"><path fill="var(--logo-shadow)" d="${d.shadow}"/><path fill="var(--label)" d="${d.label}"/></svg>`;
   }
 
   /* ══════════════════════════════════════════════════════
      AVATAR — un athlète en pixel art, personnalisable.
-     L'apparence est libre ; l'équipement se débloque avec la
-     progression réelle (niveau, série, records, paliers). C'est
-     purement esthétique : aucun objet ne donne d'XP.
+     Le corps se muscle avec le nombre de séances réelles (quatre
+     physiques) ; l'équipement se débloque avec la progression
+     (niveau, série, records, paliers). C'est purement esthétique :
+     aucun objet ne donne d'XP.
      Grille de 26 × 28 : le personnage occupe les colonnes 2-17,
-     le compagnon les colonnes 18-25.
+     le compagnon les colonnes 18-25. Les couches suivent le
+     principe des « paper dolls » : un même gabarit pour tous les
+     corps, les vêtements se posent par-dessus.
+     Lettres propres à l'avatar : h cheveux, s/S peau, t/T haut,
+     u/U manches (peau pour le débardeur et le torse nu), m relief
+     des muscles (visible torse nu), a mains,
+     p short, z chaussures.
      ══════════════════════════════════════════════════════ */
   const AV_W = 26, AV_H = 28;
-  const AV_BODY = [
+  const AV_HEAD = [
     '......kkkk......', '.....khhhhk.....', '....khhhhhhk....', '....khsssshk....', '....kssssssk....',
-    '....kskssksk....', '....kssssssk....', '.....kssssk.....', '......kSSk......', '...kkttttttkk...',
-    '..kttttttttttk..', '.ktkttttttttktk.', '.ksktttttttTksk.', '.ksktttttttTksk.', '.ksktttttttTksk.',
-    '.kskTTTTTTTTksk.', '.kSkppppppppkSk.', '..kkppppppppkk..', '....kpppkpppk...', '....ksssksssk...',
-    '....ksssksssk...', '....ksssksssk...', '....ksssksssk...', '...kwwwk.kwwwk..', '...kkkkk.kkkkk..',
+    '....kskssksk....', '....kssssssk....', '.....kssssk.....',
+  ];
+  const AV_LEGS = [
+    '....kpppkpppk...', '....ksssksssk...', '....ksssksssk...', '....ksssksssk...', '....kSssksSsk...',
+    '...kzzzk.kzzzk..', '...kkkkk.kkkkk..',
+  ];
+  // Cou et buste, du plus frêle au plus musclé (lignes 8 à 17).
+  const PHYSIQUES = [
+    { id: 0, name: 'Débutant', rows: [
+      '......kSSk......', '...kkttttttkk...', '..kuttttttttuk..', '.kukttttttttkuk.', '.ksktttttttTksk.',
+      '.ksktttttttTksk.', '.ksktttttttTksk.', '.kskTTTTTTTTksk.', '.kakppppppppkak.', '..kkppppppppkk..'] },
+    { id: 1, name: 'Athlétique', need: '20 séances', prog: s => [s.sessions, 20], rows: [
+      '......kSSk......', '..kkkttttttkkk..', '.kuuttttttttuuk.', 'kuukttttttttkuuk', 'ksskmmttttmmkssk',
+      'kssktttttttTkssk', '.ksktttmmtttksk.', '.kskTTTTTTTTksk.', '.kakppppppppkak.', '..kkppppppppkk..'] },
+    { id: 2, name: 'Musclé', need: '60 séances', prog: s => [s.sessions, 60], rows: [
+      '......kSSk......', '.kkkttttttttkkk.', 'kuuuttttttttuuuk', 'kuukttmttmttkuuk', 'ksSkmmttttmmksSk',
+      'kSskttmttmttkSsk', '.kskttmmmmttksk.', '.kskTTTTTTTTksk.', '.kakppppppppkak.', '..kkppppppppkk..'] },
+    { id: 3, name: 'Élite', need: '150 séances', prog: s => [s.sessions, 150], rows: [
+      '.....kSSSSk.....', '.kkuttttttttukk.', 'kuuuttttttttuuuk', 'kuukmttttttmkuuk', 'kSskmmmttmmmkSsk',
+      'ksSkttmttmttksSk', 'ksskttmmmmttkssk', '.kskTTTTTTTTksk.', '.kakppppppppkak.', '..kkppppppppkk..'] },
   ];
   const AV_X = 2, AV_Y = 3; // position du personnage dans la grille
 
@@ -7036,19 +6212,23 @@
     rase: { name: 'Rasé', rows: [[1, ['.....kSSSSk.....', '....kSSSSSSk....', '....kSssssSk....']]] },
     chignon: { name: 'Chignon', rows: [[-2, ['.......kk.......', '......khhk......']]] },
     meche: { name: 'Mèche', rows: [[2, ['....khhhhhhhk...', '....khhhhsshk...']]] },
+    crete: { name: 'Crête', rows: [[-2, ['.......hh.......', '......khhk......', '.....khhhhk.....', '....kSShhSSk....', '....kSSSSSSk....']]] },
+    boucles: { name: 'Boucles', rows: [[-1, ['....kkhkkhkk....', '...khhhhhhhhk...', '...khhhhhhhhk...', '...khhsssshhk...', '...hk......kh...']]] },
   };
 
   const SKIN = ['#f3cfae', '#e0a679', '#c68655', '#9a6440', '#6b4128'];
-  const HAIR = ['#2b1d14', '#5a3a22', '#a8662e', '#e3c36b', '#1b1b1f', '#c0c4cc', '#6b5eff'];
+  const HAIR = ['#2b1d14', '#5a3a22', '#a8662e', '#e3c36b', '#1b1b1f', '#c0c4cc', '#6b5eff', '#ff5fa2'];
 
-  // Assombrit une couleur hexadécimale (ombres de la peau et du tee-shirt).
-  function shade(hex, f = 0.78) {
+  // Ombre d'une couleur : assombrie ET décalée vers le violet, plutôt
+  // que simplement noircie (hue shifting).
+  function shade(hex, f = 0.74) {
     const n = parseInt(hex.slice(1), 16);
-    const c = [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * f));
-    return '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    const tint = [46, 30, 92];
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map((v, i) => Math.round(v * f + tint[i] * (1 - f) * 0.9));
+    return '#' + c.map(v => Math.min(255, v).toString(16).padStart(2, '0')).join('');
   }
 
-  // Équipement. `test` reçoit l'état du jeu ; `need` dit comment le débloquer.
+  // Équipement. `prog` reçoit l'état du jeu ; `need` dit comment le débloquer.
   const ITEMS = {
     head: [
       { id: 'none', name: 'Rien' },
@@ -7056,43 +6236,79 @@
         rows: [[3, ['....rrrrrrrr....', '............rr..']]] },
       { id: 'casquette', name: 'Casquette', need: 'Niveau 5', prog: s => [s.level.lvl, 5],
         rows: [[0, ['......kkkk......', '.....kvvvvk.....', '....kvvvvvvkkk..', '....kkkkkkkkkkk.']]] },
+      { id: 'lunettes', name: 'Lunettes de soleil', need: '15 séances avant 8 h', prog: s => [s.early, 15],
+        rows: [[5, ['...kkbkkkkbkk...']]] },
       { id: 'bandana', name: 'Bandana', need: '10 records battus', prog: s => [s.prCount, 10],
         rows: [[0, ['......kkkk......', '.....kllllk.....', '....kllLlllk....', '....kkkkkkkkll..', '............l...']]] },
+      { id: 'casque', name: 'Casque audio', need: '10 courses', prog: s => [s.runs, 10],
+        rows: [[-1, ['.....kkkkkk.....', '....kvvvvvvk....']], [3, ['...kk......kk...', '...kvk....kvk...', '...kvk....kvk...', '...kk......kk...']]] },
+      { id: 'bonnet', name: 'Bonnet', need: '8 semaines validées', prog: s => [s.weeksValid, 8],
+        rows: [[-2, ['.......ww.......', '......kkkk......', '.....krrrrk.....', '....krwrrwrk....', '....kkkkkkkk....']]] },
       { id: 'couronne', name: 'Couronne', need: 'Full planche validée', prog: () => [game.skills.pl8 ? 1 : 0, 1],
         rows: [[-3, ['....k..kk..k....', '....kk.kk.kk....', '....kgkggkgk....', '....kggggggk....', '....kgrggrgk....', '....kkkkkkkk....']]] },
+      { id: 'aureole', name: 'Auréole', need: 'Niveau 40', prog: s => [s.level.lvl, 40],
+        rows: [[-3, ['.....yyyyyy.....', '....y......y....', '.....yyyyyy.....']]] },
     ],
     top: [
       { id: 'gris', name: 'Tee-shirt gris', color: '#9aa0b4' },
       { id: 'blanc', name: 'Tee-shirt blanc', color: '#eef0f6' },
       { id: 'citron', name: 'Maillot citron', color: '#b9f23f', need: 'Une semaine validée', prog: s => [s.weeksValid, 1] },
+      { id: 'debardeur', name: 'Débardeur noir', color: '#2f323b', style: 'tank', need: '20 séances', prog: s => [s.sessions, 20] },
       { id: 'violet', name: 'Maillot violet', color: '#6b5eff', need: 'Niveau 10', prog: s => [s.level.lvl, 10] },
-      { id: 'rouge', name: 'Maillot rouge', color: '#ff4d4d', need: '50 séances', prog: s => [s.sessions, 50] },
+      { id: 'ciel', name: 'Maillot ciel', color: '#3fa9ff', need: '25 courses', prog: s => [s.runs, 25] },
+      { id: 'rouge', name: 'Maillot rouge', color: '#ff4d5a', need: '50 séances', prog: s => [s.sessions, 50] },
+      { id: 'torse', name: 'Torse nu', style: 'bare', need: '60 séances', prog: s => [s.sessions, 60] },
+      { id: 'kaliz', name: 'Maillot Kaliz', color: '#5546f2', need: 'Niveau 20', prog: s => [s.level.lvl, 20],
+        rows: [[11, ['.....llllll.....', '.....LLLLLL.....']]] },
       { id: 'or', name: 'Maillot or', color: '#ffc531', need: 'Niveau 30', prog: s => [s.level.lvl, 30] },
     ],
     vest: [
       { id: 'none', name: 'Rien' },
       { id: 'gilet', name: 'Gilet lesté 10 kg', need: '10 séances', prog: s => [s.sessions, 10],
         rows: [[10, ['....xx....xx....', '....xxxxxxxx....', '....xXxxxxXx....', '....xxxxxxxx....', '....xXxxxxXx....', '....xxxxxxxx....']]] },
+      { id: 'serviette', name: 'Serviette', need: '30 séances avant 8 h', prog: s => [s.early, 30],
+        rows: [[8, ['.....kwwwwk.....', '....kwWkkWwk....', '....kw....wk....']]] },
+      { id: 'magnesie', name: 'Magnésie', need: '25 records battus', prog: s => [s.prCount, 25], hands: '#f4f4f6' },
+      { id: 'medaille', name: 'Médaille', need: '8 semaines validées d\'affilée', prog: s => [s.bestWeekStreak, 8],
+        rows: [[9, ['......r..r......', '.......rr.......', '......kggk......', '......kgGk......', '.......kk.......']]] },
+      { id: 'anneaux', name: 'Anneaux sur l\'épaule', need: 'Premier palier muscle-up', prog: () => [game.skills.mu1 ? 1 : 0, 1],
+        rows: [[9, ['.............k..', '............nn..', '...........n..n.', '...........n..n.', '............nn..']]] },
+    ],
+    shoes: [
+      { id: 'blanc', name: 'Baskets blanches', color: '#ffffff' },
+      { id: 'citron', name: 'Baskets citron', color: '#b9f23f', need: '10 courses', prog: s => [s.runs, 10] },
+      { id: 'violet', name: 'Baskets violettes', color: '#6b5eff', need: '5 records battus', prog: s => [s.prCount, 5] },
+      { id: 'rouge', name: 'Baskets rouges', color: '#ff4d5a', need: 'Niveau 12', prog: s => [s.level.lvl, 12] },
+      { id: 'or', name: 'Baskets or', color: '#ffc531', need: 'Série de 60 jours', prog: s => [s.bestStreak, 60] },
     ],
     pet: [
       { id: 'none', name: 'Aucun' },
+      { id: 'pigeon', name: 'Pigeon du parc', need: '3 semaines validées', prog: s => [s.weeksValid, 3],
+        rows: [[20, ['...kk...', '..kcwk..', '..kccyk.', '.kccck..', 'kcCCcck.', 'kCCCCck.', '.kkkkk..', '..y.y...']]] },
       { id: 'chat', name: 'Chat', need: '4 semaines validées d\'affilée', prog: s => [s.bestWeekStreak, 4],
         rows: [[20, ['k...k...', 'kokok...', 'kooook..', 'kwokwk..', '.kookkk.', '.koooook', '.koooook', '.kkkkkk.']]] },
+      { id: 'perruche', name: 'Perruche', need: 'Niveau 15', prog: s => [s.level.lvl, 15],
+        rows: [[19, ['...kk...', '..kllk..', '..klkrk.', '..kllk..', '.kllLk..', '.kLLLk..', '..kLLk..', '...kLk..', '....k...']]] },
       { id: 'chien', name: 'Chien', need: 'Série de 30 jours', prog: s => [s.bestStreak, 30],
         rows: [[20, ['.kk.....', 'kGnk....', 'knknk...', 'knnnnk.k', '.kknnkkn', '..knnnnk', '..knknkk', '..kk.kk.']]] },
+      { id: 'tortue', name: 'Tortue', need: '100 séances', prog: s => [s.sessions, 100],
+        rows: [[22, ['..kkkk..', '.kdLLdkk', 'kdLddLkf', 'kkkkkkkk', '.kf..kf.', '.kk..kk.']]] },
     ],
   };
-  const SLOTS = [['head', 'Tête'], ['top', 'Haut'], ['vest', 'Gilet'], ['pet', 'Compagnon']];
+  const SLOTS = [['head', 'Tête'], ['top', 'Haut'], ['vest', 'Accessoire'], ['shoes', 'Pieds'], ['pet', 'Animal']];
 
   const SCENES = {
     parc: { name: 'Parc' },
     sportek: { name: 'Sportek', need: 'Niveau 3', prog: s => [s.level.lvl, 3] },
     plage: { name: 'Plage', need: 'Niveau 8', prog: s => [s.level.lvl, 8] },
+    ville: { name: 'Tel Aviv', need: 'Niveau 12', prog: s => [s.level.lvl, 12] },
     nuit: { name: 'Nuit', need: 'Série de 14 jours', prog: s => [s.bestStreak, 14] },
+    stade: { name: 'Stade', need: '25 courses', prog: s => [s.runs, 25] },
+    galaxie: { name: 'Galaxie', need: 'Niveau 30', prog: s => [s.level.lvl, 30] },
     violet: { name: 'Arcade' },
   };
 
-  const DEFAULT_AVATAR = { skin: 1, hair: 0, hairStyle: 'court', scene: 'parc', head: 'none', top: 'gris', vest: 'none', pet: 'none' };
+  const DEFAULT_AVATAR = { skin: 1, hair: 0, hairStyle: 'court', scene: 'parc', physique: 'auto', head: 'none', top: 'gris', vest: 'none', shoes: 'blanc', pet: 'none' };
 
   function itemUnlocked(item, s) {
     if (!item.prog) return true;
@@ -7100,6 +6316,14 @@
     return v >= g;
   }
 
+  // Physique le plus avancé atteint (choix « Automatique »).
+  function topPhysique(s) {
+    let best = 0;
+    PHYSIQUES.forEach(p => { if (itemUnlocked(p, s)) best = p.id; });
+    return best;
+  }
+
+  // `a.body` : numéro du physique déjà résolu (voir effectiveAvatar).
   function avatarRows(a) {
     let rows = Array.from({ length: AV_H }, () => '.'.repeat(AV_W));
     const place = (layer, y, x) => { rows = overlay(rows, layer, y, x); };
@@ -7107,10 +6331,11 @@
       const pet = ITEMS.pet.find(i => i.id === a.pet);
       if (pet) pet.rows.forEach(([y, r]) => place(r, y, 18));
     }
-    place(AV_BODY, AV_Y, AV_X);
+    const body = PHYSIQUES[a.body] || PHYSIQUES[0];
+    place([...AV_HEAD, ...body.rows, ...AV_LEGS], AV_Y, AV_X);
     const style = HAIRSTYLES[a.hairStyle] || HAIRSTYLES.court;
     style.rows.forEach(([y, r]) => place(r, AV_Y + y, AV_X));
-    for (const slot of ['vest', 'head']) {
+    for (const slot of ['top', 'vest', 'head']) {
       const it = ITEMS[slot].find(i => i.id === a[slot]);
       if (it && it.rows) it.rows.forEach(([y, r]) => place(r, AV_Y + y, AV_X));
     }
@@ -7119,9 +6344,21 @@
 
   function avatarPalette(a) {
     const top = ITEMS.top.find(i => i.id === a.top) || ITEMS.top[0];
+    const shoe = ITEMS.shoes.find(i => i.id === a.shoes) || ITEMS.shoes[0];
+    const acc = ITEMS.vest.find(i => i.id === a.vest);
     const skin = SKIN[a.skin] || SKIN[1];
+    const skinS = shade(skin);
     const hair = HAIR[a.hair] || HAIR[0];
-    return { ...PAL, s: skin, S: shade(skin), h: hair, t: top.color, T: shade(top.color), p: '#2a2b33', o: '#ff9a3d', n: '#a8723f', x: '#2f323b', X: '#4a4e5b' };
+    const bare = top.style === 'bare';
+    const shirt = bare ? skin : top.color;
+    const sleeve = bare || top.style === 'tank' ? skin : top.color;
+    return {
+      ...PAL, s: skin, S: skinS, h: hair, t: shirt, T: shade(shirt), u: sleeve, U: shade(sleeve),
+      // m : relief des muscles, visible seulement torse nu.
+      m: bare ? skinS : shirt,
+      a: acc && acc.hands ? acc.hands : skinS, z: shoe.color,
+      p: '#2a2b33', o: '#ff9a3d', n: '#a8723f', x: '#2f323b', X: '#4a4e5b',
+    };
   }
 
   // `crop` : [x, y, w, h] pour n'afficher qu'une zone (vignettes d'objets).
@@ -7131,13 +6368,17 @@
     return svg.replace(/viewBox="[^"]*"/, `viewBox="${crop.join(' ')}"`);
   }
 
-  // Décors en basse résolution (64 × 40), dessinés par programme.
+  // Décors en basse résolution (64 × 40), dessinés par programme ;
+  // un <path> par couleur, et chaque décor n'est calculé qu'une fois.
+  const sceneCache = {};
   function sceneSvg(id) {
+    if (sceneCache[id]) return sceneCache[id];
     const W = 64, H = 40;
-    let r = '';
-    const rect = (x, y, w, h, c) => { r += `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`; };
+    const paths = {};
+    const rect = (x, y, w, h, c) => { (paths[c] = paths[c] || []).push(`M${x} ${y}h${w}v${h}h-${w}z`); };
     const bands = (cols, y0, h) => cols.forEach((c, i) => rect(0, y0 + i * h, W, h, c));
     const cloud = (x, y) => { rect(x + 2, y, 6, 1, '#fff'); rect(x, y + 1, 11, 2, '#fff'); rect(x + 1, y + 3, 8, 1, '#e8f1ff'); };
+    const stars = (list, c = '#fff') => list.forEach(([x, y]) => rect(x, y, 1, 1, c));
     if (id === 'violet') {
       rect(0, 0, W, H, '#5546f2');
       [[6, 5], [52, 8], [14, 28], [57, 30], [33, 4], [44, 20], [4, 18], [24, 14]].forEach(([x, y], i) => {
@@ -7145,9 +6386,39 @@
         rect(x, y, 2, 1, c); rect(x, y + 1, 1, 1, c);
       });
       rect(0, 34, W, 6, '#4536d6');
+    } else if (id === 'galaxie') {
+      bands(['#07061a', '#0d0b2b', '#15103d', '#1d1650'], 0, 10);
+      rect(0, 14, W, 3, '#2a1d63'); rect(8, 13, 30, 1, '#2a1d63'); rect(26, 17, 30, 1, '#2a1d63');
+      stars([[3, 3], [11, 8], [20, 2], [29, 11], [37, 5], [50, 3], [58, 9], [6, 22], [15, 30], [44, 26], [61, 19], [33, 33], [54, 35]]);
+      stars([[24, 6], [47, 14], [9, 15]], '#ffd23f');
+      // Planète à anneau
+      for (let y = 0; y < 11; y++) for (let x = 0; x < 11; x++) if (Math.hypot(x - 5, y - 5) <= 5.2) rect(44 + x, 4 + y, 1, 1, x + y > 11 ? '#c0398a' : '#ff5fa2');
+      rect(39, 10, 21, 1, '#ffd23f'); rect(41, 11, 3, 1, '#ffd23f'); rect(55, 9, 3, 1, '#ffd23f');
+      rect(0, 34, W, 6, '#120d33'); rect(0, 34, W, 1, '#2a1d63');
+    } else if (id === 'ville') {
+      bands(['#2a1d63', '#5a2f86', '#b04c8f', '#ff8a6b', '#ffc08a'], 0, 4);
+      rect(0, 20, W, 20, '#ffc08a');
+      // Gratte-ciel : rond, triangle, carré, et d'autres tours
+      const towers = [[2, 18, 6], [9, 22, 5], [15, 9, 6], [22, 12, 6], [29, 6, 7], [37, 16, 5], [43, 14, 6], [50, 20, 5], [56, 17, 7]];
+      towers.forEach(([x, y, w]) => {
+        rect(x, y, w, 32 - y, '#2b2350');
+        for (let yy = y + 2; yy < 31; yy += 3) for (let xx = x + 1; xx < x + w - 1; xx += 2) rect(xx, yy, 1, 1, (xx + yy) % 3 ? '#ffd23f' : '#5a4f8f');
+      });
+      rect(29, 4, 7, 2, '#2b2350'); rect(31, 2, 3, 2, '#2b2350'); rect(32, 0, 1, 2, '#ff4d5a');
+      rect(22, 10, 6, 2, '#2b2350'); rect(24, 8, 2, 2, '#2b2350');
+      rect(0, 32, W, 3, '#3a3070'); rect(0, 35, W, 5, '#f2d49b'); rect(0, 35, W, 1, '#ffe7b8');
+    } else if (id === 'stade') {
+      bands(['#7cc4ff', '#8fd0ff', '#a3dbff'], 0, 4);
+      rect(0, 12, W, 8, '#4a4e5b'); rect(0, 12, W, 1, '#2f323b');
+      for (let x = 1; x < W; x += 3) { rect(x, 14, 1, 1, '#ff5fa2'); rect(x + 1, 16, 1, 1, '#ffd23f'); rect(x, 18, 1, 1, '#3fa9ff'); }
+      rect(0, 20, W, 4, '#5cc04f');
+      rect(0, 24, W, 16, '#d9573a');
+      [26, 30, 34, 38].forEach(y => rect(0, y, W, 1, '#f6efe6'));
+      rect(10, 24, 1, 16, '#f6efe6');
+      rect(52, 5, 1, 7, '#2f323b'); rect(49, 3, 7, 2, '#fff4b8');
     } else if (id === 'nuit') {
       bands(['#0b0d24', '#11143a', '#181c4f', '#212766'], 0, 7);
-      [[5, 3], [17, 8], [29, 2], [40, 6], [55, 4], [60, 12], [10, 14], [47, 15]].forEach(([x, y]) => rect(x, y, 1, 1, '#fff'));
+      stars([[5, 3], [17, 8], [29, 2], [40, 6], [55, 4], [60, 12], [10, 14], [47, 15]]);
       rect(48, 4, 5, 5, '#fff3c4'); rect(50, 4, 3, 3, '#11143a');
       [[0, 22, 8], [8, 18, 6], [14, 24, 7], [21, 15, 5], [26, 21, 9], [35, 17, 6], [41, 23, 8], [49, 19, 7], [56, 22, 8]]
         .forEach(([x, y, w]) => { rect(x, y, w, 40 - y, '#090a17'); for (let yy = y + 2; yy < 34; yy += 3) rect(x + 2, yy, 1, 1, '#ffd23f'); });
@@ -7163,7 +6434,6 @@
       bands(['#7cc4ff', '#8fd0ff', '#a3dbff', '#b7e5ff'], 0, 6);
       cloud(6, 4); cloud(40, 8);
       rect(52, 3, 5, 5, '#fff4b8');
-      // Arbres au loin
       [[0, 20], [7, 18], [13, 21], [44, 19], [51, 17], [58, 20]].forEach(([x, y]) => { rect(x, y, 8, 26 - y, '#3d9a3a'); rect(x + 1, y - 1, 6, 1, '#3d9a3a'); });
       rect(0, 24, W, 3, '#4fae45');
       if (id === 'sportek') {
@@ -7174,9 +6444,11 @@
       }
       bands(['#5cc04f', '#52b545', '#48a83c'], 27, 4);
       rect(0, 39, W, 1, '#3f9a35');
-      [[5, 30], [22, 33], [47, 31], [58, 35], [36, 36]].forEach(([x, y]) => rect(x, y, 1, 1, '#7ed96f'));
+      stars([[5, 30], [22, 33], [47, 31], [58, 35], [36, 36]], '#7ed96f');
     }
-    return `<svg class="scene" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;
+    const body = Object.entries(paths).map(([c, d]) => `<path fill="${c}" d="${d.join('')}"/>`).join('');
+    sceneCache[id] = `<svg class="scene" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges" aria-hidden="true">${body}</svg>`;
+    return sceneCache[id];
   }
 
   /* ══════════════════════════════════════════════════════
@@ -7186,8 +6458,8 @@
      rien n'est stocké en double, une restauration redonne le même
      niveau, et l'historique d'avant la mise à jour compte déjà.
      Principes (sources dans RECHERCHES.md, section Gamification) :
-     - l'XP paie ce qui est réellement fait (séries validées,
-       records battus), pas un tapotement ;
+     - l'XP paie ce qui est fait (exercices cochés, records battus) ;
+       les records demandent un score noté, pas un simple tap ;
      - une seule séance par jour rapporte : s'entraîner deux fois
        le même jour ne donne rien de plus ;
      - le Shabbat ne rapporte rien et ne casse jamais la série ;
@@ -7324,7 +6596,7 @@
   const QUESTS = {
     six:   { icon: 'calendar', title: 'Semaine pleine', desc: 'Les 6 séances, Shabbat au repos', goal: 6, xp: 150, val: c => c.days },
     pr:    { icon: 'trophy', title: 'Chasseur de records', desc: 'Bats 2 records personnels', goal: 2, xp: 100, val: c => c.prs },
-    full:  { icon: 'star', title: 'Sans impasse', desc: 'Une séance validée à 100 %', goal: 1, xp: 75, val: c => c.full },
+    full:  { icon: 'star', title: 'Sans impasse', desc: 'Une séance faite sans rien décocher', goal: 1, xp: 75, val: c => c.full },
     micro: { icon: 'target', title: 'Équilibre du soir', desc: '3 micro-doses du soir cochées', goal: 3, xp: 75, val: c => c.micro },
     mob:   { icon: 'layers', title: 'Articulations prêtes', desc: '4 blocs de mobilité validés', goal: 4, xp: 75, val: c => c.mob },
     run3:  { icon: 'run', title: 'Troisième sortie', desc: 'La course facile optionnelle du dimanche', goal: 1, xp: 75, val: c => c.optRun },
@@ -7342,26 +6614,28 @@
   /* ── Succès : des repères, sans XP ── */
   const BADGES = [
     { id: 'first', icon: 'bolt', name: 'Premier pas', desc: 'Première séance', test: s => [s.sessions, 1] },
-    { id: 's10', icon: 'medal', name: 'Régulier', desc: '10 séances', test: s => [s.sessions, 10] },
-    { id: 's50', icon: 'medal', name: 'Habitué', desc: '50 séances', test: s => [s.sessions, 50] },
+    { id: 's10', icon: 'medal_b', name: 'Régulier', desc: '10 séances', test: s => [s.sessions, 10] },
+    { id: 's50', icon: 'medal_s', name: 'Habitué', desc: '50 séances', test: s => [s.sessions, 50] },
     { id: 's100', icon: 'medal', name: 'Centurion', desc: '100 séances', test: s => [s.sessions, 100] },
     { id: 's250', icon: 'crown', name: 'Inarrêtable', desc: '250 séances', test: s => [s.sessions, 250] },
-    { id: 'sets1k', icon: 'layers', name: 'Mille séries', desc: '1 000 séries validées', test: s => [s.sets, 1000] },
-    { id: 'tour', icon: 'star', name: 'Tour complet', desc: 'Les 6 séances faites au moins une fois', test: s => [s.keys, 6] },
+    { id: 'sets1k', icon: 'stack', name: 'Mille séries', desc: '1 000 séries faites', test: s => [s.sets, 1000] },
+    { id: 'tour', icon: 'compass', name: 'Tour complet', desc: 'Les 6 séances faites au moins une fois', test: s => [s.keys, 6] },
     { id: 'week1', icon: 'calendar', name: 'Semaine validée', desc: '5 séances sur 6 en une semaine', test: s => [s.weeksValid, 1] },
-    { id: 'weeks4', icon: 'calendar', name: 'Un mois solide', desc: '4 semaines validées d\'affilée', test: s => [s.bestWeekStreak, 4] },
+    { id: 'weeks4', icon: 'cal_g', name: 'Un mois solide', desc: '4 semaines validées d\'affilée', test: s => [s.bestWeekStreak, 4] },
     { id: 'weeks12', icon: 'shield', name: 'Trimestre de fer', desc: '12 semaines validées d\'affilée', test: s => [s.bestWeekStreak, 12] },
     { id: 'streak7', icon: 'flame', name: 'Sur la lancée', desc: 'Série de 7 jours', test: s => [s.bestStreak, 7] },
-    { id: 'streak30', icon: 'flame', name: 'Flamme éternelle', desc: 'Série de 30 jours', test: s => [s.bestStreak, 30] },
-    { id: 'pr1', icon: 'trophy', name: 'Premier record', desc: 'Un record personnel battu', test: s => [s.prCount, 1] },
-    { id: 'pr10', icon: 'trophy', name: 'Collectionneur', desc: '10 records battus', test: s => [s.prCount, 10] },
+    { id: 'streak30', icon: 'flame_b', name: 'Flamme éternelle', desc: 'Série de 30 jours', test: s => [s.bestStreak, 30] },
+    { id: 'pr1', icon: 'trophy_b', name: 'Premier record', desc: 'Un record personnel battu', test: s => [s.prCount, 1] },
+    { id: 'pr10', icon: 'trophy_s', name: 'Collectionneur', desc: '10 records battus', test: s => [s.prCount, 10] },
     { id: 'pr50', icon: 'trophy', name: 'Briseur de plafonds', desc: '50 records battus', test: s => [s.prCount, 50] },
     { id: 'early10', icon: 'sun', name: 'Lève-tôt', desc: '10 séances commencées avant 8 h', test: s => [s.early, 10] },
     { id: 'run10', icon: 'run', name: 'Coureur', desc: '10 courses', test: s => [s.runs, 10] },
-    { id: 'skill1', icon: 'target', name: 'Premier palier', desc: 'Un palier de l\'arbre validé', test: s => [s.skills, 1] },
-    { id: 'skill10', icon: 'target', name: 'Arbre en fleur', desc: '10 paliers validés', test: s => [s.skills, 10] },
+    { id: 'skill1', icon: 'sprout', name: 'Premier palier', desc: 'Un palier de l\'arbre validé', test: s => [s.skills, 1] },
+    { id: 'skill10', icon: 'tree', name: 'Arbre en fleur', desc: '10 paliers validés', test: s => [s.skills, 10] },
     { id: 'lvl10', icon: 'star', name: 'Athlète', desc: 'Niveau 10', test: s => [s.level.lvl, 10] },
-    { id: 'planche', icon: 'crown', name: 'Full planche', desc: 'L\'objectif n°1, atteint', test: s => [game.skills.pl8 ? 1 : 0, 1] },
+    { id: 'hs', icon: 'handstand', name: 'Tête en bas', desc: 'Freestanding handstand 10 s validé', test: () => [game.skills.hs2 ? 1 : 0, 1] },
+    { id: 'phys', icon: 'chest', name: 'Transformation', desc: 'Physique Élite (150 séances)', test: s => [s.sessions, 150] },
+    { id: 'planche', icon: 'planche', name: 'Full planche', desc: 'L\'objectif n°1, atteint', test: s => [game.skills.pl8 ? 1 : 0, 1] },
   ];
 
   function badgesEarned(s) {
@@ -7420,7 +6694,7 @@
       const parts = [];
       if (!sat) {
         parts.push(['Séance terminée', XP.session]);
-        if (done) parts.push([`${done} série${done > 1 ? 's' : ''} validée${done > 1 ? 's' : ''}`, XP.set * Math.min(done, total || done)]);
+        if (done) parts.push([`${done} série${done > 1 ? 's' : ''} faite${done > 1 ? 's' : ''}`, XP.set * Math.min(done, total || done)]);
         if (total && done / total >= 0.9) parts.push(['Séance complète', XP.full]);
         if (prs.length) parts.push([`${prs.length} record${prs.length > 1 ? 's' : ''} battu${prs.length > 1 ? 's' : ''}`, XP.pr * prs.length]);
         if (optional) parts.push([`${optional} bloc${optional > 1 ? 's' : ''} optionnel${optional > 1 ? 's' : ''}`, XP.bonus * optional]);
@@ -7599,7 +6873,7 @@
      ACCUEIL ARCADE — carte « Ta semaine », tuiles, illustrations
      ══════════════════════════════════════════════════════ */
   // Icônes pixel pour les noms d'icônes du jeu (quêtes, succès).
-  const PIX_ALIAS = { run: 'shoe', layers: 'box', check: 'star' };
+  const PIX_ALIAS = { run: 'shoe', layers: 'stack', check: 'star' };
   function pix(name) { return PIX[name] || PIX[PIX_ALIAS[name]] || PIX.star; }
   // Illustration de la carte du jour, par séance.
   const SESSION_ART = { a: 'parallettes', cardio: 'shoe', b: 'rings', c: 'bolt', cardio2: 'shoe', d: 'box' };
@@ -7685,8 +6959,8 @@
   /* ══════════════════════════════════════════════════════
      AVATAR — carte, emplacements, vestiaire
      ══════════════════════════════════════════════════════ */
-  const SLOT_CROP = { head: [3, 0, 14, 14], top: [2, 10, 16, 16], vest: [2, 10, 16, 16], pet: [17, 19, 9, 9] };
-  const HAIR_NAMES = ['Brun', 'Châtain', 'Roux', 'Blond', 'Noir', 'Gris', 'Violet'];
+  const SLOT_CROP = { head: [3, 0, 14, 14], top: [2, 10, 16, 16], vest: [2, 10, 16, 16], shoes: [3, 18, 14, 11], pet: [17, 19, 9, 9] };
+  const HAIR_NAMES = ['Brun', 'Châtain', 'Roux', 'Blond', 'Noir', 'Gris', 'Violet', 'Rose'];
   const PIX_PLUS = '<svg class="pix" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="2" width="2" height="6" fill="currentColor"/><rect x="2" y="4" width="6" height="2" fill="currentColor"/></svg>';
 
   // Un objet choisi puis reverrouillé (restauration, réinitialisation)
@@ -7699,12 +6973,25 @@
     }
     if (!SCENES[out.scene] || !itemUnlocked(SCENES[out.scene], s)) out.scene = DEFAULT_AVATAR.scene;
     if (!HAIRSTYLES[out.hairStyle]) out.hairStyle = DEFAULT_AVATAR.hairStyle;
+    // Physique : « auto » suit les séances ; un physique choisi doit être atteint.
+    const top = topPhysique(s);
+    const want = out.physique === 'auto' ? top : Number(out.physique);
+    if (out.physique !== 'auto' && !(want >= 0 && want <= top)) out.physique = 'auto';
+    out.body = out.physique === 'auto' ? top : want;
     return out;
+  }
+
+  // Tout ce qui est débloqué (objets, décors, physiques) : récompense.
+  function unlockedNames(s) {
+    const names = [];
+    for (const [slot] of SLOTS) ITEMS[slot].forEach(i => { if (i.prog && itemUnlocked(i, s)) names.push(i.name); });
+    Object.values(SCENES).forEach(sc => { if (sc.prog && itemUnlocked(sc, s)) names.push(`Décor ${sc.name}`); });
+    return names;
   }
 
   function slotThumb(slot, a) {
     if (a[slot] === 'none') return `<span style="color:var(--label-3);width:40%;display:block">${PIX_PLUS}</span>`;
-    const look = slot === 'top' ? { ...a, vest: 'none' } : a;
+    const look = slot === 'top' ? { ...a, vest: 'none' } : slot === 'shoes' ? { ...a, pet: 'none' } : a;
     return avatarSvg(look, SLOT_CROP[slot], 'pix');
   }
 
@@ -7743,6 +7030,7 @@
         }).join('')}</div>
         <div class="av-info">
           <div class="av-name">${escHtml(name)}<span class="rank-chip">${L.rank}</span></div>
+          ${physiqueLine(s)}
           <div class="lime-bar"><i style="width:${(L.frac * 100).toFixed(1)}%"></i></div>
           <div class="av-xp"><span><b>${fmtXp(L.into)}</b> / ${fmtXp(L.need)} XP</span><span>Niveau ${L.lvl + 1}${next ? ` · ${next[1]} au niv. ${next[0]}` : ''}</span></div>
           <div class="av-tiles">
@@ -7752,6 +7040,16 @@
           </div>
         </div>
       </div>`;
+  }
+
+  // Le corps se muscle avec les séances réelles : physique atteint et suivant.
+  function physiqueLine(s) {
+    const cur = PHYSIQUES[topPhysique(s)];
+    const nxt = PHYSIQUES[cur.id + 1];
+    if (!nxt) return `<div class="av-phys">${PIX.handstand}<span>Physique <b>${cur.name}</b> · le plus haut</span></div>`;
+    const [v, g] = nxt.prog(s);
+    return `<div class="av-phys">${PIX.handstand}<span>Physique <b>${cur.name}</b> · ${nxt.name} à ${g} séances</span>
+        <span class="av-phys-bar"><i style="width:${Math.min(100, v / g * 100).toFixed(0)}%"></i></span><small>${Math.min(v, g)}/${g}</small></div>`;
   }
 
   // Compte à rebours jusqu'aux nouvelles quêtes (dimanche, 0 h).
@@ -7811,8 +7109,8 @@
 
   /* ── Vestiaire ── */
   const WD_SUBS = {
-    app: [['skin', 'Peau'], ['hair', 'Cheveux'], ['hairStyle', 'Coiffure'], ['scene', 'Décor']],
-    inv: [['head', 'Tête'], ['top', 'Haut'], ['vest', 'Gilet'], ['pet', 'Compagnon']],
+    app: [['physique', 'Physique'], ['skin', 'Peau'], ['hair', 'Cheveux'], ['hairStyle', 'Coiffure'], ['scene', 'Décor']],
+    inv: [['head', 'Tête'], ['top', 'Haut'], ['vest', 'Accessoire'], ['shoes', 'Pieds'], ['pet', 'Animal']],
   };
   let wdDraft = null, wdTab = 'app', wdSubKey = 'skin', wdInfo = null;
 
@@ -7862,6 +7160,11 @@
 
   function wardrobeOptions(sub) {
     const swatch = c => `<span class="wd-swatch" style="background:${c}"></span>`;
+    if (sub === 'physique') {
+      const torso = id => avatarSvg({ ...wdDraft, body: id, top: 'torse', vest: 'none', pet: 'none' }, [2, 7, 16, 16], 'pix');
+      return [{ val: 'auto', name: 'Automatique', thumb: torso(topPhysique(gameState())) },
+        ...PHYSIQUES.map(ph => ({ val: ph.id, name: ph.name, item: ph, thumb: torso(ph.id) }))];
+    }
     if (sub === 'skin') return SKIN.map((c, i) => ({ val: i, name: `Teinte ${i + 1}`, thumb: swatch(c) }));
     if (sub === 'hair') return HAIR.map((c, i) => ({ val: i, name: HAIR_NAMES[i], thumb: swatch(c) }));
     if (sub === 'hairStyle') {
@@ -7883,10 +7186,12 @@
     if (o.item && o.item.need) {
       const [v, g] = o.item.prog(s);
       wdInfo = { name: o.name, locked, text: locked ? `À débloquer : ${o.item.need} (${fmtNum(Math.min(v, g))} / ${fmtNum(g)})` : `Débloqué : ${o.item.need}` };
+    } else if (o.val === 'auto') {
+      wdInfo = { name: o.name, locked: false, text: 'Ton athlète prend du muscle au fil des séances' };
     } else {
       wdInfo = { name: o.name, locked: false, text: 'Disponible dès le départ' };
     }
-    if (!locked) wdDraft[wdSubKey] = o.val;
+    if (!locked) wdDraft = effectiveAvatar({ ...wdDraft, [wdSubKey]: o.val }, s);
     renderWardrobe();
   }
 
@@ -8134,6 +7439,10 @@
       if (x.done && !(was && was.done)) lines.push([`Quête : ${QUESTS[x.id].title}`, QUESTS[x.id].xp]);
     });
     const newBadges = after.badges.filter(id => !before.badges.includes(id)).map(id => BADGES.find(b => b.id === id));
+    // Vestiaire : nouveaux objets et physique qui progresse (sans XP).
+    const hadItems = unlockedNames(before);
+    const newItems = unlockedNames(after).filter(n => !hadItems.includes(n));
+    const physUp = topPhysique(after) > topPhysique(before) ? PHYSIQUES[topPhysique(after)] : null;
     const L = after.level;
     const startFrac = up ? 0 : before.level.frac;
 
@@ -8158,7 +7467,12 @@
           <div><b>${p.name}</b><span>${fmtNum(p.value)} ${unitFor(p.type)} · avant ${fmtNum(p.prev)}</span></div></div>`).join('')}` : ''}
       ${newBadges.length ? `<div class="rw-section caps">Succès débloqués</div>${newBadges.map((b, i) => `
         <div class="rw-chip" style="animation-delay:${0.4 + i * 0.08}s"><span class="badge-ico">${pix(b.icon)}</span>
-          <div><b>${b.name}</b><span>${b.desc}</span></div></div>`).join('')}` : ''}`;
+          <div><b>${b.name}</b><span>${b.desc}</span></div></div>`).join('')}` : ''}
+      ${physUp || newItems.length ? `<div class="rw-section caps">Vestiaire</div>
+        ${physUp ? `<div class="rw-chip" style="animation-delay:.5s"><span class="badge-ico">${PIX.handstand}</span>
+          <div><b>Physique ${physUp.name}</b><span>Ton athlète prend du muscle</span></div></div>` : ''}
+        ${newItems.map((n, i) => `<div class="rw-chip" style="animation-delay:${0.55 + i * 0.08}s"><span class="badge-ico">${PIX.chest}</span>
+          <div><b>${n}</b><span>Nouveau dans le vestiaire</span></div></div>`).join('')}` : ''}`;
 
     const el = document.getElementById('reward');
     el.classList.add('open');
@@ -8169,7 +7483,7 @@
     // Confettis si niveau, record ou succès ; vibration courte.
     const burst = document.getElementById('rewardBurst');
     burst.innerHTML = '';
-    if (up || prs.length || newBadges.length || skill) {
+    if (up || prs.length || newBadges.length || skill || physUp || newItems.length) {
       const colors = ['#ffffff', '#ffd23f', '#6b5eff', '#ff5fa2', getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#b9f23f'];
       burst.innerHTML = Array.from({ length: 34 }, (_, i) => {
         const a = (i / 34) * Math.PI * 2 + Math.random() * 0.3;
@@ -8235,15 +7549,15 @@
   const BACKUP_KEYS = { store: STORE_KEY, sync: SYNC_KEY, settings: SETTINGS_KEY, nutri: NUTRI_KEY, food: FOOD_KEY, fast: FAST_KEY, weigh: WEIGH_KEY, game: GAME_KEY };
 
   async function exportBackup() {
-    const data = { app: 'PLANCHE OS', version: 1, date: new Date().toISOString() };
+    const data = { app: 'Kaliz', version: 1, date: new Date().toISOString() };
     Object.entries(BACKUP_KEYS).forEach(([k, key]) => {
       try { data[k] = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { data[k] = null; }
     });
-    const name = `planche-os-${dayKey(new Date())}.json`;
+    const name = `kaliz-${dayKey(new Date())}.json`;
     const file = new File([JSON.stringify(data)], name, { type: 'application/json' });
     // iPhone : feuille de partage → « Enregistrer dans Fichiers ». Ailleurs : téléchargement.
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], title: 'Sauvegarde PLANCHE OS' }); } catch (e) { /* partage annulé */ }
+      try { await navigator.share({ files: [file], title: 'Sauvegarde Kaliz' }); } catch (e) { /* partage annulé */ }
       return;
     }
     const a = document.createElement('a');
@@ -8257,7 +7571,8 @@
     if (!file) return;
     let data;
     try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
-    if (!data || data.app !== 'PLANCHE OS') { toast('Ce fichier n\'est pas une sauvegarde PLANCHE OS'); return; }
+    // Les sauvegardes faites avant le changement de nom portent « PLANCHE OS ».
+    if (!data || !['Kaliz', 'PLANCHE OS'].includes(data.app)) { toast('Ce fichier n\'est pas une sauvegarde Kaliz'); return; }
     const d = new Date(data.date);
     if (!confirm(`Restaurer la sauvegarde du ${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()} ? Les données actuelles seront remplacées.`)) return;
     Object.entries(BACKUP_KEYS).forEach(([k, key]) => {
@@ -8277,7 +7592,7 @@
           <div><b>${h.title}</b>${d.getDate()} ${MONTH_SHORT[d.getMonth()].toLowerCase()} · ${h.setsDone}/${h.totalSets} séries · ${h.durationMin} min</div>
           <button class="hist-del" onclick="deleteEntry(${h.id})" aria-label="Supprimer cette séance">${ICONS.trash}</button>
         </div>`;
-    }).join('') : '<p>Lance une séance depuis l\'onglet Séances, elle apparaîtra ici.</p>';
+    }).join('') : '<p>Touche « Séance terminée » dans l\'onglet Séances, elle apparaîtra ici.</p>';
   }
 
   function deleteEntry(id) {
@@ -8332,6 +7647,7 @@
   loadSync();
   loadGame();
   applyGameVisibility();
+  document.querySelectorAll('[data-pix]').forEach(el => { el.innerHTML = PIX[el.dataset.pix] || ''; });
   renderSync();
   renderSettings();
   renderDashboard();

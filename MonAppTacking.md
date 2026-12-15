@@ -1,4 +1,4 @@
-# PLANCHE OS — Programme Calisthenics
+# Kaliz — Programme Calisthenics
 
 ## Profil
 - 1m70, ~65 kg, 23 ans
@@ -385,16 +385,33 @@ Une fois installée elle fonctionne **hors ligne** (utile au parc, sans réseau)
 le programme et l'interface sont mis en cache, et toutes les données
 d'entraînement sont stockées localement sur le téléphone.
 
-### Dérouler une séance
-- Onglet **Séances** → `▶ DÉMARRER` sur la séance du jour
-- Le player guide exercice par exercice : nom, cible, note technique
-- Une ligne par série, où tu notes tes reps ou tes secondes de hold
-- Le **timer de repos démarre automatiquement** après chaque série validée,
-  avec la durée lue dans la note de l'exercice ("repos 90 s", "repos 2-3 min").
-  Bip + vibration à la fin, bouton `+15 s` si tu as besoin de plus.
-- Sur les isométries, `⏱ CHRONO DE HOLD` compte le temps tenu et le reporte
-  automatiquement dans la série
-- L'écran reste allumé pendant toute la séance
+### Enregistrer une séance
+Pas de séance à « démarrer » ni d'étapes à suivre : tu t'entraînes avec la
+fiche sous les yeux si besoin, puis un seul geste l'enregistre.
+- Onglet **Séances** → `Séance terminée` sur la carte du jour, ou en bas de la
+  fiche (le bouton reste visible en bas de l'écran).
+- Dans la fiche, chaque exercice est **coché par défaut** ; les blocs
+  optionnels (course facile du dimanche, micro-dose du soir), marqués
+  « Bonus », ne le sont pas. Tu ne décoches que ce que tu as sauté. Un exercice
+  coché compte toutes ses séries du programme (décharge comprise).
+- Sur les exercices de force, une case **Meilleure série** (reps ou secondes)
+  est optionnelle : c'est elle qui fait les records. La dernière valeur et le
+  record sont affichés à côté.
+- Une fois la séance enregistrée, la fiche reste modifiable le jour même :
+  cocher la micro-dose du soir après coup, corriger un score. `Annuler` retire
+  la séance si le bouton a été touché par erreur.
+- Rien le samedi : la fiche n'affiche pas le bouton pendant le Shabbat.
+
+L'ancien lecteur pas à pas (une page par exercice, une ligne par série, chrono
+de repos, chrono de hold, annonces vocales, écran allumé) a été retiré à la
+demande de l'utilisateur, qui le trouvait trop lourd. Pourquoi c'est un choix
+défendable : la charge de saisie est l'une des raisons citées par les
+utilisateurs qui abandonnent une app de santé
+([revue systématique 2024](https://www.jmir.org/2024/1/e50508)), et les
+carnets d'entraînement récents misent sur la saisie en un tap préremplie
+(pratique d'interface, pas une étude). Les durées de repos restent écrites
+dans les notes des exercices ; le chronomètre du téléphone suffit pour les
+tenues.
 
 ### Nutrition
 Onglet tout-en-un (Nutrition et l'ancien Fuel fusionnés), en trois vues :
@@ -449,16 +466,12 @@ réellement sur l'app :
 |---|---|---|
 | Profil | Prénom, âge, taille, poids, sexe | « Salut {prénom} » sur l'accueil ; calcul Nutrition (Mifflin-St Jeor) |
 | Zones cardio | FC max, FC de repos, méthode % FC max ou % FC de réserve (Karvonen) | 5 zones en bpm ; zone 2 et zone 4-5 affichées dans la fiche des deux courses |
-| Pendant la séance | Repos automatique, durée des repos (−15 s à +30 s), bip, décompte 3-2-1, annonces vocales, vibrations, écran allumé | Pilotent le player et le chrono de repos |
-| Programme | Semaine de décharge | ~40 % de séries en moins jusqu'à samedi ; rappel toutes les 5-6 semaines |
+| Programme | Semaine de décharge, mode jeu, vibrations | ~40 % de séries en moins jusqu'à samedi ; rappel toutes les 5-6 semaines |
 | Apparence | Thème auto / clair / sombre, 5 couleurs d'accent | Appliqués avant le premier affichage, sans flash |
 | Synchronisation | Voir ci-dessous | |
 | Données | Sauvegarde, restauration, protection du stockage, historique (suppression), réinitialisation | Sauvegarde en .json via la feuille de partage iOS |
 
-Choix guidés par les réglages des apps de référence : repos par défaut, sons
-et écran allumé ([Hevy](https://help.hevyapp.com/hc/en-us/articles/33882110558743),
-[Hevy — minuteur](https://help.hevyapp.com/hc/en-us/articles/35385404949143)),
-FC max, FC de repos et zones en % FC max ou % FC de réserve
+Choix guidés par les réglages des apps de référence : FC max, FC de repos et zones en % FC max ou % FC de réserve
 ([Garmin](https://www8.garmin.com/manuals/webhelp/GUID-676967A0-1B23-4384-9BC9-76F3D643F1C8/EN-US/GUID-30C91919-943C-44E9-8048-901AC0881AEA.html)).
 FC max estimée par Tanaka, 208 − 0,7 × âge ([comparaison des formules](https://pmc.ncbi.nlm.nih.gov/articles/PMC7523886/)).
 
@@ -466,10 +479,6 @@ Limites de l'iPhone prises en compte :
 - **Vibrations** : l'API n'existe pas dans Safari iOS
   ([caniuse](https://caniuse.com/vibration)), le réglage n'est affiché que
   sur les appareils compatibles.
-- **Annonces vocales** : elles utilisent la synthèse vocale du système
-  ([caniuse](https://caniuse.com/speech-synthesis)).
-- **Écran allumé** : fonctionne dans l'app installée depuis iOS 18.4
-  ([WebKit](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/)).
 - **Rappels d'entraînement** : écartés. Sur iPhone, une web app ne peut
   recevoir de notifications que par Web Push, ce qui exige un serveur.
 
@@ -579,21 +588,60 @@ couleurs d'accent (violet, vert, orange, rose).
 
 #### Avatar et vestiaire
 
-Un athlète en pixel art, dessiné dans le code (aucune image externe). Le
-crayon de la carte ouvre le **vestiaire** :
-- *Apparence*, libre : teinte de peau, couleur et coupe de cheveux, décor.
-- *Inventaire*, débloqué par la progression réelle : tête (bandeau à 7 jours
-  de série, casquette au niveau 5, bandana à 10 records, couronne à la full
-  planche), haut (maillots à la première semaine validée, au niveau 10, à
-  50 séances, au niveau 30), gilet lesté (10 séances), compagnon (chat à
-  4 semaines validées d'affilée, chien à 30 jours de série). Les décors
-  Sportek, Plage et Nuit se débloquent au niveau 3, au niveau 8 et à 14 jours
-  de série.
+Un athlète en pixel art, dessiné dans le code (aucune image externe). **Son
+corps se muscle avec les séances réellement faites** : Débutant, puis
+Athlétique à 20 séances, Musclé à 60 et Élite à 150 (épaules plus larges, bras
+plus épais, trapèzes, relief des abdos visible torse nu). La carte de l'avatar
+montre le physique atteint et la jauge vers le suivant.
 
-Les quatre anneaux sous l'avatar montrent, par emplacement, l'avancée vers le
-prochain objet. C'est purement esthétique : aucun objet ne rapporte d'XP ni ne
-change le programme. Le choix est gardé avec les paliers dans
-`planche_os_game_v1` et suit les sauvegardes.
+Le crayon de la carte ouvre le **vestiaire** :
+- *Apparence*, libre : physique (automatique ou un physique déjà atteint),
+  teinte de peau, 8 couleurs et 7 coupes de cheveux, décor.
+- *Inventaire*, débloqué par la progression réelle :
+  - Tête : bandeau (7 jours de série), casquette (niveau 5), lunettes de soleil
+    (15 séances avant 8 h), bandana (10 records), casque audio (10 courses),
+    bonnet (8 semaines validées), couronne (full planche), auréole (niveau 40).
+  - Haut : maillot citron (1re semaine validée), débardeur (20 séances),
+    maillot violet (niveau 10), maillot ciel (25 courses), maillot rouge
+    (50 séances), torse nu (60 séances), maillot Kaliz (niveau 20), maillot or
+    (niveau 30).
+  - Accessoire : gilet lesté 10 kg (10 séances), serviette (30 séances avant
+    8 h), magnésie sur les mains (25 records), médaille (8 semaines validées
+    d'affilée), anneaux sur l'épaule (premier palier muscle-up).
+  - Pieds : baskets citron (10 courses), violettes (5 records), rouges
+    (niveau 12), or (60 jours de série).
+  - Animal : pigeon du parc (3 semaines validées), chat (4 semaines d'affilée),
+    perruche (niveau 15), chien (30 jours de série), tortue (100 séances).
+  - Décors : Sportek (niveau 3), Plage (niveau 8), Tel Aviv (niveau 12), Nuit
+    (14 jours de série), Stade (25 courses), Galaxie (niveau 30), Parc et
+    Arcade dès le départ.
+
+Les cinq anneaux sous l'avatar montrent, par emplacement, l'avancée vers le
+prochain objet ; l'écran de fin de séance annonce les objets débloqués et le
+passage à un nouveau physique. C'est purement esthétique : aucun objet ne
+rapporte d'XP ni ne change le programme. Le choix est gardé avec les paliers
+dans `planche_os_game_v1` et suit les sauvegardes.
+
+#### Pixel art : choix techniques
+
+- Un seul `<path>` SVG par couleur (chaque suite de pixels est un
+  sous-chemin) au lieu d'un `<rect>` par pixel : beaucoup moins d'éléments
+  dans la page et pas de jointures visibles ; les dessins sont mis en cache.
+- Palette courte en rampes ; les ombres sont décalées vers le violet plutôt
+  que noircies (*hue shifting*).
+- Contour sélectif calculé : sombre côté ombre, teinte foncée de la couleur
+  côté lumière. Les nouveaux dessins se font donc sans contour.
+- Recoloration de palette : un même dessin donne les médailles et trophées
+  de bronze, d'argent et d'or, ou la flamme bleue.
+- Avatar en couches (*paper doll*) : les quatre physiques partagent la même
+  grille, les vêtements se posent par-dessus ; une lettre de palette fait
+  passer manches et torse en couleur de peau (débardeur, torse nu).
+
+Ce sont des pratiques de pixel art et de rendu SVG, pas de la littérature
+scientifique : elles ne sont pas consignées dans `RECHERCHES.md`.
+
+Les séances (liste et fiche) sont illustrées en pixel art ; les silhouettes
+musculaires ont été retirées, la liste des muscles ciblés reste.
 
 Deux règles tenues dans tout le code :
 - **Aucune émoticône dans l'interface** — elles se rendent différemment selon
@@ -604,10 +652,10 @@ Deux règles tenues dans tout le code :
 
 ### Note technique
 Les séances restent écrites en texte lisible dans `index.html` (`4 × 3-6 reps`,
-`5 × 8-10 s`). L'app en déduit toute seule le nombre de séries, l'unité à logger
-et le temps de repos — donc modifier le programme suffit, il n'y a pas de
+`5 × 8-10 s`). L'app en déduit toute seule le nombre de séries et l'unité du score
+— donc modifier le programme suffit, il n'y a pas de
 structure de données séparée à maintenir en parallèle.
 
 Les séances de course suivent la même règle : une distance en kilomètres
-(`5 km`) se note en minutes, une fraction en mètres (`6 × 400 m`) se note en
-secondes, avec le chrono, une ligne par répétition.
+(`5 km`) se compte en minutes, une fraction en mètres (`6 × 400 m`) en
+secondes. Les courses n'ont pas de score de record.

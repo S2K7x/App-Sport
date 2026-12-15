@@ -1,4 +1,4 @@
-# PLANCHE OS — guide pour Claude
+# Kaliz — guide pour Claude
 
 Application web (PWA) de suivi d'entraînement de calisthénie, de course et de
 nutrition pour un seul utilisateur. Tout est en français.
@@ -100,12 +100,23 @@ seule donnée propre au jeu). Ne pas stocker d'XP : tout doit rester dérivable.
   récompense). Ne pas écrire `color: var(--accent)` ni `#fff` sur l'accent.
 - Pixel art : section `PIXEL ART` du script. Une icône est une liste de lignes
   de caractères (`PIX_ROWS`, palette `PAL`, `.` = vide), rendue en SVG par
-  `pixelSvg`. `pix(nom)` donne l'icône d'une quête ou d'un succès
-  (`PIX_ALIAS` pour les noms sans dessin).
-- Avatar : `AV_BODY`, `HAIRSTYLES`, `ITEMS`, `SCENES`. Un objet a `need`
-  (texte) et `prog(s) => [valeur, objectif]` lu sur l'état du jeu. Les objets
-  sont purement esthétiques : jamais d'XP ni d'effet sur le programme.
-  L'avatar choisi est dans `game.avatar` (`planche_os_game_v1`).
+  `pixelSvg` (un `<path>` par couleur, mis en cache). Un nouveau dessin se
+  fait sans contour et passe par `selout()`, qui ajoute le contour sélectif.
+  Une variante de couleur s'ajoute dans `PIX_VARIANTS` (palette swap) plutôt
+  que par un nouveau dessin. `pix(nom)` donne l'icône d'une quête ou d'un
+  succès (`PIX_ALIAS` pour les noms sans dessin). `data-pix="nom"` dans le
+  HTML pose une icône au démarrage.
+- Avatar : `AV_HEAD`, `PHYSIQUES` (buste, lignes 8 à 17, 16 colonnes),
+  `AV_LEGS`, `HAIRSTYLES`, `ITEMS` (tête, haut, accessoire `vest`, pieds,
+  animal), `SCENES`. Lettres propres à l'avatar : `t/T` haut, `u/U` manches,
+  `m` relief des muscles, `a` mains, `z` chaussures (voir `avatarPalette`).
+  Un objet a `need` (texte) et `prog(s) => [valeur, objectif]` lu sur l'état
+  du jeu. Le physique suit `s.sessions`. Les objets sont purement
+  esthétiques : jamais d'XP ni d'effet sur le programme. L'avatar choisi est
+  dans `game.avatar` (`planche_os_game_v1`). La clé `vest` est gardée pour
+  l'emplacement Accessoire : ne pas la renommer (choix déjà enregistrés).
+- L'app s'appelle **Kaliz**. Les clés `localStorage` gardent le préfixe
+  `planche_os_` : ne pas les renommer, ce serait perdre les données.
 - `scripts/check-app.js` vérifie que chaque icône demandée existe et que
   l'avatar se dessine avec chaque objet.
 

@@ -67,9 +67,17 @@ try {
       for (const [slot] of SLOTS) for (const it of ITEMS[slot]) avatarSvg({ ...DEFAULT_AVATAR, [slot]: it.id });
       for (const id of Object.keys(SCENES)) sceneSvg(id);
       for (const id of Object.keys(HAIRSTYLES)) avatarSvg({ ...DEFAULT_AVATAR, hairStyle: id });
+      for (const ph of PHYSIQUES) for (const top of ['gris', 'debardeur', 'torse']) avatarSvg({ ...DEFAULT_AVATAR, body: ph.id, top });
+      // Chaque dessin d'avatar et d'objet a la bonne largeur de grille.
+      const bad = [];
+      for (const ph of PHYSIQUES) ph.rows.forEach(r => { if (r.length !== 16) bad.push(`physique ${ph.name}`); });
+      for (const [slot] of SLOTS) for (const it of ITEMS[slot]) (it.rows || []).forEach(([, rs]) =>
+        rs.forEach(r => { if (r.length !== (slot === 'pet' ? 8 : 16)) bad.push(it.name); }));
+      if (bad.length) throw new Error('grille : ' + [...new Set(bad)].join(', '));
     } catch (e) { avatarErr = e.message; }
     r.pixel = {
       icones: Object.keys(PIX).length,
+      objets: SLOTS.reduce((n, [slot]) => n + ITEMS[slot].length, 0) + Object.keys(SCENES).length + PHYSIQUES.length,
       manquantes: noPix.length || noArt.length ? `MANQUANT(S) : ${[...noPix, ...noArt].join(', ')}` : 'OK',
       avatar: avatarErr ? `MANQUANT(S) : ${avatarErr}` : 'OK',
     };

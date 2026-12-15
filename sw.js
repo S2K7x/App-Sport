@@ -1,9 +1,9 @@
-/* PLANCHE OS — service worker
+/* Kaliz — service worker
    Objectif : l'app doit s'ouvrir et fonctionner sans réseau (salle de sport,
    sous-sol, mode avion). Les données d'entraînement vivent dans localStorage,
    donc une fois le shell en cache l'app est pleinement utilisable hors ligne. */
 
-const VERSION = 'planche-os-v18';
+const VERSION = 'kaliz-v19';
 const SHELL = [
   './',
   './index.html',

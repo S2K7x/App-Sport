@@ -3,13 +3,15 @@
    sous-sol, mode avion). Les données d'entraînement vivent dans localStorage,
    donc une fois le shell en cache l'app est pleinement utilisable hors ligne. */
 
-const VERSION = 'kaliz-v20';
+const VERSION = 'kaliz-v22';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
   './icon.png',
-  './icon2.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable.png',
 ];
 
 self.addEventListener('install', event => {

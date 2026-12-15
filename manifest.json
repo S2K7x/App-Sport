@@ -1,28 +1,44 @@
 {
   "name": "Kaliz — Calisthenics",
   "short_name": "Kaliz",
-  "description": "Programme calisthenics planche, handstand push-up et muscle-up : séances guidées, timers, suivi de progression et nutrition.",
+  "description": "Programme calisthenics planche, handstand push-up et muscle-up : séances, suivi de progression en mode jeu et nutrition.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f1013",
+  "background_color": "#5a46de",
   "theme_color": "#0f1013",
   "lang": "fr",
   "dir": "ltr",
-  "categories": ["health", "fitness", "sports"],
+  "categories": [
+    "health",
+    "fitness",
+    "sports"
+  ],
   "icons": [
     {
-      "src": "icon.png",
-      "sizes": "1254x1254",
+      "src": "icon-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon2.png",
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
       "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "480x480",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [

@@ -394,11 +394,10 @@ fiche sous les yeux si besoin, puis un seul geste l'enregistre.
   optionnels (course facile du dimanche, micro-dose du soir), marqués
   « Bonus », ne le sont pas. Tu ne décoches que ce que tu as sauté. Un exercice
   coché compte toutes ses séries du programme (décharge comprise).
-- Sur les exercices de force, une case **Meilleure série** (reps ou secondes)
-  est optionnelle : c'est elle qui fait les records. La dernière valeur et le
-  record sont affichés à côté.
+- Aucune valeur à noter : ni reps, ni secondes, ni score. Le champ
+  « Meilleure série » a été retiré à son tour pour garder la fiche simple.
 - Une fois la séance enregistrée, la fiche reste modifiable le jour même :
-  cocher la micro-dose du soir après coup, corriger un score. `Annuler` retire
+  cocher la micro-dose du soir après coup. `Annuler` retire
   la séance si le bouton a été touché par erreur.
 - Rien le samedi : la fiche n'affiche pas le bouton pendant le Shabbat.
 
@@ -527,8 +526,8 @@ des paliers cochés : l'historique d'avant cette fonction compte déjà, et une
 sauvegarde restaurée redonne le même niveau. Le mode se coupe dans
 **Réglages → Programme → Mode jeu**.
 
-- **XP et niveaux.** Séance terminée 50 XP, série validée 5 XP, séance faite à
-  90 % ou plus 25 XP, record battu 20 XP, bloc optionnel (course facile du
+- **XP et niveaux.** Séance terminée 50 XP, série faite 5 XP (un exercice
+  coché compte toutes ses séries), séance faite à 90 % ou plus 25 XP, bloc optionnel (course facile du
   dimanche, micro-dose du soir) 15 XP, activité importée le jour prévu 60 XP.
   **Une seule séance par jour compte.** Passer au niveau suivant demande
   300, 450, 600… XP ; rangs : Recrue (1), Initié (5), Athlète (10),
@@ -540,20 +539,25 @@ sauvegarde restaurée redonne le même niveau. Le mode se coupe dans
 - **Semaine validée.** 5 séances sur 6 : +100 XP et un **joker**. Un joker
   répare automatiquement un jour manqué (1 au départ, 2 au maximum).
 - **Quêtes de la semaine.** Trois par semaine : « semaine pleine » (les 6
-  séances) et deux qui tournent parmi records, séance à 100 %, micro-doses du
+  séances) et deux qui tournent parmi séance sans rien décocher, micro-doses du
   soir, mobilité, course facile du dimanche, séances commencées avant 8 h.
   Aucune ne demande une séance en plus.
-- **Records personnels.** La meilleure série notée de chaque exercice de force
-  (reps ou secondes). Pendant la séance, la ligne s'allume en doré quand la
-  valeur tapée bat le record.
+- **Records personnels : retirés.** Ils venaient des valeurs notées pendant
+  la séance ; sans saisie, ils ne pouvaient plus avancer. La quête « Chasseur
+  de records » et les trois succès de records sont partis, et les objets qui
+  se débloquaient aux records passent sur l'arbre. L'XP des records battus
+  avant reste acquise.
 - **Arbre de compétences.** Planche, handstand, HSPU, front lever, muscle-up,
   jambes et gainage, course : des paliers à cocher dans l'ordre quand ils sont
   tenus en forme stricte (100 à 625 XP). Les paliers marqués P1, P2, P3 sont
-  les objectifs des phases de progression ; les cartes « Phases » de l'accueil
-  se cochent et la phase en cours avance toute seule.
-- **Succès.** 21 badges (séances, séries, semaines d'affilée, records,
+  les objectifs des phases de progression : les trois barres en haut de
+  l'arbre (mois 1-3, 4-9, 10-18) montrent la phase en cours, qui avance toute
+  seule. Elles remplacent les cartes « Phases » qui étaient sur l'accueil.
+  Toucher un palier ne coche rien : une confirmation s'ouvre sous lui, et
+  c'est le bouton « Valider » (ou « Retirer ») qui agit.
+- **Succès.** 20 badges (séances, séries, semaines d'affilée,
   paliers…). Ce sont des repères : ils ne donnent pas d'XP.
-- **Récompense de fin de séance.** XP gagnés, détail, records battus, succès
+- **Récompense de fin de séance.** XP gagnés, détail, succès
   débloqués, passage de niveau.
 
 Les choix viennent de la littérature sur la gamification et l'auto-suivi
@@ -580,11 +584,18 @@ couleurs d'accent (violet, vert, orange, rose).
   bougies du Shabbat), carte « Ta semaine » (un segment par jour, citron quand
   la séance est faite, bougies le samedi ; prochaine séance ; série ; barre de
   niveau), puis quatre tuiles qui ouvrent la page Progrès sur la bonne section
-  (Quêtes, Records, Arbre, Succès).
+  (Quêtes, Série, Arbre, Succès). Plus de graphique « Séries par exercice »
+  sur la carte du jour ni de cartes « Phases » en bas de page.
 - **Barre d'onglets** flottante en pilule : seul l'onglet actif affiche son nom.
+- **Icône de l'app** en pixel art : l'athlète en full planche sur
+  parallettes, débardeur citron, sur fond violet avec halo et sol citron.
+  Grille de 32 × 32 dessinée par `scripts/make-icon.py`, agrandie sans lissage
+  en 1024, 512 et 192 px, plus une version masquable pour Android (marge de
+  sécurité). Sur iPhone, l'icône change à la prochaine installation sur
+  l'écran d'accueil.
 - **Progrès** : total d'XP en haut, carte de l'avatar (voir ci-dessous), compte
   à rebours jusqu'aux nouvelles quêtes (dimanche 0 h), podium des trois
-  meilleures semaines en XP, puis la série, l'arbre, les records et les succès.
+  meilleures semaines en XP, puis la série, l'arbre et les succès.
 
 #### Avatar et vestiaire
 
@@ -599,16 +610,16 @@ Le crayon de la carte ouvre le **vestiaire** :
   teinte de peau, 8 couleurs et 7 coupes de cheveux, décor.
 - *Inventaire*, débloqué par la progression réelle :
   - Tête : bandeau (7 jours de série), casquette (niveau 5), lunettes de soleil
-    (15 séances avant 8 h), bandana (10 records), casque audio (10 courses),
+    (15 séances avant 8 h), bandana (2 paliers de l'arbre), casque audio (10 courses),
     bonnet (8 semaines validées), couronne (full planche), auréole (niveau 40).
   - Haut : maillot citron (1re semaine validée), débardeur (20 séances),
     maillot violet (niveau 10), maillot ciel (25 courses), maillot rouge
     (50 séances), torse nu (60 séances), maillot Kaliz (niveau 20), maillot or
     (niveau 30).
   - Accessoire : gilet lesté 10 kg (10 séances), serviette (30 séances avant
-    8 h), magnésie sur les mains (25 records), médaille (8 semaines validées
+    8 h), magnésie sur les mains (6 paliers), médaille (8 semaines validées
     d'affilée), anneaux sur l'épaule (premier palier muscle-up).
-  - Pieds : baskets citron (10 courses), violettes (5 records), rouges
+  - Pieds : baskets citron (10 courses), violettes (4 paliers), rouges
     (niveau 12), or (60 jours de série).
   - Animal : pigeon du parc (3 semaines validées), chat (4 semaines d'affilée),
     perruche (niveau 15), chien (30 jours de série), tortue (100 séances).
@@ -652,10 +663,10 @@ Deux règles tenues dans tout le code :
 
 ### Note technique
 Les séances restent écrites en texte lisible dans `index.html` (`4 × 3-6 reps`,
-`5 × 8-10 s`). L'app en déduit toute seule le nombre de séries et l'unité du score
+`5 × 8-10 s`). L'app en déduit toute seule le nombre de séries
 — donc modifier le programme suffit, il n'y a pas de
 structure de données séparée à maintenir en parallèle.
 
 Les séances de course suivent la même règle : une distance en kilomètres
 (`5 km`) se compte en minutes, une fraction en mètres (`6 × 400 m`) en
-secondes. Les courses n'ont pas de score de record.
+secondes.
